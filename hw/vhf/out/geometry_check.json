@@ -1,0 +1,547 @@
+{
+ "board": {
+  "w": 42.5,
+  "h": 20.0
+ },
+ "results": [
+  {
+   "result": "PASS",
+   "check": "board outline",
+   "measured": "42.50 x 20.00 mm",
+   "limit": "<= 50 x 20 mm (spec estimate 46-50 x 20)"
+  },
+  {
+   "result": "PASS",
+   "check": "copper layers",
+   "measured": 4,
+   "limit": "4"
+  },
+  {
+   "result": "PASS",
+   "check": "board thickness",
+   "measured": "0.800 mm",
+   "limit": "0.8 mm recommended"
+  },
+  {
+   "result": "PASS",
+   "check": "all parts on top",
+   "measured": "yes",
+   "limit": "top side only"
+  },
+  {
+   "result": "PASS",
+   "check": "M2 mounting holes",
+   "measured": [
+    [
+     3.025,
+     3.025
+    ],
+    [
+     39.475,
+     3.025
+    ]
+   ],
+   "limit": "2 x M2, plated, GND"
+  },
+  {
+   "result": "PASS",
+   "check": "RF axis straight (J2, U1 pins 3/4 and 9/10, J3 on one line)",
+   "measured": "y = 13.500 mm for all",
+   "limit": "one axis along the long side"
+  },
+  {
+   "result": "PASS",
+   "check": "SMA launches on the short edges",
+   "measured": "lands reach x = 0 and x = W",
+   "limit": "edge launch"
+  },
+  {
+   "result": "PASS",
+   "check": "trace width RF_IN",
+   "measured": [
+    0.36
+   ],
+   "limit": "0.36 mm (50 ohm on 0.2 mm prepreg)"
+  },
+  {
+   "result": "PASS",
+   "check": "trace width IN_PAD",
+   "measured": [
+    0.36
+   ],
+   "limit": "0.36 mm (50 ohm on 0.2 mm prepreg)"
+  },
+  {
+   "result": "PASS",
+   "check": "trace width IN_BLK",
+   "measured": [
+    0.36
+   ],
+   "limit": "0.36 mm (50 ohm on 0.2 mm prepreg)"
+  },
+  {
+   "result": "PASS",
+   "check": "trace width RF_OUT",
+   "measured": [
+    0.36
+   ],
+   "limit": "0.36 mm (50 ohm on 0.2 mm prepreg)"
+  },
+  {
+   "result": "PASS",
+   "check": "all routing on L1; L2/L3/L4 carry ground only",
+   "measured": "no tracks on inner/bottom layers, all vias GND",
+   "limit": ""
+  },
+  {
+   "result": "PASS",
+   "check": "max component height (connectors excluded)",
+   "measured": "2.03 mm (0908SQ coils, 1.83 +0.2 max)",
+   "limit": "<= 2.1 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "u1_pads_to_C10_C11 (critical)",
+   "measured": "1.80 mm",
+   "limit": "1.8 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C10 / C11 at the same point, opposite sides of the trace",
+   "measured": "dx = 0.000 mm, y offsets -0.46 / +0.46 mm",
+   "limit": "same x, opposite sides"
+  },
+  {
+   "result": "PASS",
+   "check": "pads -> C10/C11 trace width",
+   "measured": [
+    0.36
+   ],
+   "limit": "0.36 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C10_C11_to_feed_node (critical)",
+   "measured": "1.20 mm",
+   "limit": "1.2 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C10/C11 -> L5 copper width",
+   "measured": [
+    1.0
+   ],
+   "limit": "1.0 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "feed_node_to_L5",
+   "measured": "1.00 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "INFO",
+   "check": "L4 tap",
+   "measured": "0.7 mm link at x = feed node +0.49 mm (merged with L5A pad 1), 2.88 mm from the 1.0 mm copper to the L4 land",
+   "limit": ""
+  },
+  {
+   "result": "PASS",
+   "check": "L5_to_C13_C14",
+   "measured": "1.15 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C13_C14_to_L6 (node to L6 land edge; land centre 2.49 mm away)",
+   "measured": "1.14 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "DEVIATION",
+   "check": "L6_to_C16 (L6 land end -> C16 pad centre, C16 pad lies in the through path)",
+   "measured": "1.66 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C16_to_L7 (C16 pad centre -> L7 land end)",
+   "measured": "0.85 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L7_to_C18",
+   "measured": "1.15 mm",
+   "limit": "1.0 +-0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C18_to_C19",
+   "measured": "1.50 mm",
+   "limit": "1.5 +-0.3 mm"
+  },
+  {
+   "result": "INFO",
+   "check": "C19_to_J3",
+   "measured": "1.33 mm to the SMA land edge",
+   "limit": "any length of 50 ohm line"
+  },
+  {
+   "result": "PASS",
+   "check": "R7 within 2 mm of pads 3/4 (part centre)",
+   "measured": "1.10 mm",
+   "limit": "<= 2 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C7 within 2 mm of pads 3/4 (part centre)",
+   "measured": "1.97 mm",
+   "limit": "<= 2 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L1 pad 1 to pad 13",
+   "measured": "1.46 mm",
+   "limit": "<= 1.5 mm"
+  },
+  {
+   "result": "DEVIATION",
+   "check": "R8 pad 1 to pad 13 (R8 is in parallel with L1, 1.0 mm beside it)",
+   "measured": "1.90 mm",
+   "limit": "<= 1.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "C20 at the cold end of L1 || R8",
+   "measured": "0.88 mm from R8 pad 2, 1.37 mm from L1 pad 2",
+   "limit": "directly at the cold end"
+  },
+  {
+   "result": "PASS",
+   "check": "C1 at pad 16 (pad tip to capacitor pad centre)",
+   "measured": "0.70 mm",
+   "limit": "<= 1.5 mm (courtyard-limited)"
+  },
+  {
+   "result": "PASS",
+   "check": "C2 at pad 15 (pad tip to capacitor pad centre)",
+   "measured": "0.88 mm",
+   "limit": "<= 1.5 mm (courtyard-limited)"
+  },
+  {
+   "result": "PASS",
+   "check": "C21 at pad 12 (pad tip to capacitor pad centre)",
+   "measured": "1.43 mm",
+   "limit": "<= 1.5 mm (courtyard-limited)"
+  },
+  {
+   "result": "PASS",
+   "check": "C4 at the cold end of L4",
+   "measured": "0.31 mm pad to L4 land",
+   "limit": "directly at the land"
+  },
+  {
+   "result": "PASS",
+   "check": "C22 at the cold end of L4",
+   "measured": "0.30 mm pad to L4 land",
+   "limit": "directly at the land"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C10 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C11 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C13 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C14 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C16 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C18 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C4 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias at C22 ground pad",
+   "measured": 2,
+   "limit": ">= 2"
+  },
+  {
+   "result": "PASS",
+   "check": "L5A / L5B side by side, axes parallel, body gap",
+   "measured": "1.27 mm",
+   "limit": "1.0-1.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L4 axis perpendicular to L5A",
+   "measured": "L4 along y, L5A along x (centres 3.3 mm apart)",
+   "limit": "perpendicular or >= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L6 axis perpendicular to L5A",
+   "measured": "L6 along y, L5A along x (centres 4.5 mm apart)",
+   "limit": "perpendicular or >= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L7 axis perpendicular to L6",
+   "measured": "L7 along x, L6 along y (centres 4.5 mm apart)",
+   "limit": "perpendicular or >= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "parallel pair L4 / L6 centre distance",
+   "measured": "6.5 mm",
+   "limit": ">= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "parallel pair L5A / L7 centre distance",
+   "measured": "8.8 mm",
+   "limit": ">= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "parallel pair L5B / L7 centre distance",
+   "measured": "8.8 mm",
+   "limit": ">= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "parallel pair L4 / L7 centre distance",
+   "measured": "9.9 mm",
+   "limit": ">= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L6 distance to U1 input pins / L1 / L2",
+   "measured": "10.1 mm",
+   "limit": ">= 5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "L7 distance to U1 input pins / L1 / L2",
+   "measured": "14.3 mm",
+   "limit": ">= 5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "input and output halves on opposite sides of U1",
+   "measured": "input parts west, output parts east of U1",
+   "limit": ""
+  },
+  {
+   "result": "PASS",
+   "check": "L4: no pour / vias / foreign traces on L1 within body + 0.3 mm",
+   "measured": "pour samples 0/625, vias 0, foreign traces 0",
+   "limit": "0 / 0 / 0"
+  },
+  {
+   "result": "PASS",
+   "check": "L4: L2 ground solid under the coil",
+   "measured": "625/625 samples filled",
+   "limit": "solid"
+  },
+  {
+   "result": "PASS",
+   "check": "L5A: no pour / vias / foreign traces on L1 within body + 0.3 mm",
+   "measured": "pour samples 0/625, vias 0, foreign traces 0",
+   "limit": "0 / 0 / 0"
+  },
+  {
+   "result": "PASS",
+   "check": "L5A: L2 ground solid under the coil",
+   "measured": "625/625 samples filled",
+   "limit": "solid"
+  },
+  {
+   "result": "PASS",
+   "check": "L5B: no pour / vias / foreign traces on L1 within body + 0.3 mm",
+   "measured": "pour samples 0/625, vias 0, foreign traces 0",
+   "limit": "0 / 0 / 0"
+  },
+  {
+   "result": "PASS",
+   "check": "L5B: L2 ground solid under the coil",
+   "measured": "625/625 samples filled",
+   "limit": "solid"
+  },
+  {
+   "result": "PASS",
+   "check": "L6: no pour / vias / foreign traces on L1 within body + 0.3 mm",
+   "measured": "pour samples 0/625, vias 0, foreign traces 0",
+   "limit": "0 / 0 / 0"
+  },
+  {
+   "result": "PASS",
+   "check": "L6: L2 ground solid under the coil",
+   "measured": "625/625 samples filled",
+   "limit": "solid"
+  },
+  {
+   "result": "PASS",
+   "check": "L7: no pour / vias / foreign traces on L1 within body + 0.3 mm",
+   "measured": "pour samples 0/625, vias 0, foreign traces 0",
+   "limit": "0 / 0 / 0"
+  },
+  {
+   "result": "PASS",
+   "check": "L7: L2 ground solid under the coil",
+   "measured": "625/625 samples filled",
+   "limit": "solid"
+  },
+  {
+   "result": "PASS",
+   "check": "C15 across L6 beside the coil (pad-to-land gaps)",
+   "measured": "0.37 / 0.37 mm",
+   "limit": "shortest loop"
+  },
+  {
+   "result": "PASS",
+   "check": "C17 across L7 beside the coil (pad-to-land gaps)",
+   "measured": "0.38 / 0.38 mm",
+   "limit": "shortest loop"
+  },
+  {
+   "result": "PASS",
+   "check": "via fence input line, north side: largest pitch",
+   "measured": "1.95 mm (6 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "via fence input line, south side: largest pitch",
+   "measured": "1.96 mm (9 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "via fence output chain, north side (around L4, between and behind the parts): largest pitch",
+   "measured": "1.75 mm at x = 27.4 (26 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "via fence output chain, south side (between and behind the parts): largest pitch",
+   "measured": "1.71 mm (34 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "board-edge fence, top edge: largest pitch",
+   "measured": "1.97 mm (16 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "board-edge fence, bottom edge: largest pitch",
+   "measured": "1.97 mm (20 vias)",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "board-edge fence, left edge: largest pitch",
+   "measured": "5.62 mm (3 vias) - gaps are the SMA ground lands",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "board-edge fence, right edge: largest pitch",
+   "measured": "5.62 mm (3 vias) - gaps are the SMA ground lands",
+   "limit": "<= 2.5 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "U1 EP thermal vias",
+   "measured": "9 x 0.3 mm",
+   "limit": "9 x 0.3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "ground vias within 3 mm of the U1 package",
+   "measured": 50,
+   "limit": ">= 16"
+  },
+  {
+   "result": "PASS",
+   "check": "GND/NC pins 2, 5-8, 11, 14 tied to the EP copper on L1",
+   "measured": {
+    "2": "tied",
+    "5": "tied",
+    "6": "tied",
+    "7": "tied",
+    "8": "tied",
+    "11": "tied",
+    "14": "tied"
+   },
+   "limit": "all tied"
+  },
+  {
+   "result": "PASS",
+   "check": "V2 / VCC2_RF copper away from the RF input traces",
+   "measured": "6.5 mm",
+   "limit": ">= 3 mm"
+  },
+  {
+   "result": "PASS",
+   "check": "ENABLE / SHUTDOWN / NTC far from the output inductors",
+   "measured": "6.2 mm",
+   "limit": ">= 3 mm (alternative: bottom layer)"
+  },
+  {
+   "result": "PASS",
+   "check": "V2 is a pour from header pin 5 to FB1 / bulk capacitors",
+   "measured": "pour, 3.75 mm strip, narrowest filled width 1.43 mm (at the via notches of C4)",
+   "limit": ">= 1.5 mm wide or pour"
+  },
+  {
+   "result": "PASS",
+   "check": "bottom heat-sink land: mask opening",
+   "measured": "12.0 x 11.5 mm at (10.00..22.00, 7.00..18.50), U1 at (16.00, 13.00)",
+   "limit": ">= 10 x 10 mm under U1"
+  },
+  {
+   "result": "PASS",
+   "check": "bottom heat-sink land: solid ground copper, no other nets",
+   "measured": "1681/1681 samples ground copper, 0 non-GND vias",
+   "limit": "bare ground island"
+  },
+  {
+   "result": "INFO",
+   "check": "ground vias inside the land (plus 9 EP vias)",
+   "measured": 55,
+   "limit": ""
+  }
+ ]
+}

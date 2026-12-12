@@ -1,0 +1,46 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-12T13:49:42+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "LinHT-rf-amp-vhf.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 102.54,
+                        "y": 113.5
+                    },
+                    "uuid": "c8995895-6d0c-46c3-9245-e845a069aebe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'.",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 139.96,
+                        "y": 113.5
+                    },
+                    "uuid": "fcb00093-96dc-4ab3-bb96-906f506f1547"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

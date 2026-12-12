@@ -1,0 +1,20 @@
+Supply rail seen from the L2 (RF choke) cold node:
+   NEW: 2x100n + 2x22u + 47u polymer, lead 50 nH max|Z|     4.99 ohm @ 6e+03 MHz | parallel-resonance peaks >0.3 ohm: none
+   rejected: 220p+10n+2x22u+47u (mixed values) max|Z|     5.11 ohm @ 6e+03 MHz | parallel-resonance peaks >0.3 ohm: 409 MHz |Z|=2.66 ohm Q~17.0
+   EXISTING: 1n + 10u(0402, ~2.5u @5V), lead 50 nH max|Z|     8.88 ohm @ 6e+03 MHz | parallel-resonance peaks >0.3 ohm: 0.447 MHz |Z|=0.38 ohm Q~2.5; 163 MHz |Z|=2.49 ohm Q~10.5
+   |Z_rail| at 435 / 870 MHz: new 0.36 / 0.72 ohm ; existing 0.55 / 1.25 ohm
+Networks seen from device pins:
+   pin 13 NEW (15 nH + 2.2R, 100n)            max|Z| 17680.33 ohm @ 2.72e+03 MHz | parallel-resonance peaks >30 ohm: 2.72e+03 MHz |Z|=17680.33 ohm Q~45.6
+   pin 13 rejected variant (100n || 100p)     max|Z| 18974.97 ohm @ 2.72e+03 MHz | parallel-resonance peaks >30 ohm: 513 MHz |Z|=64.58 ohm Q~0.1; 2.72e+03 MHz |Z|=18974.97 ohm Q~45.2
+   pin 13 EXISTING (20 nH, 100n)              max|Z| 31971.52 ohm @ 2.41e+03 MHz | parallel-resonance peaks >30 ohm: 2.41e+03 MHz |Z|=31971.52 ohm Q~68.1
+   VEN1 pin (1 nF || 1.96k)                   max|Z|  1235.49 ohm @ 0.1 MHz | parallel-resonance peaks >2500 ohm: none
+   VEN2 pin (1 nF || 6.04k)                   max|Z|  1539.00 ohm @ 0.1 MHz | parallel-resonance peaks >7000 ohm: none
+   BIAS pin 12 NEW (0R to rail node, no cap)  max|Z|    80.39 ohm @ 6e+03 MHz | parallel-resonance peaks >3 ohm: none
+   BIAS pin 12 rejected variant (+1 nF at pin) max|Z|    20.23 ohm @ 98.4 MHz | parallel-resonance peaks >3 ohm: 98.4 MHz |Z|=20.23 ohm Q~15.2
+   VCC1 L-C series loop NEW: f0 = 3.9 MHz, Z0 = 0.41 ohm, Q = 0.18
+   VCC1 L-C series loop EXISTING: f0 = 3.4 MHz, Z0 = 0.47 ohm, Q = 3.13
+   rail->VCC1 cold-node voltage coupling at 435 MHz: new -16.9 dB, existing -20.8 dB (before L1 and the device's own S32)
+   keying a 2 A step through a 50 nH supply lead, NEW (67.0 uF effective): surge impedance 27 mOhm -> ~55 mV ring amplitude (undamped estimate; the 40 mOhm polymer ESR ~ critically damps the NEW rail)
+   keying a 2 A step through a 50 nH supply lead, NEW without the polymer cap (20.0 uF effective): surge impedance 50 mOhm -> ~100 mV ring amplitude (undamped estimate; the 40 mOhm polymer ESR ~ critically damps the NEW rail)
+   keying a 2 A step through a 50 nH supply lead, EXISTING (2.5 uF effective): surge impedance 141 mOhm -> ~283 mV ring amplitude (undamped estimate; the 40 mOhm polymer ESR ~ critically damps the NEW rail)
+ngspice cross-check of rail |Z| (701 points 100 kHz-6 GHz): max deviation 0.002 dB

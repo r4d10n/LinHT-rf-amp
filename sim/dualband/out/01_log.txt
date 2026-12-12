@@ -1,0 +1,37 @@
+device VHF: Pmax 37.89 dBm Ropt 2.02 Ls 1.10 nH | UHF: Pmax 39.00 dBm Ropt 2.42 Ls 0.07 nH
+A  fixed wideband, 2 sections          ideal values    VHF 32.26..37.39 dBm (mismatch 5.41 loss 0.30; alt model min 34.41) | UHF 33.37..35.73 dBm (mismatch 3.52 loss 2.82)
+      Lf 56.0 nH  L [np.float64(5.14), np.float64(5.49)] nH  Cfixed [np.float64(65.9), np.float64(47.0), np.float64(39.2)] pF  Cswitched [0.0, 0.0, 0.0] pF
+A  fixed wideband, 2 sections          standard values VHF 32.22..37.26 dBm (mismatch 5.45 loss 0.29; alt model min 34.42) | UHF 32.81..35.32 dBm (mismatch 4.22 loss 2.53)
+      Lf 56.0 nH  L [np.float64(5.6), np.float64(5.6)] nH  Cfixed [np.float64(68.0), np.float64(47.0), np.float64(36.0)] pF  Cswitched [0.0, 0.0, 0.0] pF
+A' fixed wideband, 3 sections          ideal values    VHF 35.95..37.38 dBm (mismatch 1.63 loss 0.40; alt model min 36.06) | UHF 37.07..37.46 dBm (mismatch 0.58 loss 1.91)
+      Lf 55.8 nH  L [np.float64(2.59), np.float64(4.69), np.float64(5.94)] nH  Cfixed [np.float64(62.4), np.float64(52.2), np.float64(61.5), np.float64(23.9)] pF  Cswitched [0.0, 0.0, 0.0, 0.0] pF
+A' fixed wideband, 3 sections          standard values VHF 35.62..37.42 dBm (mismatch 1.86 loss 0.40; alt model min 36.21) | UHF 36.65..37.34 dBm (mismatch 0.41 loss 1.98)
+      Lf 56.0 nH  L [np.float64(2.7), np.float64(4.7), np.float64(6.0)] nH  Cfixed [np.float64(62.0), np.float64(51.0), np.float64(62.0), np.float64(24.0)] pF  Cswitched [0.0, 0.0, 0.0, 0.0] pF
+B  2 sections, switch at C3            ideal values    VHF 35.69..36.95 dBm (mismatch 1.63 loss 0.84; alt model min 35.21) | UHF 36.80..37.69 dBm (mismatch 0.14 loss 2.07)
+      Lf 56.0 nH  L [np.float64(1.69), np.float64(7.94)] nH  Cfixed [np.float64(96.0), np.float64(69.7), np.float64(16.7)] pF  Cswitched [0.0, 0.0, np.float64(55.5)] pF
+B  2 sections, switch at C3            standard values VHF 34.97..37.00 dBm (mismatch 2.06 loss 0.86; alt model min 35.46) | UHF 35.97..36.54 dBm (mismatch 1.18 loss 2.39)
+      Lf 56.0 nH  L [np.float64(1.8), np.float64(8.1)] nH  Cfixed [np.float64(100.0), np.float64(68.0), np.float64(18.0)] pF  Cswitched [0.0, 0.0, np.float64(56.0)] pF
+B  2 sections, switch at C2            ideal values    VHF 35.48..36.69 dBm (mismatch 1.68 loss 1.02; alt model min 35.59) | UHF 36.59..37.77 dBm (mismatch 1.46 loss 1.30)
+      Lf 55.9 nH  L [np.float64(4.91), np.float64(11.85)] nH  Cfixed [np.float64(58.0), np.float64(33.0), np.float64(18.7)] pF  Cswitched [0.0, np.float64(83.2), 0.0] pF
+B  2 sections, switch at C2            standard values VHF 35.03..36.41 dBm (mismatch 1.68 loss 1.18; alt model min 35.40) | UHF 36.52..37.68 dBm (mismatch 1.58 loss 1.23)
+      Lf 56.0 nH  L [np.float64(4.7), np.float64(12.1)] nH  Cfixed [np.float64(56.0), np.float64(33.0), np.float64(18.0)] pF  Cswitched [0.0, np.float64(91.0), 0.0] pF
+B  2 sections, switch at C1 (pads)     ideal values    VHF 33.25..34.99 dBm (mismatch 3.40 loss 1.25; alt model min 32.66) | UHF 34.36..36.77 dBm (mismatch 3.03 loss 2.15)
+      Lf 55.9 nH  L [np.float64(6.22), np.float64(8.88)] nH  Cfixed [np.float64(57.8), np.float64(33.5), np.float64(30.0)] pF  Cswitched [np.float64(179.7), 0.0, 0.0] pF
+B  2 sections, switch at C1 (pads)     standard values VHF 33.17..34.63 dBm (mismatch 3.44 loss 1.28; alt model min 32.41) | UHF 34.31..36.62 dBm (mismatch 3.10 loss 2.10)
+      Lf 56.0 nH  L [np.float64(6.0), np.float64(8.2)] nH  Cfixed [np.float64(62.0), np.float64(36.0), np.float64(30.0)] pF  Cswitched [np.float64(180.0), 0.0, 0.0] pF
+C  2 sections, switches at C2+C3       ideal values    VHF 36.32..37.17 dBm (mismatch 0.96 loss 0.67; alt model min 35.80) | UHF 37.43..37.77 dBm (mismatch 0.69 loss 1.38)
+      Lf 55.6 nH  L [np.float64(3.04), np.float64(14.01)] nH  Cfixed [np.float64(88.6), np.float64(40.6), np.float64(7.3)] pF  Cswitched [0.0, np.float64(85.1), np.float64(31.1)] pF
+C  2 sections, switches at C2+C3       standard values VHF 36.09..37.15 dBm (mismatch 1.09 loss 0.72; alt model min 35.93) | UHF 36.73..37.83 dBm (mismatch 0.65 loss 1.63)
+      Lf 56.0 nH  L [np.float64(3.3), np.float64(15.0)] nH  Cfixed [np.float64(91.0), np.float64(39.0), np.float64(6.2)] pF  Cswitched [0.0, np.float64(91.0), np.float64(30.0)] pF
+C  2 sections, switches at C1+C2       ideal values    VHF 35.70..36.60 dBm (mismatch 1.36 loss 1.10; alt model min 35.10) | UHF 36.81..37.92 dBm (mismatch 1.37 loss 1.08)
+      Lf 53.8 nH  L [np.float64(5.97), np.float64(17.35)] nH  Cfixed [np.float64(52.6), np.float64(25.3), np.float64(13.5)] pF  Cswitched [np.float64(81.2), np.float64(83.4), 0.0] pF
+C  2 sections, switches at C1+C2       standard values VHF 35.50..36.65 dBm (mismatch 1.57 loss 1.08; alt model min 35.04) | UHF 36.01..37.88 dBm (mismatch 2.18 loss 1.03)
+      Lf 56.0 nH  L [np.float64(6.0), np.float64(18.0)] nH  Cfixed [np.float64(51.0), np.float64(24.0), np.float64(13.0)] pF  Cswitched [np.float64(82.0), np.float64(82.0), 0.0] pF
+D  2 sections, switches at C1+C2+C3    ideal values    VHF 36.63..36.97 dBm (mismatch 0.45 loss 1.14; alt model min 36.14) | UHF 37.76..37.86 dBm (mismatch 0.55 loss 0.81)
+      Lf 55.9 nH  L [np.float64(4.19), np.float64(21.63)] nH  Cfixed [np.float64(34.2), np.float64(27.1), np.float64(6.0)] pF  Cswitched [np.float64(138.2), np.float64(98.3), np.float64(26.8)] pF
+D  2 sections, switches at C1+C2+C3    standard values VHF 36.56..36.90 dBm (mismatch 0.45 loss 1.29; alt model min 36.08) | UHF 37.62..37.77 dBm (mismatch 0.69 loss 0.76)
+      Lf 56.0 nH  L [np.float64(3.9), np.float64(21.5)] nH  Cfixed [np.float64(30.0), np.float64(27.0), np.float64(5.1)] pF  Cswitched [np.float64(150.0), np.float64(100.0), np.float64(30.0)] pF
+C' 3 sections, switches at C3+C4       ideal values    VHF 36.54..37.34 dBm (mismatch 0.86 loss 0.55; alt model min 35.95) | UHF 37.66..37.74 dBm (mismatch 0.39 loss 1.28)
+      Lf 50.6 nH  L [np.float64(0.83), np.float64(3.58), np.float64(15.54)] nH  Cfixed [np.float64(89.7), np.float64(62.5), np.float64(30.3), np.float64(7.1)] pF  Cswitched [0.0, 0.0, np.float64(64.4), np.float64(24.3)] pF
+C' 3 sections, switches at C3+C4       standard values VHF 36.41..37.34 dBm (mismatch 1.00 loss 0.53; alt model min 35.91) | UHF 37.51..37.90 dBm (mismatch 0.37 loss 1.32)
+      Lf 47.0 nH  L [np.float64(1.0), np.float64(3.3), np.float64(15.0)] nH  Cfixed [np.float64(91.0), np.float64(56.0), np.float64(30.0), np.float64(7.5)] pF  Cswitched [0.0, 0.0, np.float64(62.0), np.float64(24.0)] pF

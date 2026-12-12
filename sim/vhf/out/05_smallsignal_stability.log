@@ -1,0 +1,69 @@
+=== final circuit, Vcc = 5.0 V (3 dB input pad fitted) ===
+  f[MHz]   S11     S21     S12     S22   [dB]
+   136   -23.7   32.62   -75.9    -4.1
+   140   -24.2   32.74   -73.2    -4.3
+   144   -25.5   32.58   -79.4    -4.6
+   146   -24.4   32.67   -74.5    -4.5
+   148   -25.2   32.81   -79.2    -4.6
+   155   -21.3   32.91   -65.3    -5.2
+   162   -22.5   32.31   -82.3    -5.1
+   168   -21.8   32.40   -71.8    -5.3
+   174   -20.7   32.09   -72.2    -5.8
+  gain 32.0..32.9 dB (ripple 0.95 dB) ; out-of-band gain peak 32.9 dB at 155 MHz
+  NOTE: S22 is poor by design - the pads are presented with the large-signal power load, not the small-signal conjugate.
+
+=== evidence for the stabilising parts (mu = source-side, mu' = load-side geometric stability factor) ===
+  bare device, VCC1 port terminated in 50 ohm:        mu_min 1.05  mu'_min 1.08  -> unconditionally stable
+  bare device, VCC1 = 56 nH + decoupling (no R8):     mu_min -1.17@62 MHz  max|S11| 1.14@62 MHz  -> the inductive stage-1 collector load creates negative input resistance at 40-90 MHz
+  no R7, no R8, no pad                           G  37.9.. 39.1 dB  S11<=  -10.0  S22  -6.0.. -4.0 | mu_min -2.62@  44  mu'_min  0.78@  67  (20-130 MHz: -2.62/ 0.78)
+  R7=220 only                                    G  36.2.. 37.4 dB  S11<=  -11.6  S22  -5.9.. -4.0 | mu_min  1.02@  10  mu'_min  1.01@1868  (20-130 MHz:  1.02/ 1.14)
+  R7=500 only (vendor value at the pin)          G  37.1.. 38.3 dB  S11<=  -12.1  S22  -5.9.. -4.0 | mu_min  0.89@  67  mu'_min  0.92@  67  (20-130 MHz:  0.89/ 0.92)
+  R8=120 only                                    G  36.9.. 37.8 dB  S11<=   -9.2  S22  -6.0.. -4.1 | mu_min -2.60@  44  mu'_min  0.88@  67  (20-130 MHz: -2.60/ 0.88)
+  R8=120 + R7=500                                G  36.0.. 36.9 dB  S11<=  -12.2  S22  -6.0.. -4.1 | mu_min  1.02@  10  mu'_min  1.01@1868  (20-130 MHz:  1.02/ 1.04)
+  R8=120 + R7=220 (chosen), no pad               G  35.0.. 35.9 dB  S11<=  -12.6  S22  -5.9.. -4.1 | mu_min  1.02@  10  mu'_min  1.01@1865  (20-130 MHz:  1.02/ 1.28)
+  R8=120 + R7=220 + 3 dB pad (chosen)            G  32.0.. 32.9 dB  S11<=  -18.7  S22  -5.9.. -4.1 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.56)
+  R8=240 + R7=440 (both stabilisers halved), no pad G  36.4.. 37.5 dB  S11<=  -12.5  S22  -5.9.. -4.1 | mu_min  1.01@  67  mu'_min  1.01@  67  (20-130 MHz:  1.01/ 1.01)
+
+=== VCC1 (interstage) inductor sweep, R8=120, R7=220, pad ===
+  L1 = 27 nH                                     G  32.8.. 33.7 dB  S11<=  -17.0  S22  -5.6.. -3.9 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.84)
+  L1 = 33 nH                                     G  32.6.. 33.6 dB  S11<=  -17.5  S22  -5.7.. -3.9 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.76)
+  L1 = 39 nH                                     G  32.4.. 33.4 dB  S11<=  -17.9  S22  -5.8.. -4.0 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.68)
+  L1 = 47 nH                                     G  32.2.. 33.2 dB  S11<=  -18.3  S22  -5.8.. -4.0 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.60)
+  L1 = 56 nH                                     G  32.0.. 32.9 dB  S11<=  -18.7  S22  -5.9.. -4.1 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.56)
+  L1 = 68 nH                                     G  31.7.. 32.7 dB  S11<=  -19.0  S22  -6.0.. -4.1 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.55)
+  L1 = 82 nH                                     G  31.5.. 32.4 dB  S11<=  -19.3  S22  -6.0.. -4.2 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.50)
+  L1 = 100 nH                                    G  31.4.. 32.2 dB  S11<=  -19.6  S22  -6.0.. -4.2 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.50)
+  without R8:
+  L1 = 39 nH, R8 open                            G  33.7.. 35.0 dB  S11<=  -16.7  S22  -5.7.. -3.8 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.56)
+  L1 = 56 nH, R8 open                            G  33.2.. 34.4 dB  S11<=  -17.6  S22  -5.9.. -4.0 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.26)
+  L1 = 82 nH, R8 open                            G  32.6.. 33.7 dB  S11<=  -18.4  S22  -6.0.. -4.1 | mu_min  1.02@  10  mu'_min  2.01@1441  (20-130 MHz:  1.02/ 2.15)
+
+=== supply-voltage files (chosen circuit, pad omitted = worst case) ===
+  Vcc = 2.5 V                                    G  33.9.. 35.0 dB  S11<=  -13.4  S22  -6.2.. -4.4 | mu_min  1.02@  10  mu'_min  1.01@1867  (20-130 MHz:  1.02/ 1.33)
+  Vcc = 3.0 V                                    G  34.3.. 35.3 dB  S11<=  -14.2  S22  -6.1.. -4.4 | mu_min  1.02@  11  mu'_min  1.01@1867  (20-130 MHz:  1.02/ 1.35)
+  Vcc = 3.3 V                                    G  34.5.. 35.5 dB  S11<=  -13.5  S22  -6.0.. -4.2 | mu_min  1.02@  12  mu'_min  1.01@1868  (20-130 MHz:  1.02/ 1.33)
+  Vcc = 3.6 V                                    G  34.6.. 35.6 dB  S11<=  -13.2  S22  -6.1.. -4.3 | mu_min  1.02@  12  mu'_min  1.01@1868  (20-130 MHz:  1.02/ 1.31)
+  Vcc = 4.2 V                                    G  34.8.. 35.7 dB  S11<=  -12.6  S22  -6.1.. -4.1 | mu_min  1.02@  12  mu'_min  1.01@1866  (20-130 MHz:  1.02/ 1.32)
+  Vcc = 4.6 V                                    G  34.9.. 35.9 dB  S11<=  -13.8  S22  -5.8.. -4.1 | mu_min  1.02@  10  mu'_min  1.01@1867  (20-130 MHz:  1.02/ 1.33)
+  Vcc = 5.0 V                                    G  35.0.. 35.9 dB  S11<=  -12.6  S22  -5.9.. -4.1 | mu_min  1.02@  10  mu'_min  1.01@1865  (20-130 MHz:  1.02/ 1.28)
+  Vcc = 5.5 V                                    G  35.0.. 35.9 dB  S11<=  -13.2  S22  -5.8.. -3.9 | mu_min  1.02@  12  mu'_min  1.01@1867  (20-130 MHz:  1.02/ 1.34)
+
+=== 300-run tolerance Monte Carlo (no pad): min mu 1.015, min mu' 1.009; in 20-130 MHz: 1.02 / 1.27 ===
+
+=== worst case over terminations (chosen circuit without the pad) ===
+  load VSWR 3.5: max |Gamma_in| = 0.991 at 1865 MHz ; source VSWR same: max |Gamma_out| = 0.985 at 10 MHz
+  load VSWR 10.0: max |Gamma_in| = 0.991 at 1865 MHz ; source VSWR same: max |Gamma_out| = 0.985 at 10 MHz
+  load VSWR inf (|G|=1): max |Gamma_in| = 0.991 at 1865 MHz ; source VSWR same: max |Gamma_out| = 0.985 at 10 MHz
+  VCC1-port loop, max |Gamma_dev2 * Gamma_net2| over all reactive source/load terminations (<1 required):
+    chosen (R8=120, R7=220, 3 dB pad)    0.749 at 15 MHz
+    chosen but pad omitted               1.027 at 14 MHz
+    pad omitted, R7 lowered to 150       0.958 at 11 MHz
+    R8 open, pad fitted                  0.906 at 1772 MHz
+    R8 open, pad omitted                 1.035 at 14 MHz
+  -> the 3 dB pad is part of the stabilisation (keeps the source from being fully reflective); if it must be
+     omitted, lower R7 to 150 ohm.
+
+  Unverified: > 2 GHz (no data; vendor datasheet shows mu >= 1 to 20 GHz on its EVB), large-signal / parametric stability,
+  bias ramp-up transients (AN007), temperature (-40 C raises gain ~1.5 dB).
+
+wrote out/05_smallsignal_stability.png, out/05_stability_circles.png

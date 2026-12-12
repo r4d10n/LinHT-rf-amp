@@ -1,0 +1,66 @@
+{
+ "target_k_per_w": 6,
+ "sink": "bare bottom land 10 x 10 mm under U1 through the TIM, isothermal",
+ "results": [
+  {
+   "case": "open_vias",
+   "description": "EP vias open (plated barrels only), TIM 3 W/mK 0.25 mm",
+   "power_w": 3.6,
+   "theta_pad_to_sink_k_per_w": 10.27,
+   "pad_rise_mean_k": 37.0,
+   "pad_rise_max_k": 40.9,
+   "bottom_hot_spot_rise_k": 17.3,
+   "heat_into_sink_fraction": 0.983,
+   "n_plated_holes": 119,
+   "meets_target": false
+  },
+  {
+   "case": "solder_filled",
+   "description": "all vias solder-filled (55 W/mK), TIM 3 W/mK 0.25 mm",
+   "power_w": 3.6,
+   "theta_pad_to_sink_k_per_w": 9.22,
+   "pad_rise_mean_k": 33.2,
+   "pad_rise_max_k": 36.9,
+   "bottom_hot_spot_rise_k": 18.1,
+   "heat_into_sink_fraction": 0.984,
+   "n_plated_holes": 119,
+   "meets_target": false
+  },
+  {
+   "case": "copper_filled",
+   "description": "all vias copper-filled (385 W/mK), TIM 3 W/mK 0.25 mm",
+   "power_w": 3.6,
+   "theta_pad_to_sink_k_per_w": 7.45,
+   "pad_rise_mean_k": 26.8,
+   "pad_rise_max_k": 30.2,
+   "bottom_hot_spot_rise_k": 19.6,
+   "heat_into_sink_fraction": 0.987,
+   "n_plated_holes": 119,
+   "meets_target": false
+  },
+  {
+   "case": "solder_filled_thin_tim",
+   "description": "vias solder-filled, TIM 5 W/mK 0.10 mm",
+   "power_w": 3.6,
+   "theta_pad_to_sink_k_per_w": 7.72,
+   "pad_rise_mean_k": 27.8,
+   "pad_rise_max_k": 31.3,
+   "bottom_hot_spot_rise_k": 11.1,
+   "heat_into_sink_fraction": 0.992,
+   "n_plated_holes": 119,
+   "meets_target": false
+  },
+  {
+   "case": "copper_filled_thin_tim",
+   "description": "vias copper-filled, TIM 5 W/mK 0.10 mm",
+   "power_w": 3.6,
+   "theta_pad_to_sink_k_per_w": 5.73,
+   "pad_rise_mean_k": 20.6,
+   "pad_rise_max_k": 23.8,
+   "bottom_hot_spot_rise_k": 12.3,
+   "heat_into_sink_fraction": 0.994,
+   "n_plated_holes": 119,
+   "meets_target": true
+  }
+ ]
+}

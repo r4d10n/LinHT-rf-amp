@@ -1,0 +1,214 @@
+(footprint "L_Coilcraft_0908SQ-27N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Coilcraft 0908SQ square air core inductor 27.3 nH, body 2.972x2.134x1.829 mm, land pattern Coilcraft Doc 617-2 (pads 0.64x2.8 mm, pitch 2.57 mm)")
+	(tags "inductor air core coilcraft 0908SQ")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "b39282b3-523d-5926-b692-734c8aa28a5a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Value" "L_Coilcraft_0908SQ-27N"
+		(at 0 2.3 0)
+		(layer "F.Fab")
+		(uuid "66023fcc-b864-52e7-ade0-29545679f460")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.coilcraft.com/getmedia/b4a6ff85-4c1f-448e-aea7-541369538706/sq_spring.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fdbe48e6-cbaf-50eb-a015-04fe83e32378")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Description" "Square air core inductor 27.3 nH, Irms 4.4 A"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a0f5b95a-1e4e-5e9e-9430-d91e84262744")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.7150 -1.5600)
+		(end 0.7150 -1.5600)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bd89c9c0-fbdf-53cd-872a-e4314b1f3da9")
+	)
+	(fp_line
+		(start -0.7150 1.5600)
+		(end 0.7150 1.5600)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4e490a1e-c9e2-5f0d-a48a-71268db6ddc7")
+	)
+	(fp_rect
+		(start -1.4860 -1.0670)
+		(end 1.4860 1.0670)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d59da5f0-df10-5ee4-b0c5-b3137b53e479")
+	)
+	(fp_line
+		(start -1.3802 -1.0670)
+		(end -1.2202 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "985f519c-d860-5ba7-8227-afa0d1ea8593")
+	)
+	(fp_line
+		(start -1.0088 -1.0670)
+		(end -0.8488 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3dc1bd65-d857-55bb-98b3-5a6d8757b14b")
+	)
+	(fp_line
+		(start -0.6372 -1.0670)
+		(end -0.4773 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7a963eab-f749-517f-9369-a315d627db50")
+	)
+	(fp_line
+		(start -0.2658 -1.0670)
+		(end -0.1058 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8f420e09-7291-55bb-9c9b-a996f7619a0e")
+	)
+	(fp_line
+		(start 0.1058 -1.0670)
+		(end 0.2658 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "19c78ec3-60c7-5e45-8b22-ce0be4957577")
+	)
+	(fp_line
+		(start 0.4773 -1.0670)
+		(end 0.6372 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "96a140fe-d38b-5793-883b-814e28bda9cd")
+	)
+	(fp_line
+		(start 0.8488 -1.0670)
+		(end 1.0088 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "518e6ce1-664c-5bc6-85be-6cb4c1e9a155")
+	)
+	(fp_line
+		(start 1.2202 -1.0670)
+		(end 1.3802 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0353cccb-a237-505c-89af-0c41c2edfb7b")
+	)
+	(fp_rect
+		(start -1.7050 -1.5000)
+		(end 1.7050 1.5000)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "906a0911-b2b9-5c46-b786-d8f8f73a8e49")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0135bde8-01a9-5651-9808-82da9e3829a1")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.2850 0)
+		(size 0.64 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "5c0152e7-5e06-5c13-a9f0-080e95822c80")
+	)
+	(pad "2" smd roundrect
+		(at 1.2850 0)
+		(size 0.64 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "8c1f9f9b-316e-5d8d-9ad3-182e26deef34")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Parts.3dshapes/Coilcraft_0908SQ-27N.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

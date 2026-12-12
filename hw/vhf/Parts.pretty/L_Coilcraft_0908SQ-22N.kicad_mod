@@ -1,0 +1,204 @@
+(footprint "L_Coilcraft_0908SQ-22N"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Coilcraft 0908SQ square air core inductor 21.5 nH, body 2.565x2.134x1.829 mm, land pattern Coilcraft Doc 617-2 (pads 0.64x2.8 mm, pitch 2.18 mm)")
+	(tags "inductor air core coilcraft 0908SQ")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "383f6800-6df1-5a35-912f-f8147bd93997")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Value" "L_Coilcraft_0908SQ-22N"
+		(at 0 2.3 0)
+		(layer "F.Fab")
+		(uuid "1298b566-792f-5b71-a3db-4a7c48b44eae")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.coilcraft.com/getmedia/b4a6ff85-4c1f-448e-aea7-541369538706/sq_spring.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "74e01960-4fa5-5b22-97a2-79db86ae02e3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(property "Description" "Square air core inductor 21.5 nH, Irms 4.4 A"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af511c80-1443-58cf-9a4b-b95f8dc1fee3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.5200 -1.5600)
+		(end 0.5200 -1.5600)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "144aba97-9e35-5537-b9a6-e89ac6dbbe1b")
+	)
+	(fp_line
+		(start -0.5200 1.5600)
+		(end 0.5200 1.5600)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fda96ea0-86d0-50b7-8f4d-01e26ac4c452")
+	)
+	(fp_rect
+		(start -1.2825 -1.0670)
+		(end 1.2825 1.0670)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e7d1be79-bb52-5d3c-9522-6b8e03072c6b")
+	)
+	(fp_line
+		(start -1.1793 -1.0670)
+		(end -1.0193 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ceba0339-92e9-5683-b608-b63a3d7beca4")
+	)
+	(fp_line
+		(start -0.8129 -1.0670)
+		(end -0.6529 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "05758b77-c005-585e-9d55-4e4bd23dda7b")
+	)
+	(fp_line
+		(start -0.4464 -1.0670)
+		(end -0.2864 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0cb6fe57-87a6-5d8a-973c-aee62afb4d07")
+	)
+	(fp_line
+		(start -0.0800 -1.0670)
+		(end 0.0800 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "aa43456f-5a6d-548c-af77-b448c08ec5c9")
+	)
+	(fp_line
+		(start 0.2864 -1.0670)
+		(end 0.4464 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "255e317b-9bc6-558b-9f99-1d51732674c0")
+	)
+	(fp_line
+		(start 0.6529 -1.0670)
+		(end 0.8129 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "85e44a1d-8436-51c7-86c0-032636bd3264")
+	)
+	(fp_line
+		(start 1.0193 -1.0670)
+		(end 1.1793 1.0670)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c5982066-bd04-521f-b673-fd1d6b0e8a89")
+	)
+	(fp_rect
+		(start -1.5100 -1.5000)
+		(end 1.5100 1.5000)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b3cb7c62-c443-5416-af3e-aca09d47caa4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "fe649d02-6269-5cc5-9364-60a31048ea7b")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.0900 0)
+		(size 0.64 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "65700047-c016-58af-8ebe-2e9cb708b883")
+	)
+	(pad "2" smd roundrect
+		(at 1.0900 0)
+		(size 0.64 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "0224e356-2316-5ddd-93df-74de16b159cc")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Parts.3dshapes/Coilcraft_0908SQ-22N.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

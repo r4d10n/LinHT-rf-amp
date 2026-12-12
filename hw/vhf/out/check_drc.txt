@@ -1,0 +1,4 @@
+DRC: 0 errors, 2 warnings, 0 unconnected, 0 parity issues
+   ('warning', 'lib_footprint_mismatch') 2
+  [warning] lib_footprint_mismatch: Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'. | Footprint J2 @(2.54,13.50)
+  [warning] lib_footprint_mismatch: Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'. | Footprint J3 @(39.96,13.50)

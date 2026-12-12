@@ -1,0 +1,42 @@
+vendor 146-166 MHz tune, 25 C: PAE at connector [57.7 58.5 59.3 60.2 61.2 58.5 58.  57.2 55.9 54.  51.3] %
+  -> efficiency referred to the device pads: [64.8 65.9 67.2 68.6 70.1 67.5 67.4 67.1 66.2 64.6 62.1] %  (load moves from the max-power point at 146 towards the max-efficiency point at 154)
+
+ f[MHz] Pout[W] Ppads[W] | eta=65 %: Pdc[W] Icc[A] die[W] passives[W] total heat[W] | eta=60 %: Pdc Icc die total
+   136   5.18    5.79  |         8.90   1.78   3.12    0.61        3.72       |        9.64  1.93  3.86  4.47
+   140   5.35    6.01  |         9.24   1.85   3.23    0.65        3.89       |       10.01  2.00  4.00  4.66
+   144   5.40    6.09  |         9.37   1.87   3.28    0.69        3.97       |       10.16  2.03  4.06  4.75
+   146   5.40    6.11  |         9.40   1.88   3.29    0.70        3.99       |       10.18  2.04  4.07  4.78
+   148   5.40    6.12  |         9.41   1.88   3.30    0.72        4.02       |       10.20  2.04  4.08  4.80
+   155   5.35    6.14  |         9.44   1.89   3.30    0.78        4.09       |       10.23  2.05  4.09  4.87
+   162   5.29    6.14  |         9.45   1.89   3.31    0.85        4.16       |       10.24  2.05  4.10  4.95
+   168   5.22    6.15  |         9.46   1.89   3.31    0.93        4.24       |       10.25  2.05  4.10  5.03
+   174   5.13    6.15  |         9.46   1.89   3.31    1.02        4.33       |       10.25  2.05  4.10  5.12
+
+thermal design point (worst frequency, eta 60 %): die 4.10 W (stage 2 ~3.62 W, stage 1 ~0.48 W), matching/filter parts 1.02 W, total 5.12 W while transmitting
+  quiescent (enabled, no RF): 1.24 W ; mismatch 2:1 can raise die dissipation by ~25 % (current-limited phase angles)
+  junction rise above package base: stage 2 72 C (20 C/W), stage 1 38 C (80 C/W)
+  package base allowed for Tj <= 190 C: 118 C  (but the datasheet operating limit for the base is 85 C -> 85 C governs)
+  package base allowed for Tj <= 160 C: 88 C  (but the datasheet operating limit for the base is 85 C -> 85 C governs)
+
+=== thermal resistance of the via array under the 1.7 x 1.7 mm exposed pad (barrel conduction only) ===
+  9 x 0.3 mm, board 1.0 mm, 20 um plating, empty:  16.4 C/W ->   67 C drop at 4.1 W
+  9 x 0.3 mm, board 1.0 mm, 20 um plating, solder-filled:  11.5 C/W ->   47 C drop at 4.1 W
+  9 x 0.3 mm, board 0.8 mm, 20 um plating, solder-filled:   9.2 C/W ->   38 C drop at 4.1 W
+  9 x 0.3 mm, board 0.6 mm, 20 um plating, solder-filled:   6.9 C/W ->   28 C drop at 4.1 W
+  16 x 0.2 mm, board 0.8 mm, 20 um plating, solder-filled:   9.2 C/W ->   38 C drop at 4.1 W
+  with a ring of 16 extra 0.3 mm ground vias within 3 mm (top-copper spreading 10.8 C/W + ring 9.2 C/W) in parallel, board 1.0 mm: 7.3 C/W
+  with a ring of 16 extra 0.3 mm ground vias within 3 mm (top-copper spreading 10.8 C/W + ring 7.4 C/W) in parallel, board 0.8 mm: 6.1 C/W
+  plus lateral spreading into the ground pours through the GND/NC pins and ~0.5 C/W for a 10x10 mm gap pad (0.5 mm, 3 W/mK): 1.7 C/W
+
+=== required heat-sink (PCB bottom / enclosure -> ambient) thermal resistance for package base <= 85 C ===
+  R_board = pad-to-heatsink resistance of the PCB + interface (see above).  TX periods assumed short vs the sink time constant.
+  ambient  duty   R_board= 4.0   R_board= 6.0   R_board= 8.0   R_board=10.0
+   40 C   100 %      5.6 C/W      4.0 C/W      2.4 C/W      0.8 C/W
+   40 C    50 %     11.2 C/W      8.0 C/W      4.8 C/W      1.6 C/W
+   40 C    33 %     16.9 C/W     12.1 C/W      7.2 C/W      2.4 C/W
+   50 C   100 %      3.6 C/W      2.0 C/W      0.4 C/W      n/a    
+   50 C    50 %      7.3 C/W      4.1 C/W      0.9 C/W      n/a    
+   50 C    33 %     11.0 C/W      6.2 C/W      1.3 C/W      n/a    
+  n/a = not achievable with that board path: the drop across the PCB alone exceeds the budget.
+  If the 85 C base limit is relaxed to the Tj <= 160 C criterion (base <= 88 C) add 0.5 C/W to the 100 % duty figures.
+wrote out/09_thermal.png

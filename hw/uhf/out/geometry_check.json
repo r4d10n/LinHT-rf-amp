@@ -1,0 +1,608 @@
+{
+ "board": "LinHT-rf-amp-uhf",
+ "checks": [
+  {
+   "id": "BRD",
+   "check": "outline W x H (recommended 34 x 18, limit 36 x 20) [mm]",
+   "measured": "36.00 x 18.00",
+   "status": "PASS"
+  },
+  {
+   "id": "BRD",
+   "check": "copper layers",
+   "measured": 4,
+   "status": "PASS"
+  },
+  {
+   "id": "BRD",
+   "check": "board thickness [mm]",
+   "measured": 0.982,
+   "status": "PASS"
+  },
+  {
+   "id": "BRD",
+   "check": "components on the bottom side",
+   "measured": 0,
+   "status": "PASS"
+  },
+  {
+   "id": "P1",
+   "check": "C10 centre from the package edge at pins 9/10 (<= 0.7 mm)",
+   "measured": "0.70",
+   "status": "PASS"
+  },
+  {
+   "id": "P1",
+   "check": "C11 site centre from the package edge (<= 0.7 mm)",
+   "measured": "0.85  (0.85: pad of C11 must clear pin 12 / BIAS by 0.15 mm)",
+   "status": "DEV"
+  },
+  {
+   "id": "P1",
+   "check": "C10 and C11 on opposite sides of the RF_OUT_PIN trace",
+   "measured": "C10 y-axis +0.91, C11 -0.91",
+   "status": "PASS"
+  },
+  {
+   "id": "P1",
+   "check": "C10 pad 1 / C11 pad 1 overlap the RF_OUT_PIN trace (0.9 mm wide on the axis)",
+   "measured": "pad-to-axis 0.43 / 0.43",
+   "status": "PASS"
+  },
+  {
+   "id": "P1",
+   "check": "C10 GND pad: two own vias within 0.3 mm (edge to edge)",
+   "measured": [
+    0.23,
+    0.23
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "P1",
+   "check": "C11 GND pad: own via within 0.3 mm",
+   "measured": [
+    0.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "P2",
+   "check": "L2 tee (neck centre) after C10 (1.0 - 1.5 mm)",
+   "measured": "1.50",
+   "status": "PASS"
+  },
+  {
+   "id": "P2",
+   "check": "L2 hot pad ON the RF_OUT_PIN trace",
+   "measured": "hot strip 2.25 mm north of the trace axis, joined by a 0.75 mm wide neck",
+   "status": "DEV"
+  },
+  {
+   "id": "P2",
+   "check": "L2 axis perpendicular to the RF trace",
+   "measured": "pads separated along y",
+   "status": "PASS"
+  },
+  {
+   "id": "P2",
+   "check": "C4 / C5 hot pads to the L2 cold pad, edge to edge [mm]",
+   "measured": "0.27 / 0.27",
+   "status": "PASS"
+  },
+  {
+   "id": "P2",
+   "check": "C4 / C5 GND pads: two vias each, in / at the pad edge (<= 0.3 mm)",
+   "measured": "[0.0, 0.0] / [0.07, 0.09]",
+   "status": "PASS"
+  },
+  {
+   "id": "P2",
+   "check": "+5V_PA feed enters the L2 cold pad between C4.1 and C5.1",
+   "measured": "feed x 17.26, C4.1 x 16.71, C5.1 x 17.59, feed width 1.50",
+   "status": "PASS"
+  },
+  {
+   "id": "P3",
+   "check": "package edge -> L3/L4 pad centre (<= 3.8 mm; vendor EVB 3.8, old board 6.6)",
+   "measured": "3.00",
+   "status": "PASS"
+  },
+  {
+   "id": "P3",
+   "check": "L3/L4 pad start after the L2 tee (1.0 - 1.5 mm)",
+   "measured": "pad centre 0.80, pad edge 0.37",
+   "status": "DEV"
+  },
+  {
+   "id": "P3",
+   "check": "gap between the L3 and L4 bodies (>= 0.5 mm)",
+   "measured": "0.70",
+   "status": "PASS"
+  },
+  {
+   "id": "P3",
+   "check": "L3, L4 oriented along the RF direction",
+   "measured": "0 / 0 deg",
+   "status": "PASS"
+  },
+  {
+   "id": "P4",
+   "check": "C12 / C13 / C14 hot pad to the common L3/L4 output pad (<= 1 mm)",
+   "measured": {
+    "C12": 0.51,
+    "C13": 0.51,
+    "C14": 0.76
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "P4",
+   "check": "GND vias at C12 (2), C13 (2), C14 (1), edge to edge [mm]",
+   "measured": {
+    "C12": [
+     0.06,
+     0.06
+    ],
+    "C13": [
+     0.0,
+     0.0
+    ],
+    "C14": [
+     0.0
+    ]
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "P4",
+   "check": "C15 in series within 2 mm of the common pad",
+   "measured": "0.53 (pad to pad), 1.42 (pad centres)",
+   "status": "PASS"
+  },
+  {
+   "id": "P5",
+   "check": "RF_OUT_PIN copper width pins -> L3/L4 (>= 0.9 mm)",
+   "measured": "track widths [0.75, 0.875, 0.9] mm: 0.75 = across pins 9+10 (pin span), 0.90 = main path, 0.75 vertical = L2 neck, 0.875 = L3/L4 pad bar",
+   "status": "PASS"
+  },
+  {
+   "id": "P5",
+   "check": "first 0.7 mm at the pins is 0.75 mm wide (span of pads 9 + 10)",
+   "measured": "0.75",
+   "status": "DEV"
+  },
+  {
+   "id": "P5",
+   "check": "no thermal reliefs (all zones connect pads solid)",
+   "measured": "all solid",
+   "status": "PASS"
+  },
+  {
+   "id": "P6",
+   "check": "L6 and L7 axes perpendicular",
+   "measured": "L6 along x, L7 along y",
+   "status": "PASS"
+  },
+  {
+   "id": "P6",
+   "check": "notch caps directly across the coil pads: C20-L6 / C22-L7 stub, pad to pad (<= 0.5 mm)",
+   "measured": "0.16 / 0.15",
+   "status": "PASS"
+  },
+  {
+   "id": "P6",
+   "check": "LPF shunt stubs C19 / C21 / C23 / L8, pad to node pad [mm]",
+   "measured": [
+    0.55,
+    0.62,
+    0.51,
+    0.39
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L2: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below",
+   "measured": "0/1054 sample points with copper, In2 solid: True",
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L2: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm)",
+   "measured": "7 / 8",
+   "status": "PASS"
+  },
+  {
+   "id": "KO",
+   "check": "L2: no top-layer GND pour within 0.5 mm of the coil body",
+   "measured": "0/1056 sample points with pour",
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L6: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below",
+   "measured": "0/992 sample points with copper, In2 solid: True",
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L6: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm)",
+   "measured": "3 / 4",
+   "status": "PASS"
+  },
+  {
+   "id": "KO",
+   "check": "L6: no top-layer GND pour within 0.5 mm of the coil body",
+   "measured": "0/924 sample points with pour",
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L7: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below",
+   "measured": "0/992 sample points with copper, In2 solid: True",
+   "status": "PASS"
+  },
+  {
+   "id": "P7",
+   "check": "L7: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm)",
+   "measured": "2 / 4",
+   "status": "PASS"
+  },
+  {
+   "id": "KO",
+   "check": "L7: no top-layer GND pour within 0.5 mm of the coil body",
+   "measured": "0/924 sample points with pour",
+   "status": "PASS"
+  },
+  {
+   "id": "P8",
+   "check": "C7 centre from the package edge at pins 3/4 (1.5 mm)",
+   "measured": "1.50",
+   "status": "PASS"
+  },
+  {
+   "id": "P8",
+   "check": "L5 node pad and C6 within the next 2.5 mm",
+   "measured": "L5 1.39, C6 1.87",
+   "status": "PASS"
+  },
+  {
+   "id": "P8",
+   "check": "pad R6-R7-R8 between J2 and C6",
+   "measured": "J2 pad end 5.08 < R6 6.09 < R7 6.60 < R8 7.11 < C6 8.48",
+   "status": "PASS"
+  },
+  {
+   "id": "P9",
+   "check": "L1 from pin 13 (<= 1.5 mm)",
+   "measured": "0.13 pad to pad, 0.84 pad centres",
+   "status": "PASS"
+  },
+  {
+   "id": "P9",
+   "check": "R4 after L1 / C3 at R4 (within 2.5 mm)",
+   "measured": "L1.2 -> R4 centre 1.38, R4.2 -> C3.1 0.96",
+   "status": "PASS"
+  },
+  {
+   "id": "P9",
+   "check": "C3 GND via in the pad edge",
+   "measured": [
+    0.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "P9",
+   "check": "R4 / C3 fed from the star (bulk caps), not from the L2 cold node",
+   "measured": "0.4 mm branch leaves the +5V_PA star pour at x 15.02, y 5.30; L2 feed leaves it at x 17.26",
+   "status": "PASS"
+  },
+  {
+   "id": "P10",
+   "check": "C1 at pin 16 / C2 at pin 15 (<= 1 mm, pad to pad)",
+   "measured": "0.17 / 0.14",
+   "status": "PASS"
+  },
+  {
+   "id": "P10",
+   "check": "R2 / R3 next to them (centre distance to C1 / C2)",
+   "measured": "0.95 / 2.07",
+   "status": "PASS"
+  },
+  {
+   "id": "P10",
+   "check": "U2, C8, R9, R10 near J1 (distance to the nearest header pin)",
+   "measured": {
+    "U2": 4.7,
+    "C8": 3.04,
+    "R9": 2.73,
+    "R10": 2.51
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "P10",
+   "check": "R5 at pin 12",
+   "measured": "0.88 pad to pad",
+   "status": "PASS"
+  },
+  {
+   "id": "P10",
+   "check": "R5 routed to +5V_PA at the C4/C5 node (L2 cold pad)",
+   "measured": "R5.2 -> L2 cold pad 0.35",
+   "status": "PASS"
+  },
+  {
+   "id": "P11",
+   "check": "TH1 within 2 mm of the U1 body, top side",
+   "measured": "1.05 (centre to body), GND pad to pin 5 pad 0.89",
+   "status": "PASS"
+  },
+  {
+   "id": "P11",
+   "check": "TH1 GND pad on top copper tied to the EP via field",
+   "measured": "0.25 mm track to pin 5 -> EP, plus GND pour",
+   "status": "PASS"
+  },
+  {
+   "id": "P12",
+   "check": "R12 pad 1 on the RF_ANT 50-ohm trace (no stub)",
+   "measured": "pad centre to trace axis 0.00",
+   "status": "PASS"
+  },
+  {
+   "id": "P12",
+   "check": "R12 near J3",
+   "measured": "3.52 mm before the J3 pad",
+   "status": "PASS"
+  },
+  {
+   "id": "P12",
+   "check": "R13, D2, C24, R14 within 3 mm of the R12 detector pad",
+   "measured": {
+    "R13": 1.83,
+    "D2": 1.75,
+    "C24": 2.98,
+    "R14": 2.24
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "P12",
+   "check": "VDET routing away from RF_M (min distance in plan view)",
+   "measured": "7.53 mm (VDET runs on In2 along the top board edge)",
+   "status": "PASS"
+  },
+  {
+   "id": "P13",
+   "check": "J1 -> Q1 -> (D1, C18, C16, C17 star) -> C4/C5/L2, x positions",
+   "measured": {
+    "J1 VIN pin": 9.65,
+    "Q1": 13.75,
+    "D1": 16.65,
+    "C18": 19.5,
+    "C16": 22.2,
+    "C17": 24.2,
+    "L2 cold pad": 17.15
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "P13",
+   "check": "+5V_PA star pour (>= 1.5 mm wide everywhere on the J1 -> L2 path)",
+   "measured": "pour 10.7 x 3.8 mm bbox, narrowest part on the path 1.58 mm (feed between C4 and C5), feed track 1.50",
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "voltage drop J1 -> L2 at 2.2 A (<= 60 mV): Q1 35 mV + copper estimate",
+   "measured": "35 + 5.8 = 40.8 mV (4.1 squares of 35 um copper at 85 C)",
+   "status": "PASS"
+  },
+  {
+   "id": "P14",
+   "check": "J2 and J3 at opposite board ends",
+   "measured": "pad centres 31.2 mm apart, x 2.54 / 33.46",
+   "status": "PASS"
+  },
+  {
+   "id": "P14",
+   "check": "input-side nets vs RF_M / filter nets: minimum distance (U1 and its EP via field in between, no parallel run)",
+   "measured": "7.9 mm",
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "50-ohm line width (0.35 mm) on the lines to the connectors",
+   "measured": {
+    "RF_ANT": [
+     0.35
+    ],
+    "RF_IN_CONN": [
+     0.35
+    ],
+    "RF_IN_M": [
+     0.35
+    ],
+    "RF_IN_PAD": [
+     0.35
+    ]
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "solid In1 (L2) ground under every RF track outside the coil cut-outs",
+   "measured": "0/334 sample points without L2 copper",
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "no routing on In1 / In2 / B.Cu under U1, output match and LPF",
+   "measured": "0 track segments in x 11.8..27.2, y 6.3..16.6",
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "In1 and B.Cu carry no tracks at all",
+   "measured": "none",
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "U1 GND pins: nearest plated GND via, edge to edge (<= 0.5 mm)",
+   "measured": {
+    "2": 0.15,
+    "5": 0.15,
+    "6": 0.15,
+    "7": 0.15,
+    "8": 0.15,
+    "11": 0.15,
+    "14": 0.15
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "shunt-part GND vias (count per pad, edge-to-edge distance <= 0.45 mm)",
+   "measured": {
+    "C10": [
+     0.23,
+     0.23
+    ],
+    "C12": [
+     0.06,
+     0.06
+    ],
+    "C13": [
+     0.0,
+     0.0
+    ],
+    "C4": [
+     0.0,
+     0.0
+    ],
+    "C5": [
+     0.07,
+     0.09
+    ],
+    "C11": [
+     0.0
+    ],
+    "C14": [
+     0.0
+    ],
+    "C19": [
+     0.04
+    ],
+    "C21": [
+     0.0
+    ],
+    "C23": [
+     0.0
+    ],
+    "L8": [
+     0.0
+    ],
+    "L5": [
+     0.17
+    ],
+    "R6": [
+     0.17
+    ],
+    "R8": [
+     0.17
+    ],
+    "R13": [
+     0.16
+    ],
+    "R14": [
+     0.15
+    ],
+    "C24": [
+     0.16
+    ],
+    "C1": [
+     0.07
+    ],
+    "C2": [
+     0.06
+    ],
+    "C3": [
+     0.0
+    ],
+    "C8": [
+     0.14
+    ],
+    "R9": [
+     0.13
+    ]
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "other GND pads",
+   "measured": {
+    "R1": "tied to U1 pin 2 -> EP (0.2 mm track)",
+    "TH1": "tied to U1 pin 5 -> EP",
+    "C16/C17/C18/D1": "0.4 mm tracks to 5 vias",
+    "Q1 gate": [
+     0.0
+    ]
+   },
+   "status": "PASS"
+  },
+  {
+   "id": "RT",
+   "check": "via fence: largest distance trace -> nearest GND via, north / south side (pitch <= 2.5 mm means <= ~1.8 mm)",
+   "measured": {
+    "J2 launch + input line": {
+     "N": 3.01,
+     "S": 2.83
+    },
+    "RF_M / RF_F1 (C15)": {
+     "N": 2.44,
+     "S": 2.71
+    },
+    "RF_ANT line + J3 launch": {
+     "N": 1.9,
+     "S": 4.04
+    }
+   },
+   "status": "DEV"
+  },
+  {
+   "id": "TH",
+   "check": "EP via array: count, pitch, drill, layers",
+   "measured": "16 vias, 0.45 mm pitch, 0.25 mm drill, pads on all 4 copper layers",
+   "status": "PASS"
+  },
+  {
+   "id": "TH",
+   "check": "bare (mask-opened) GND land on the bottom, >= 10 x 10 mm centred under U1",
+   "measured": "10.00 x 10.00 mm, centre offset from U1 0.00 mm",
+   "status": "PASS"
+  },
+  {
+   "id": "TH",
+   "check": "land is GND only (no foreign via / pin inside), flat, no components",
+   "measured": "foreign vias 0, foreign pins 0",
+   "status": "PASS"
+  },
+  {
+   "id": "TH",
+   "check": "2 x M2 plated GND holes, distance to U1",
+   "measured": {
+    "H1": 4.54,
+    "H2": 16.84
+   },
+   "status": "PASS"
+  }
+ ],
+ "n_pass": 68,
+ "n_deviation": 5,
+ "n_fail": 0
+}

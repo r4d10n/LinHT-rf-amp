@@ -1,0 +1,2 @@
+56 components, 25 nets
+design_spec.yaml is consistent with sim/uhf/design.py, out/lpf.json and the report

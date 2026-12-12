@@ -1,0 +1,76 @@
+PASS  BRD   outline W x H (recommended 34 x 18, limit 36 x 20) [mm]: 36.00 x 18.00
+PASS  BRD   copper layers: 4
+PASS  BRD   board thickness [mm]: 0.982
+PASS  BRD   components on the bottom side: 0
+PASS  P1    C10 centre from the package edge at pins 9/10 (<= 0.7 mm): 0.70
+DEV   P1    C11 site centre from the package edge (<= 0.7 mm): 0.85  (0.85: pad of C11 must clear pin 12 / BIAS by 0.15 mm)
+PASS  P1    C10 and C11 on opposite sides of the RF_OUT_PIN trace: C10 y-axis +0.91, C11 -0.91
+PASS  P1    C10 pad 1 / C11 pad 1 overlap the RF_OUT_PIN trace (0.9 mm wide on the axis): pad-to-axis 0.43 / 0.43
+PASS  P1    C10 GND pad: two own vias within 0.3 mm (edge to edge): [0.23, 0.23]
+PASS  P1    C11 GND pad: own via within 0.3 mm: [0.0]
+PASS  P2    L2 tee (neck centre) after C10 (1.0 - 1.5 mm): 1.50
+DEV   P2    L2 hot pad ON the RF_OUT_PIN trace: hot strip 2.25 mm north of the trace axis, joined by a 0.75 mm wide neck
+PASS  P2    L2 axis perpendicular to the RF trace: pads separated along y
+PASS  P2    C4 / C5 hot pads to the L2 cold pad, edge to edge [mm]: 0.27 / 0.27
+PASS  P2    C4 / C5 GND pads: two vias each, in / at the pad edge (<= 0.3 mm): [0.0, 0.0] / [0.07, 0.09]
+PASS  P2    +5V_PA feed enters the L2 cold pad between C4.1 and C5.1: feed x 17.26, C4.1 x 16.71, C5.1 x 17.59, feed width 1.50
+PASS  P3    package edge -> L3/L4 pad centre (<= 3.8 mm; vendor EVB 3.8, old board 6.6): 3.00
+DEV   P3    L3/L4 pad start after the L2 tee (1.0 - 1.5 mm): pad centre 0.80, pad edge 0.37
+PASS  P3    gap between the L3 and L4 bodies (>= 0.5 mm): 0.70
+PASS  P3    L3, L4 oriented along the RF direction: 0 / 0 deg
+PASS  P4    C12 / C13 / C14 hot pad to the common L3/L4 output pad (<= 1 mm): {'C12': 0.51, 'C13': 0.51, 'C14': 0.76}
+PASS  P4    GND vias at C12 (2), C13 (2), C14 (1), edge to edge [mm]: {'C12': [0.06, 0.06], 'C13': [0.0, 0.0], 'C14': [0.0]}
+PASS  P4    C15 in series within 2 mm of the common pad: 0.53 (pad to pad), 1.42 (pad centres)
+PASS  P5    RF_OUT_PIN copper width pins -> L3/L4 (>= 0.9 mm): track widths [0.75, 0.875, 0.9] mm: 0.75 = across pins 9+10 (pin span), 0.90 = main path, 0.75 vertical = L2 neck, 0.875 = L3/L4 pad bar
+DEV   P5    first 0.7 mm at the pins is 0.75 mm wide (span of pads 9 + 10): 0.75
+PASS  P5    no thermal reliefs (all zones connect pads solid): all solid
+PASS  P6    L6 and L7 axes perpendicular: L6 along x, L7 along y
+PASS  P6    notch caps directly across the coil pads: C20-L6 / C22-L7 stub, pad to pad (<= 0.5 mm): 0.16 / 0.15
+PASS  P6    LPF shunt stubs C19 / C21 / C23 / L8, pad to node pad [mm]: [0.55, 0.62, 0.51, 0.39]
+PASS  P7    L2: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below: 0/1054 sample points with copper, In2 solid: True
+PASS  P7    L2: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm): 7 / 8
+PASS  KO    L2: no top-layer GND pour within 0.5 mm of the coil body: 0/1056 sample points with pour
+PASS  P7    L6: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below: 0/992 sample points with copper, In2 solid: True
+PASS  P7    L6: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm): 3 / 4
+PASS  KO    L6: no top-layer GND pour within 0.5 mm of the coil body: 0/924 sample points with pour
+PASS  P7    L7: no In1 (L2) copper under pads + body + 0.3 mm; In2 (L3) solid below: 0/992 sample points with copper, In2 solid: True
+PASS  P7    L7: GND vias stitching the cut-out edge (within 1.0 / 1.5 mm of it; >= 4 within 1.5 mm): 2 / 4
+PASS  KO    L7: no top-layer GND pour within 0.5 mm of the coil body: 0/924 sample points with pour
+PASS  P8    C7 centre from the package edge at pins 3/4 (1.5 mm): 1.50
+PASS  P8    L5 node pad and C6 within the next 2.5 mm: L5 1.39, C6 1.87
+PASS  P8    pad R6-R7-R8 between J2 and C6: J2 pad end 5.08 < R6 6.09 < R7 6.60 < R8 7.11 < C6 8.48
+PASS  P9    L1 from pin 13 (<= 1.5 mm): 0.13 pad to pad, 0.84 pad centres
+PASS  P9    R4 after L1 / C3 at R4 (within 2.5 mm): L1.2 -> R4 centre 1.38, R4.2 -> C3.1 0.96
+PASS  P9    C3 GND via in the pad edge: [0.0]
+PASS  P9    R4 / C3 fed from the star (bulk caps), not from the L2 cold node: 0.4 mm branch leaves the +5V_PA star pour at x 15.02, y 5.30; L2 feed leaves it at x 17.26
+PASS  P10   C1 at pin 16 / C2 at pin 15 (<= 1 mm, pad to pad): 0.17 / 0.14
+PASS  P10   R2 / R3 next to them (centre distance to C1 / C2): 0.95 / 2.07
+PASS  P10   U2, C8, R9, R10 near J1 (distance to the nearest header pin): {'U2': 4.7, 'C8': 3.04, 'R9': 2.73, 'R10': 2.51}
+PASS  P10   R5 at pin 12: 0.88 pad to pad
+PASS  P10   R5 routed to +5V_PA at the C4/C5 node (L2 cold pad): R5.2 -> L2 cold pad 0.35
+PASS  P11   TH1 within 2 mm of the U1 body, top side: 1.05 (centre to body), GND pad to pin 5 pad 0.89
+PASS  P11   TH1 GND pad on top copper tied to the EP via field: 0.25 mm track to pin 5 -> EP, plus GND pour
+PASS  P12   R12 pad 1 on the RF_ANT 50-ohm trace (no stub): pad centre to trace axis 0.00
+PASS  P12   R12 near J3: 3.52 mm before the J3 pad
+PASS  P12   R13, D2, C24, R14 within 3 mm of the R12 detector pad: {'R13': 1.83, 'D2': 1.75, 'C24': 2.98, 'R14': 2.24}
+PASS  P12   VDET routing away from RF_M (min distance in plan view): 7.53 mm (VDET runs on In2 along the top board edge)
+PASS  P13   J1 -> Q1 -> (D1, C18, C16, C17 star) -> C4/C5/L2, x positions: {'J1 VIN pin': 9.65, 'Q1': 13.75, 'D1': 16.65, 'C18': 19.5, 'C16': 22.2, 'C17': 24.2, 'L2 cold pad': 17.15}
+PASS  P13   +5V_PA star pour (>= 1.5 mm wide everywhere on the J1 -> L2 path): pour 10.7 x 3.8 mm bbox, narrowest part on the path 1.58 mm (feed between C4 and C5), feed track 1.50
+PASS  RT    voltage drop J1 -> L2 at 2.2 A (<= 60 mV): Q1 35 mV + copper estimate: 35 + 5.8 = 40.8 mV (4.1 squares of 35 um copper at 85 C)
+PASS  P14   J2 and J3 at opposite board ends: pad centres 31.2 mm apart, x 2.54 / 33.46
+PASS  P14   input-side nets vs RF_M / filter nets: minimum distance (U1 and its EP via field in between, no parallel run): 7.9 mm
+PASS  RT    50-ohm line width (0.35 mm) on the lines to the connectors: {'RF_ANT': [0.35], 'RF_IN_CONN': [0.35], 'RF_IN_M': [0.35], 'RF_IN_PAD': [0.35]}
+PASS  RT    solid In1 (L2) ground under every RF track outside the coil cut-outs: 0/334 sample points without L2 copper
+PASS  RT    no routing on In1 / In2 / B.Cu under U1, output match and LPF: 0 track segments in x 11.8..27.2, y 6.3..16.6
+PASS  RT    In1 and B.Cu carry no tracks at all: none
+PASS  RT    U1 GND pins: nearest plated GND via, edge to edge (<= 0.5 mm): {'2': 0.15, '5': 0.15, '6': 0.15, '7': 0.15, '8': 0.15, '11': 0.15, '14': 0.15}
+PASS  RT    shunt-part GND vias (count per pad, edge-to-edge distance <= 0.45 mm): {'C10': [0.23, 0.23], 'C12': [0.06, 0.06], 'C13': [0.0, 0.0], 'C4': [0.0, 0.0], 'C5': [0.07, 0.09], 'C11': [0.0], 'C14': [0.0], 'C19': [0.04], 'C21': [0.0], 'C23': [0.0], 'L8': [0.0], 'L5': [0.17], 'R6': [0.17], 'R8': [0.17], 'R13': [0.16], 'R14': [0.15], 'C24': [0.16], 'C1': [0.07], 'C2': [0.06], 'C3': [0.0], 'C8': [0.14], 'R9': [0.13]}
+PASS  RT    other GND pads: {'R1': 'tied to U1 pin 2 -> EP (0.2 mm track)', 'TH1': 'tied to U1 pin 5 -> EP', 'C16/C17/C18/D1': '0.4 mm tracks to 5 vias', 'Q1 gate': [0.0]}
+DEV   RT    via fence: largest distance trace -> nearest GND via, north / south side (pitch <= 2.5 mm means <= ~1.8 mm): {'J2 launch + input line': {'N': 3.01, 'S': 2.83}, 'RF_M / RF_F1 (C15)': {'N': 2.44, 'S': 2.71}, 'RF_ANT line + J3 launch': {'N': 1.9, 'S': 4.04}}
+PASS  TH    EP via array: count, pitch, drill, layers: 16 vias, 0.45 mm pitch, 0.25 mm drill, pads on all 4 copper layers
+PASS  TH    bare (mask-opened) GND land on the bottom, >= 10 x 10 mm centred under U1: 10.00 x 10.00 mm, centre offset from U1 0.00 mm
+PASS  TH    land is GND only (no foreign via / pin inside), flat, no components: foreign vias 0, foreign pins 0
+PASS  TH    2 x M2 plated GND holes, distance to U1: {'H1': 4.54, 'H2': 16.84}
+
+73 checks: 68 pass, 5 accepted deviations, 0 fail
+wrote out/geometry_check.json, out/mech_interface.json

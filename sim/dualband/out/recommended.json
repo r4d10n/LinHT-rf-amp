@@ -1,0 +1,42 @@
+{
+ "C' 3 sections, switches at C3+C4 | standard values": {
+  "vhf_at_antenna": [
+   35.863614507349034,
+   36.78948876811725
+  ],
+  "uhf_at_antenna": [
+   37.008055183279794,
+   37.399899704752904
+  ]
+ },
+ "A' fixed wideband, 3 sections | standard values": {
+  "vhf_at_antenna": [
+   35.07440154130699,
+   36.870122340345056
+  ],
+  "uhf_at_antenna": [
+   36.15080167320244,
+   36.83916778411513
+  ]
+ },
+ "A\" fixed wideband, 4 sections | standard values": {
+  "vhf_at_antenna": [
+   35.59067320607008,
+   36.97168724733111
+  ],
+  "uhf_at_antenna": [
+   36.73637177384499,
+   36.9650978801038
+  ]
+ },
+ "D  2 sections, switches at C1+C2+C3 | standard values": {
+  "vhf_at_antenna": [
+   36.007350257494245,
+   36.34680984680101
+  ],
+  "uhf_at_antenna": [
+   37.11898370499997,
+   37.267623122493646
+  ]
+ }
+}

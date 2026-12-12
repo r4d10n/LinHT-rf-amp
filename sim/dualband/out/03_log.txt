@@ -1,0 +1,34 @@
+
+=== C' 3 sections, switches at C3+C4 | standard values
+  VHF: 136MHz 36.41dBm Z=1.64-2.19j  142MHz 36.88dBm Z=1.69-1.82j  149MHz 37.16dBm Z=1.77-1.48j  155MHz 37.33dBm Z=1.88-1.17j  161MHz 37.34dBm Z=2.03-0.87j  168MHz 37.10dBm Z=2.22-0.60j  174MHz 36.65dBm Z=2.46-0.38j
+  UHF: 420MHz 37.90dBm Z=2.31+0.52j  428MHz 37.72dBm Z=2.48+0.37j  435MHz 37.58dBm Z=2.60+0.12j  442MHz 37.51dBm Z=2.61-0.19j  450MHz 37.53dBm Z=2.47-0.52j
+  switch at C3 (62 pF) VHF (on): node 11.7 V rms, branch current 0.66 A rms, dissipation in 0.5 ohm 220 mW
+  switch at C3 UHF (off): node 15.7 V rms -> 22.1 V peak across the open switch
+  switch at C4 (24 pF) VHF (on): node 17.4 V rms, branch current 0.47 A rms, dissipation in 0.5 ohm 111 mW
+  switch at C4 UHF (off): node 17.4 V rms -> 24.3 V peak across the open switch
+  VHF mode, harmonic transfer of the match alone relative to f0: 2f0 +3 dB, 3f0 -28 dB
+  at the antenna port (band switch 0.3 dB + harmonic filter): VHF 35.86..36.79 dBm (3.9-4.8 W), UHF 37.01..37.40 dBm (5.0-5.5 W)
+
+=== A' fixed wideband, 3 sections | standard values
+  VHF: 136MHz 36.14dBm Z=1.83-2.51j  142MHz 36.99dBm Z=1.79-1.98j  149MHz 37.35dBm Z=1.78-1.46j  155MHz 37.42dBm Z=1.80-0.96j  161MHz 37.25dBm Z=1.83-0.45j  168MHz 36.65dBm Z=1.90+0.06j  174MHz 35.62dBm Z=1.99+0.59j
+  UHF: 420MHz 37.26dBm Z=2.20-0.87j  428MHz 37.34dBm Z=2.39-0.85j  435MHz 37.09dBm Z=2.45-0.88j  442MHz 37.06dBm Z=2.37-0.85j  450MHz 36.65dBm Z=2.22-0.66j
+  VHF mode, harmonic transfer of the match alone relative to f0: 2f0 +8 dB, 3f0 -0 dB
+  at the antenna port (band switch 0.3 dB + harmonic filter): VHF 35.07..36.87 dBm (3.2-4.9 W), UHF 36.15..36.84 dBm (4.1-4.8 W)
+
+=== A" fixed wideband, 4 sections | standard values
+  VHF: 136MHz 36.14dBm Z=1.70-2.49j  142MHz 36.87dBm Z=1.71-2.06j  149MHz 37.28dBm Z=1.76-1.65j  155MHz 37.49dBm Z=1.83-1.24j  161MHz 37.52dBm Z=1.94-0.84j  168MHz 37.25dBm Z=2.09-0.43j  174MHz 36.61dBm Z=2.29-0.03j
+  UHF: 420MHz 37.24dBm Z=2.11+0.21j  428MHz 37.44dBm Z=2.24+0.11j  435MHz 37.47dBm Z=2.30-0.00j  442MHz 37.37dBm Z=2.30-0.09j  450MHz 37.24dBm Z=2.28-0.13j
+  VHF mode, harmonic transfer of the match alone relative to f0: 2f0 +1 dB, 3f0 +0 dB
+  at the antenna port (band switch 0.3 dB + harmonic filter): VHF 35.59..36.97 dBm (3.6-5.0 W), UHF 36.74..36.97 dBm (4.7-5.0 W)
+
+=== D  2 sections, switches at C1+C2+C3 | standard values
+  VHF: 136MHz 36.59dBm Z=1.71-1.72j  142MHz 36.81dBm Z=1.83-1.54j  149MHz 36.90dBm Z=1.96-1.42j  155MHz 36.87dBm Z=2.07-1.37j  161MHz 36.77dBm Z=2.14-1.39j  168MHz 36.66dBm Z=2.14-1.43j  174MHz 36.56dBm Z=2.06-1.47j
+  UHF: 420MHz 37.77dBm Z=2.09-1.38j  428MHz 37.70dBm Z=2.07-0.99j  435MHz 37.65dBm Z=2.07-0.59j  442MHz 37.62dBm Z=2.08-0.16j  450MHz 37.62dBm Z=2.10+0.30j
+  switch at C1 (150 pF) VHF (on): node 5.6 V rms, branch current 1.13 A rms, dissipation in 0.5 ohm 635 mW
+  switch at C1 UHF (off): node 6.0 V rms -> 8.5 V peak across the open switch
+  switch at C2 (100 pF) VHF (on): node 9.6 V rms, branch current 1.10 A rms, dissipation in 0.5 ohm 602 mW
+  switch at C2 UHF (off): node 22.5 V rms -> 31.8 V peak across the open switch
+  switch at C3 (30 pF) VHF (on): node 17.4 V rms, branch current 0.59 A rms, dissipation in 0.5 ohm 176 mW
+  switch at C3 UHF (off): node 17.4 V rms -> 24.4 V peak across the open switch
+  VHF mode, harmonic transfer of the match alone relative to f0: 2f0 -16 dB, 3f0 -57 dB
+  at the antenna port (band switch 0.3 dB + harmonic filter): VHF 36.01..36.35 dBm (4.0-4.3 W), UHF 37.12..37.27 dBm (5.2-5.3 W)

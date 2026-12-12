@@ -1,0 +1,257 @@
+{
+ "units": "mm",
+ "frame": "origin at the board centre; x east towards RF OUT (J3); y north (= -KiCad y; the header is on the north edge); z up, z = 0 at the board BOTTOM face, top face at z = thickness",
+ "board": {
+  "w": 42.5,
+  "h": 20.0,
+  "thickness": 0.8,
+  "corner_radius": 1.5,
+  "top_z": 0.8,
+  "bottom_z": 0.0,
+  "stackup": "4 layers, 1 oz; L1 / 0.196 prepreg / L2 / 0.248 core / L3 / 0.196 prepreg / L4 (0.80 mm finished)"
+ },
+ "mounting_holes_M2": [
+  {
+   "ref": "H1",
+   "center_xy": [
+    -18.225,
+    6.975
+   ],
+   "drill": 2.2,
+   "pad_diameter": 3.8,
+   "plated": true,
+   "net": "GND"
+  },
+  {
+   "ref": "H2",
+   "center_xy": [
+    18.225,
+    6.975
+   ],
+   "drill": 2.2,
+   "pad_diameter": 3.8,
+   "plated": true,
+   "net": "GND"
+  }
+ ],
+ "U1": {
+  "center_xy": [
+   -5.25,
+   -3.0
+  ],
+  "body": "QFN-16 3 x 3 mm",
+  "top_z": 1.58
+ },
+ "heatsink_land_bottom": {
+  "rect_xy_min": [
+   -11.25,
+   -8.5
+  ],
+  "rect_xy_max": [
+   0.75,
+   3.0
+  ],
+  "size": [
+   12.0,
+   11.5
+  ],
+  "z": 0.0,
+  "surface": "bare copper (solder mask opening), net GND, open via holes (9 x 0.3 mm under U1 + stitching)",
+  "interface": "thermal pad <= 0.5 mm, >= 3 W/mK (model: 0.25 mm, 3 W/mK) onto a flat metal boss / enclosure wall; see out/thermal/summary.json"
+ },
+ "sma": {
+  "J2": {
+   "center_land_xy": [
+    -18.71,
+    -3.5
+   ],
+   "board_edge_x": -21.25,
+   "axis_y": -3.5,
+   "axis_z": 1.175,
+   "bbox_x": [
+    -33.95,
+    -16.5
+   ],
+   "bbox_y": [
+    -8.26,
+    1.26
+   ],
+   "bbox_z": [
+    -2.785,
+    5.135
+   ],
+   "part": "Amphenol 132289 edge launch (designed for 1.57 mm boards: on this 0.8 mm board the ground legs need a solder fillet / shim on one side)",
+   "function": "RF IN"
+  },
+  "J3": {
+   "center_land_xy": [
+    18.71,
+    -3.5
+   ],
+   "board_edge_x": 21.25,
+   "axis_y": -3.5,
+   "axis_z": 3.565,
+   "bbox_x": [
+    -11.345,
+    3.895
+   ],
+   "bbox_y": [
+    6.13,
+    8.67
+   ],
+   "bbox_z": [
+    -2.205,
+    9.335
+   ],
+   "part": "Amphenol 132289 edge launch (designed for 1.57 mm boards: on this 0.8 mm board the ground legs need a solder fillet / shim on one side)",
+   "function": "RF OUT"
+  }
+ },
+ "header_J1": {
+  "type": "1x6 2.54 mm pin header, vertical, top side",
+  "pin1_xy": [
+   -10.075,
+   7.4
+  ],
+  "pin6_xy": [
+   2.625,
+   7.4
+  ],
+  "pin_functions": [
+   "SHUTDOWN",
+   "ENABLE",
+   "V1",
+   "GND",
+   "V2",
+   "GND"
+  ],
+  "outline_rect_xy_min": [
+   -11.345,
+   6.13
+  ],
+  "outline_rect_xy_max": [
+   3.895,
+   8.67
+  ],
+  "top_z": 9.335,
+  "height_above_board": 8.535,
+  "pins_protrude_below": true,
+  "pin_tip_z": -2.205,
+  "protrusion_below_bottom_face": 2.205,
+  "note": "through-hole: solder joints and pin tails stand proud of the bottom face - the heat sink / base needs a relief here"
+ },
+ "tallest_top_side_part": {
+  "ref": "J1",
+  "height_above_board": 8.535,
+  "center_xy": [
+   -3.725,
+   7.4
+  ],
+  "excluding_connectors": {
+   "ref": "L4",
+   "height_above_board": 1.824,
+   "max_with_tolerance": 2.03,
+   "center_xy": [
+    0.95,
+    1.485
+   ]
+  },
+  "sma_top_above_board": 8.535,
+  "sma_bottom_below_board": 2.785
+ },
+ "air_core_coils": {
+  "L4": {
+   "center_xy": [
+    0.95,
+    1.485
+   ],
+   "bbox_x": [
+    -0.117,
+    2.017
+   ],
+   "bbox_y": [
+    -0.001,
+    2.971
+   ],
+   "top_z": 2.624,
+   "height_above_board": 1.824,
+   "note": "Coilcraft 0908SQ air core, 1.83 mm nominal / 2.03 mm max body height; keep metal >= 2 mm away from the coils"
+  },
+  "L5A": {
+   "center_xy": [
+    0.938,
+    -1.8
+   ],
+   "bbox_x": [
+    0.01,
+    1.865
+   ],
+   "bbox_y": [
+    -2.867,
+    -0.733
+   ],
+   "top_z": 2.624,
+   "height_above_board": 1.824,
+   "note": "Coilcraft 0908SQ air core, 1.83 mm nominal / 2.03 mm max body height; keep metal >= 2 mm away from the coils"
+  },
+  "L5B": {
+   "center_xy": [
+    0.938,
+    -5.2
+   ],
+   "bbox_x": [
+    0.01,
+    1.865
+   ],
+   "bbox_y": [
+    -6.267,
+    -4.133
+   ],
+   "top_z": 2.624,
+   "height_above_board": 1.824,
+   "note": "Coilcraft 0908SQ air core, 1.83 mm nominal / 2.03 mm max body height; keep metal >= 2 mm away from the coils"
+  },
+  "L6": {
+   "center_xy": [
+    5.052,
+    -3.5
+   ],
+   "bbox_x": [
+    3.986,
+    6.12
+   ],
+   "bbox_y": [
+    -4.783,
+    -2.217
+   ],
+   "top_z": 2.624,
+   "height_above_board": 1.824,
+   "note": "Coilcraft 0908SQ air core, 1.83 mm nominal / 2.03 mm max body height; keep metal >= 2 mm away from the coils"
+  },
+  "L7": {
+   "center_xy": [
+    9.553,
+    -3.5
+   ],
+   "bbox_x": [
+    8.27,
+    10.835
+   ],
+   "bbox_y": [
+    -4.567,
+    -2.433
+   ],
+   "top_z": 2.624,
+   "height_above_board": 1.824,
+   "note": "Coilcraft 0908SQ air core, 1.83 mm nominal / 2.03 mm max body height; keep metal >= 2 mm away from the coils"
+  }
+ },
+ "other_part_heights_above_board": {
+  "D1": 1.1,
+  "FB1": 1.24
+ },
+ "keep_out_notes": [
+  "no metal within 2 mm above / beside the air-core coils (L4, L5A, L5B, L6, L7): their inductance is part of the tuned network",
+  "bottom side: only the heat-sink land is unmasked; SMA ground legs are soldered on both faces at the four corner lands"
+ ]
+}

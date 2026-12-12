@@ -1,0 +1,245 @@
+{
+ "board": {
+  "w": 36.0,
+  "h": 18.0,
+  "thickness": 0.982,
+  "corner_radius": 1.0,
+  "name": "LinHT-rf-amp-uhf",
+  "layers": 4
+ },
+ "frame": "origin at the board centre, x east (towards RF OUT / J3), y north (= -KiCad y), z up from the top copper side; mm",
+ "kicad_origin_of_board_centre_mm": [
+  118.0,
+  109.0
+ ],
+ "mounting_holes_m2": [
+  {
+   "ref": "H1",
+   "xy": [
+    -6.1,
+    -6.8
+   ],
+   "drill": 2.2,
+   "pad_dia": 3.8,
+   "plated": true,
+   "net": "GND"
+  },
+  {
+   "ref": "H2",
+   "xy": [
+    10.0,
+    5.8
+   ],
+   "drill": 2.2,
+   "pad_dia": 3.8,
+   "plated": true,
+   "net": "GND"
+  }
+ ],
+ "u1_centre": [
+  -4.65,
+  -2.5
+ ],
+ "u1_body": {
+  "size": [
+   3.0,
+   3.0
+  ],
+  "height": 0.9
+ },
+ "heatsink_land_bottom": {
+  "x_min": -9.65,
+  "x_max": 0.35,
+  "y_min": -7.5,
+  "y_max": 2.5,
+  "note": "bare ENIG copper (solder-mask opening) on the bottom, GND, flat; contains the 16 EP vias, H1 and GND stitching vias only"
+ },
+ "sma": [
+  {
+   "ref": "J2",
+   "function": "RF IN",
+   "xy": [
+    -15.46,
+    -3.0
+   ],
+   "board_edge": "west",
+   "axis": "-x",
+   "part": "Amphenol 132289 edge mount",
+   "note": "connector is centred on the board thickness: its flange / legs extend above and below the board at this edge"
+  },
+  {
+   "ref": "J3",
+   "function": "RF OUT",
+   "xy": [
+    15.46,
+    0.86
+   ],
+   "board_edge": "east",
+   "axis": "+x",
+   "part": "Amphenol 132289 edge mount",
+   "note": "as J2"
+  }
+ ],
+ "sma_ground_leg_pads": {
+  "size_xy": [
+   5.08,
+   1.5
+  ],
+  "offset_y_from_axis": [
+   4.25,
+   -4.25
+  ],
+  "sides": [
+   "top",
+   "bottom"
+  ]
+ },
+ "header_j1": {
+  "outline": {
+   "x_min": -17.24,
+   "x_max": -7.08,
+   "y_min": 3.09,
+   "y_max": 8.17
+  },
+  "pins": [
+   {
+    "pin": 1,
+    "xy": [
+     -8.35,
+     6.9
+    ]
+   },
+   {
+    "pin": 2,
+    "xy": [
+     -8.35,
+     4.36
+    ]
+   },
+   {
+    "pin": 3,
+    "xy": [
+     -10.89,
+     6.9
+    ]
+   },
+   {
+    "pin": 4,
+    "xy": [
+     -10.89,
+     4.36
+    ]
+   },
+   {
+    "pin": 5,
+    "xy": [
+     -13.43,
+     6.9
+    ]
+   },
+   {
+    "pin": 6,
+    "xy": [
+     -13.43,
+     4.36
+    ]
+   },
+   {
+    "pin": 7,
+    "xy": [
+     -15.97,
+     6.9
+    ]
+   },
+   {
+    "pin": 8,
+    "xy": [
+     -15.97,
+     4.36
+    ]
+   }
+  ],
+  "pitch": 2.54,
+  "mates_from": "top (+z)",
+  "plastic_height_above_board": 2.54,
+  "pin_tip_height_above_board": 8.6,
+  "pins_protrude_below": true,
+  "protrusion_below_board": 3.0,
+  "note": "through-hole 2x4 header: solder joints and pin stubs (~3.0 mm unless trimmed) protrude on the bottom; keep the heat spreader clear of this rectangle"
+ },
+ "tallest_top_part": {
+  "ref": "J1",
+  "height_above_board": 8.6,
+  "xy": [
+   -12.16,
+   5.63
+  ],
+  "note": "2.54 mm pin header incl. pins (plus mating connector); SMA bodies overhang the board edges"
+ },
+ "next_tallest_top_parts": [
+  {
+   "ref": "C18",
+   "height": 2.1,
+   "xy": [
+    1.5,
+    5.8
+   ]
+  },
+  {
+   "ref": "L2",
+   "height": 2.03,
+   "xy": [
+    -0.85,
+    0.2
+   ]
+  }
+ ],
+ "air_core_coils": [
+  {
+   "ref": "L2",
+   "xy": [
+    -0.85,
+    0.2
+   ],
+   "body_xy": [
+    2.13,
+    2.23
+   ],
+   "height_nominal": 1.829,
+   "height_max": 2.032,
+   "axis": "y",
+   "keep_metal_clear_above": 3.0
+  },
+  {
+   "ref": "L6",
+   "xy": [
+    6.5,
+    -3.0
+   ],
+   "body_xy": [
+    2.29,
+    1.83
+   ],
+   "height_nominal": 1.397,
+   "height_max": 1.499,
+   "axis": "x",
+   "keep_metal_clear_above": 3.0
+  },
+  {
+   "ref": "L7",
+   "xy": [
+    7.4,
+    -0.12
+   ],
+   "body_xy": [
+    1.83,
+    2.29
+   ],
+   "height_nominal": 1.397,
+   "height_max": 1.499,
+   "axis": "y",
+   "keep_metal_clear_above": 3.0
+  }
+ ],
+ "bottom_side": "no components; flat except the J1 pin stubs and the SMA flanges at the two short edges"
+}

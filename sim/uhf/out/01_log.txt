@@ -1,0 +1,46 @@
+  residuals (model-meas, dB) 450-470 (DS): [ 0.04 -0.04 -0.17 -0.16 -0.1 ]
+  residuals (model-meas, dB) 420-470 nominal: [ 0.97  0.64  0.27 -0.09 -0.18 -0.06]
+  residuals (model-meas, dB) 420-520 (EVB222): [-0.42 -0.63 -0.41  0.34]
+Nominal-geometry fit: Pmax=39.00 dBm  Ropt=2.42 ohm  Ls=0.07 nH  DS offset=-0.20 dB  rms residual=0.40 dB  max=0.97 dB
+5-95 % over EVB geometry/parasitic assumptions:
+   Pmax dBm       38.79 ..  39.08
+   Ropt ohm        2.26 ..   3.10
+   Ls nH           0.00 ..   0.23
+   DS offset dB   -0.20 ..  -0.20
+   rms dB          0.37 ..   0.64
+
+Load impedance presented at pins 9/10 (ohm), nominal EVB geometry
+--- 450-470 (DS)
+    420 MHz  ZL(f0)= 2.17 -1.20j  eta=86.7%  ZL(2f0)= 0.53 -2.50j  ZL(3f0)= 0.34 +2.73j
+    430 MHz  ZL(f0)= 2.21 -0.83j  eta=86.1%  ZL(2f0)= 0.48 -2.07j  ZL(3f0)= 0.34 +2.99j
+    435 MHz  ZL(f0)= 2.23 -0.64j  eta=85.9%  ZL(2f0)= 0.47 -1.87j  ZL(3f0)= 0.34 +3.11j
+    440 MHz  ZL(f0)= 2.26 -0.44j  eta=85.6%  ZL(2f0)= 0.45 -1.68j  ZL(3f0)= 0.34 +3.23j
+    450 MHz  ZL(f0)= 2.34 -0.05j  eta=85.1%  ZL(2f0)= 0.43 -1.32j  ZL(3f0)= 0.34 +3.47j
+    460 MHz  ZL(f0)= 2.43 +0.36j  eta=84.5%  ZL(2f0)= 0.41 -0.99j  ZL(3f0)= 0.34 +3.71j
+    470 MHz  ZL(f0)= 2.55 +0.79j  eta=83.9%  ZL(2f0)= 0.39 -0.69j  ZL(3f0)= 0.35 +3.94j
+--- 420-470 nominal
+    420 MHz  ZL(f0)= 2.46 -1.02j  eta=86.7%  ZL(2f0)= 0.46 -2.23j  ZL(3f0)= 0.33 +2.74j
+    430 MHz  ZL(f0)= 2.53 -0.61j  eta=86.2%  ZL(2f0)= 0.43 -1.84j  ZL(3f0)= 0.33 +2.99j
+    435 MHz  ZL(f0)= 2.57 -0.40j  eta=85.9%  ZL(2f0)= 0.42 -1.66j  ZL(3f0)= 0.34 +3.11j
+    440 MHz  ZL(f0)= 2.62 -0.19j  eta=85.6%  ZL(2f0)= 0.41 -1.49j  ZL(3f0)= 0.34 +3.23j
+    450 MHz  ZL(f0)= 2.74 +0.24j  eta=85.0%  ZL(2f0)= 0.39 -1.16j  ZL(3f0)= 0.34 +3.47j
+    460 MHz  ZL(f0)= 2.89 +0.70j  eta=84.4%  ZL(2f0)= 0.37 -0.86j  ZL(3f0)= 0.34 +3.71j
+    470 MHz  ZL(f0)= 3.08 +1.18j  eta=83.8%  ZL(2f0)= 0.36 -0.57j  ZL(3f0)= 0.35 +3.94j
+--- 420-520 (EVB222)
+    420 MHz  ZL(f0)= 2.47 -3.28j  eta=90.2%  ZL(2f0)= 0.59 -2.40j  ZL(3f0)= 0.33 +2.74j
+    430 MHz  ZL(f0)= 2.48 -2.96j  eta=90.0%  ZL(2f0)= 0.52 -1.97j  ZL(3f0)= 0.33 +2.99j
+    435 MHz  ZL(f0)= 2.48 -2.81j  eta=89.8%  ZL(2f0)= 0.50 -1.78j  ZL(3f0)= 0.34 +3.11j
+    440 MHz  ZL(f0)= 2.49 -2.65j  eta=89.7%  ZL(2f0)= 0.47 -1.59j  ZL(3f0)= 0.34 +3.23j
+    450 MHz  ZL(f0)= 2.52 -2.34j  eta=89.4%  ZL(2f0)= 0.44 -1.24j  ZL(3f0)= 0.34 +3.47j
+    460 MHz  ZL(f0)= 2.56 -2.02j  eta=89.1%  ZL(2f0)= 0.41 -0.92j  ZL(3f0)= 0.34 +3.71j
+    470 MHz  ZL(f0)= 2.62 -1.71j  eta=88.8%  ZL(2f0)= 0.39 -0.62j  ZL(3f0)= 0.35 +3.94j
+--- existing LinHT
+    420 MHz  ZL(f0)= 3.09 +1.12j  eta=84.3%  ZL(2f0)= 0.27 -0.75j  ZL(3f0)= 0.24 +4.13j
+    430 MHz  ZL(f0)= 3.33 +1.66j  eta=83.7%  ZL(2f0)= 0.26 -0.42j  ZL(3f0)= 0.24 +4.40j
+    435 MHz  ZL(f0)= 3.47 +1.95j  eta=83.3%  ZL(2f0)= 0.25 -0.26j  ZL(3f0)= 0.25 +4.54j
+    440 MHz  ZL(f0)= 3.62 +2.24j  eta=83.0%  ZL(2f0)= 0.25 -0.10j  ZL(3f0)= 0.25 +4.67j
+    450 MHz  ZL(f0)= 4.01 +2.87j  eta=82.3%  ZL(2f0)= 0.24 +0.19j  ZL(3f0)= 0.25 +4.94j
+    460 MHz  ZL(f0)= 4.51 +3.55j  eta=81.5%  ZL(2f0)= 0.24 +0.47j  ZL(3f0)= 0.26 +5.21j
+    470 MHz  ZL(f0)= 5.18 +4.29j  eta=80.7%  ZL(2f0)= 0.23 +0.74j  ZL(3f0)= 0.26 +5.47j
+
+Inferred optimum load at pin plane: 420: 2.42-0.19j, 430: 2.42-0.19j, 435: 2.42-0.20j, 440: 2.42-0.20j, 450: 2.42-0.20j, 460: 2.42-0.21j, 470: 2.42-0.21j
