@@ -1,0 +1,6 @@
+(version 1)
+
+# Edge-launch SMA connectors: their lands intentionally run to the board edge (Amphenol 132289 land pattern).
+(rule "edge_launch_sma_lands"
+	(condition "A.memberOfFootprint('J2') || A.memberOfFootprint('J3')")
+	(constraint edge_clearance (min -0.2mm)))

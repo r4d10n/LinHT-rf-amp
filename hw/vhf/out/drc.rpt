@@ -1,0 +1,17 @@
+** Drc report for LinHT-rf-amp-vhf.kicad_pcb **
+** Created on 2026-12-12T13:12:25+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[lib_footprint_mismatch]: Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'.
+    Local override; warning
+    @(102.5400 mm, 113.5000 mm): Footprint J2
+[lib_footprint_mismatch]: Footprint 'SMA_Amphenol_132289_EdgeMount' does not match copy in library 'Connector_Coaxial'.
+    Local override; warning
+    @(139.9600 mm, 113.5000 mm): Footprint J3
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
