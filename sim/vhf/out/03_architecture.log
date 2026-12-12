@@ -1,0 +1,23 @@
+=== Bode-Fano check (model H1: Ropt=2.02 ohm in series with Ls=1.10 nH) ===
+  load Q at 155 MHz = 0.53 ; best possible |Gamma| over 38 MHz = exp(-R/(2 L B)) = 3.1e-11  -> no fundamental limit;
+  the practical limit is the 50:2 ohm transformation with few sections: single L-section Q = 4.9, two sections Q = 2.0 each
+
+=== predicted Psat at connector [dBm], most pessimistic load model, 25 C (min..max) ===
+                                               136-174 MHz        144-148 MHz    RF inductors  extra
+  (a) 2-section match + 2 traps (CHOSEN)     36.97 .. 37.30    37.29 .. 37.30    4 (0908SQ)   -
+  (b) single section tuned 144-148 + LPF     31.99 .. 37.03    36.94 .. 37.03    1 + 3 LPF    separate LPF
+      single section tuned 136-174 + LPF     34.75 .. 36.88    35.45 .. 35.85    1 + 3 LPF    separate LPF
+      vendor 146-166 values + LPF            32.76 .. 37.00    36.58 .. 37.00    1 + 3 LPF    separate LPF
+  (c) band-switched single section + LPF     35.84 .. 36.78    36.72 .. 36.78    1 + 3 LPF    2 PIN + bias, band-select line
+  single-section values: 2 m tune C1=254 pF C2=83 pF | low band 215/79 | high band 197/62 (L = 0908SQ-12N)
+
+(d) two GRF5604 combined (each with network (a)), combiner loss 0.35 dB:
+    saturated: 39.6 .. 40.0 dBm (9.2..9.9 W); 5.0 W needs only 34.3 dBm per device (2.6 dB back-off)
+    cost: 2x device, ~2x RF passives + splitter/combiner (4 more inductors), ~2x board area, Icc up to ~4.4 A at saturation;
+    benefit: >= 5 W with ~2.5 dB margin (covers 85 C derating 0.6 dB, unit spread, 2:1 antenna VSWR on a quadrature pair).
+
+(e) 16:1 transmission-line transformer (50 -> 3.1 ohm): two cascaded 4:1 Guanella/Ruthroff sections on ferrite,
+    typ. 0.4-0.6 dB loss at 150 MHz and ~7x7x4 mm per core, needs 12.5/6 ohm line, still needs the pad-plane reactance
+    (C at the pads) and a separate harmonic filter -> more loss and volume than (a) for 24.5 % bandwidth; rejected.
+
+wrote out/03_architecture.png

@@ -16,7 +16,7 @@ FT = np.array([136, 140, 144, 146, 148, 155, 162, 168, 174]) * 1e6
 fb = np.linspace(130e6, 180e6, 201)
 
 print("=== component values ===")
-print({k: (f"{v*1e12:g} pF" if k.startswith("C") else f"{v} nH") for k, v in OUT_VALUES.items()})
+print({k: (f"{v*1e12:g} pF" if k.startswith("C") else f"{v} nH") for k, v in OUT_VALUES.items()}, "(C12 ~0 = not fitted; L5 = (value, number in parallel))")
 m = out_abcd(FT); z1 = zin(m); eff = efficiency(m)
 z2 = zin(out_abcd(2 * FT)); z3 = zin(out_abcd(3 * FT))
 H = harmonics(FT)
@@ -48,7 +48,8 @@ def stress(f0, pout=6.0, gl=0.0):
     zl = Z0 * (1 + gl) / (1 - gl)
     # walk from the load back to the pads accumulating ABCD of the remaining network
     sh = lambda p: ("p", p); se = lambda p: ("s", p)
-    seq = [("t", tlow, g["pad_c1"]), sh(P["C10"]), sh(P["C11"]), ("t", tlow, g["c1_feed"]), sh(P["C12"]), ("p", Ser(P["L4"], P["C4"])),
+    tpad = lambda f_, mm: tline(f_, g["z_pad"], mm * 1e-3, 3.3, 2.0)
+    seq = [("t", tpad, g["pad_c1"]), sh(P["C10"]), sh(P["C11"]), ("t", tlow, g["c1_feed"]), sh(P["C12"]), ("p", Ser(P["L4"], P["C4"])),
            ("t", tlow, g["feed_l5"]), se(P["L5"]), ("t", tlow, g["l5_c2"]), sh(P["C13"]), sh(P["C14"]), ("t", t50, g["c2_l6"]),
            ("s", Par(P["L6"], P["C15"])), ("t", t50, g["l6_c3"]), sh(P["C16"]), ("t", t50, g["c3_l7"]), ("s", Par(P["L7"], P["C17"])),
            ("t", t50, g["l7_c4"]), sh(P["C18"]), ("t", t50, g["c4_blk"]), se(P["C19"]), ("t", t50, g["blk_sma"])]

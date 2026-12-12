@@ -62,7 +62,7 @@ for t in dv.VCC_TAGS:
 rng = np.random.default_rng(1); mins = []
 for n in range(300):
     ov = {k: OUT_VALUES[k] * (1 + rng.uniform(-1, 1) * CAP_TOL[k]) for k in CAP_TOL}
-    ov["C12"] = rng.uniform(0.5e-12, 27e-12)                       # trim range
+    ov["C12"] = rng.uniform(0.01e-12, 22e-12)                       # trim range
     P = out_parts(ov)
     for k in ("L4", "L5", "L6", "L7"):
         P[k] = P[k].scaled(1 + rng.uniform(-1, 1) * IND_TOL[k], rng.uniform(0.8, 1.2))

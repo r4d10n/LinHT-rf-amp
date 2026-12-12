@@ -36,8 +36,8 @@ def netlist(bead=True, lsup=20e-9, rsup=0.05, probe="cold"):
         "C22 vrf c22a 100p", "R22 c22a c22b 0.08", "L22 c22b 0 0.65n",
         # L4 0908SQ-27N: 27.3 nH, SRF 3.2 GHz, Q 75 @150 MHz -> Rs 0.34 ohm at 150 MHz (fixed)
         "L4 vrf l4a 27.3n", "R4s l4a pads 0.34", "C4p vrf pads 0.09p",
-        # C10+C11+C12 at the pads (310 pF) so the low-frequency feed resonance is visible
-        "C10 pads c10a 310p", "R10 c10a c10b 0.04", "L10 c10b 0 0.3n",
+        # C10+C11 at the pads (360 pF) so the low-frequency feed resonance is visible
+        "C10 pads c10a 360p", "R10 c10a c10b 0.04", "L10 c10b 0 0.3n",
         # BIAS pin 12 fed from V2 (bulk side) through R10 = 0R, C21 1 nF at the pin
         "Rb v2 bias 0.05", "C21 bias c21a 1n", "R21 c21a c21b 0.1", "L21 c21b 0 0.65n",
         # VCC1: V1 = V2 through JP1, C3 100n + C20 100p, L1 56 nH (LQG15HS, Rs 0.5) || R8 120

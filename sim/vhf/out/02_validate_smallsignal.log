@@ -1,0 +1,36 @@
+
+=== vendor 146-166 MHz tune: model vs measured markers (dB) ===
+   f     S11 mod/meas     S21 mod/meas     S12 mod/meas     S22 mod/meas
+  146    -9.5/  -8.8     36.1/  35.4    -71.2/ -71.5     -5.1/  -4.9
+  150   -10.4/  -9.8     36.4/  36.0    -75.0/ -68.7     -6.4/  -6.3
+  166   -17.7/ -15.1     35.4/  36.0    -66.2/ -70.9     -3.6/  -6.5
+  S11 minimum: model -25.3 dB at 177 MHz (measured plot: about -25 dB @ ~178 MHz for 146-166, -32 dB @ ~180 MHz for 156-162)
+  mean abs error: S11 1.3 dB, S21 0.58 dB, S22 1.0 dB
+
+=== vendor 156-162 MHz tune: model vs measured markers (dB) ===
+   f     S11 mod/meas     S21 mod/meas     S12 mod/meas     S22 mod/meas
+  156   -25.0/ -17.9     37.4/  37.4    -67.7/ -68.0     -6.8/  -8.2
+  159   -19.8/ -18.7     36.7/  37.3    -74.3/ -66.7     -5.6/  -8.4
+  162   -22.5/ -19.6     36.4/  37.1    -77.9/ -68.7     -4.7/  -7.9
+  S11 minimum: model -38.3 dB at 175 MHz (measured plot: about -25 dB @ ~178 MHz for 146-166, -32 dB @ ~180 MHz for 156-162)
+  mean abs error: S11 3.7 dB, S21 0.44 dB, S22 2.5 dB
+
+=== alternative readings of the 146-166 input network (S11 @146/150/166, dip) ===
+  photo      S11 =   -9.5  -10.4  -17.7  dip  -25.3 dB @ 177 MHz ; S21@150 36.4
+  swap_L     S11 =   -2.5   -2.6   -2.9  dip   -4.7 dB @ 251 MHz ; S21@150 30.8
+  no_R       S11 =   -7.2   -8.2  -16.2  dip  -20.8 dB @ 179 MHz ; S21@150 37.6
+  39_series  S11 =   -4.8   -5.0   -5.1  dip   -7.7 dB @ 251 MHz ; S21@150 33.0
+  measured:  S11 =   -8.8   -9.8  -15.1  dip ~-25 dB @ ~178 MHz ; S21@150 36.0
+
+=== source impedance at pins 3/4 (looking back into the vendor input network, 50-ohm source) ===
+  146-166 146 MHz: Zs = 20.5+26.3j ohm
+  146-166 156 MHz: Zs = 26.7+30.4j ohm
+  146-166 166 MHz: Zs = 33.7+33.0j ohm
+  156-162 146 MHz: Zs = 27.9+27.1j ohm
+  156-162 156 MHz: Zs = 28.7+30.4j ohm
+  156-162 166 MHz: Zs = 29.5+33.6j ohm
+  device Zin (S11, other ports 50 ohm) 136 MHz: 41.0-71.0j ohm
+  device Zin (S11, other ports 50 ohm) 150 MHz: 37.0-67.3j ohm
+  device Zin (S11, other ports 50 ohm) 174 MHz: 31.9-61.7j ohm
+
+wrote out/02_validation_vendor_tunes.png

@@ -1,11 +1,11 @@
 """The chosen VHF design, as one place of truth for all scripts.
 
 Output chain (device pads 9/10 -> SMA):
-  T(1.2mm low-Z) - C10||C11 shunt - T(1.2) - [C12 shunt trim, L4 feed to VCC2] - T(1.0) - L5 series
+  T(1.8mm, 50 ohm, as on the vendor EVB) - C10||C11 shunt - T(1.2 low-Z) - [C12 shunt trim, L4 feed to VCC2] - T(1.0) - L5A||L5B series
   - T(1.0) - C13||C14 shunt - T(1.0) - (L6 || C15) trap - T(1.0) - C16 shunt - T(1.0) - (L7 || C17) trap
   - T(1.0) - C18 shunt - T(1.5) - C19 DC block - T(3.0) - J3
 Input chain (J2 -> pins 3/4):
-  T(3.0) - pi pad R4/R5/R6 - C6 DC block - T(1.0) - L2 series - T(1.0) - R7 shunt - T(1.5) - pins
+  T(3.0) - pi pad R4/R5/R6 - C6 DC block - T(1.0) - L2 series - T(1.0) - (R7 + C7) shunt - T(1.5) - pins
 VCC1 (pin 13): T(1.0) - (L1 || R8) - T(1.0) - C3 || C20 to ground (V1 rail)
 """
 import numpy as np
@@ -18,23 +18,30 @@ def lqg15(L):
 
 # ------------------------------------------------------------------ values
 OUT_VALUES = dict(
-    C10=150e-12, C11=150e-12, C12=10e-12,         # shunt at the pads (C12 = bench trim position)
+    C10=180e-12, C11=180e-12,                     # shunt at the pads: the vendor's own 2 x 180 pF
+    C12=1e-15,                                    # DNP by default: bench trim position (0..22 pF)
     L4=27.3,                                      # 0908SQ-27N collector feed (also a matching element)
-    L5=8.1,                                       # 0908SQ-8N1
-    C13=62e-12, C14=62e-12,                       # shunt, intermediate node
-    L6=21.5, C15=15e-12,                          # 0908SQ-22N || trap C  (notch ~ 2f0 upper)
-    C16=33e-12,
-    L7=21.5, C17=13e-12,                          # 0908SQ-22N || trap C
-    C18=4.7e-12,
+    L5=(12.1, 2),                                 # L5A || L5B: 2 x 0908SQ-12N in parallel = 6.05 nH
+    C13=82e-12, C14=82e-12,                       # shunt, intermediate node
+    L6=21.5, C15=3.3e-12,                         # 0908SQ-22N || C15: trap at ~4 f0 (597 MHz)
+    C16=43e-12,
+    L7=21.5, C17=15e-12,                          # 0908SQ-22N || C17: trap at ~280 MHz (2 f0 of the low band edge)
+    C18=10e-12,
     C19=1e-9,                                     # DC block
 )
-IN_VALUES = dict(R4=294.0, R5=17.8, R6=294.0, C6=100e-12, L2=56e-9, R7=220.0)   # 3 dB pad, block, series L, shunt R
+IN_VALUES = dict(R4=294.0, R5=17.8, R6=294.0, C6=100e-12, L2=56e-9, R7=220.0, C7=10e-9)   # 3 dB pad, block, series L, shunt R
 VCC1_VALUES = dict(L1=56e-9, R8=120.0, C3=100e-9, C20=100e-12)
 # geometry (mm) of the modelled traces
 GEO = dict(z_pad=50.0, pad_c1=1.8, c1_feed=1.2, feed_l5=1.0, l5_c2=1.0, c2_l6=1.0, l6_c3=1.0, c3_l7=1.0, l7_c4=1.0, c4_blk=1.5, blk_sma=3.0)
 
-CAP_TOL = dict(C10=.05, C11=.05, C12=.05, C13=.01, C14=.01, C15=.01, C16=.01, C17=.01, C18=.022, C19=.1)
-IND_TOL = dict(L4=.05, L5=.02, L6=.02, L7=.02)
+CAP_TOL = dict(C10=.02, C11=.02, C12=.05, C13=.05, C14=.05, C15=.08, C16=.01, C17=.01, C18=.01, C19=.1)   # purchase tolerances of the BOM parts
+IND_TOL = dict(L4=.05, L5=.05, L6=.02, L7=.02)     # L5: 2 % parts + mutual coupling of the paralleled pair
+
+def mkind(x):
+    """float -> one 0908SQ of that value; (value, n) -> n in parallel; Ind -> as is."""
+    if isinstance(x, Ind): return x
+    if isinstance(x, tuple): return sq(x[0], x[1])
+    return sq(x)
 
 def out_parts(v=None):
     v = dict(OUT_VALUES, **(v or {}))
@@ -45,7 +52,7 @@ def out_parts(v=None):
     P["C17"] = c0g(v["C17"], esr=0.12, esl=0.6e-9)
     P["C19"] = c0g(v["C19"], esr=0.10, esl=0.6e-9)
     for k in ("L4", "L5", "L6", "L7"):
-        P[k] = v[k] if isinstance(v[k], Ind) else sq(v[k])
+        P[k] = mkind(v[k])
     P["C4"] = Ser(c0g(1e-9), Lpar(0.2e-9))            # RF bypass at the cold end of L4
     return P
 
@@ -73,8 +80,8 @@ def in_abcd(f, v=None, pad=True):
     if pad:
         m = cascade(m, sh(Res(v["R4"])), se(Res(v["R5"])), sh(Res(v["R6"])))
     m = cascade(m, se(c0g(v["C6"])), t50(f, 1.0), se(lqg15(v["L2"])), t50(f, 1.0))
-    if v["R7"]:
-        m = cascade(m, sh(Res(v["R7"])))
+    if v["R7"]:      # R7 is AC-coupled to ground through C7 (10 nF) so it draws no DC from the base bias
+        m = cascade(m, sh(Ser(Res(v["R7"]), Cap(v["C7"], 0.05, esl=0.5e-9))))
     return cascade(m, t50(f, 1.5))
 
 def z_vcc1(f, v=None):

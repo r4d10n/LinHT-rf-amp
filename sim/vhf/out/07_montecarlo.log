@@ -1,0 +1,29 @@
+nominal: worst-case Psat over band and load models 36.97 dBm, worst harmonic -66.3 dBc
+
+=== Monte Carlo, 1500 units, no tuning ===
+  min-over-band predicted Psat [dBm]: median 36.88, 10 % 36.60, 1 % 36.33, worst 36.12
+  units with predicted Psat >= 37.0 dBm over the whole band: 19 % ; >= 36.8: 67 % ; >= 36.5: 95 %
+  worst harmonic [dBc]: median -65.7, 90 % -63.7, 99 % -61.6, worst -60.1 ; units worse than -60 dBc: 0.0 %
+
+=== one-at-a-time sensitivities (part at +tolerance): change of min Psat [dB], worst H2 [dB], pad-plane Z at 155 MHz ===
+  C10  +2.0%: dPsat -0.077  dH2  -0.3  dZ(155) -0.03-0.00j
+  C11  +2.0%: dPsat -0.077  dH2  -0.3  dZ(155) -0.03-0.00j
+  C13  +5.0%: dPsat +0.069  dH2  -0.2  dZ(155) +0.10+0.05j
+  C14  +5.0%: dPsat +0.069  dH2  -0.2  dZ(155) +0.10+0.05j
+  C15  +8.0%: dPsat +0.008  dH2  -0.3  dZ(155) -0.02+0.00j
+  C16  +1.0%: dPsat -0.064  dH2  -0.1  dZ(155) -0.02-0.03j
+  C17  +1.0%: dPsat -0.003  dH2  +0.6  dZ(155) +0.01+0.00j
+  C18  +1.0%: dPsat +0.016  dH2  -0.1  dZ(155) -0.01+0.00j
+  L4   +5.0%: dPsat -0.019  dH2  -0.0  dZ(155) -0.01-0.00j
+  L5   +5.0%: dPsat -0.045  dH2  -0.2  dZ(155) +0.18-0.10j
+  L6   +2.0%: dPsat +0.025  dH2  -0.4  dZ(155) -0.07+0.01j
+  L7   +2.0%: dPsat -0.014  dH2  +1.1  dZ(155) +0.03+0.02j
+  C12 = 10 pF fitted    : dPsat -0.135  dH2  -0.3  dZ(155) -0.06-0.01j
+  pad-C1 trace +0.3 mm  : dPsat +0.082  dH2  -0.6  dZ(155) +0.00+0.09j
+  C1-feed trace +0.3 mm : dPsat -0.014  dH2  -0.1  dZ(155) +0.02-0.02j
+  feed-L5 trace +0.3 mm : dPsat -0.000  dH2  -0.0  dZ(155) +0.03-0.01j
+  L5-C2 trace +0.3 mm   : dPsat +0.003  dH2  -0.0  dZ(155) +0.03-0.01j
+
+=== bench-tuning demonstration: worst units re-tuned with C12 (0..22 pF), C14 (68..100 pF), C17 (13..16 pF) ===
+  worst 20 of 400 units: Psat before 36.20..36.49 dBm -> after tuning 36.76..37.09 dBm ; worst harmonic before -63.2 -> after -64.7 dBc
+wrote out/07_montecarlo.png

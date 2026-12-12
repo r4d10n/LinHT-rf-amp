@@ -1,0 +1,27 @@
+=== bias / decoupling impedance (ngspice AC) ===
+  cold  FB1 fitted, supply lead 20 nH              |Z| in band    0.23..   0.60 ohm ; resonant peaks with Q>3: 14.5 MHz |Z|=26.6 Q=4, 58.5 MHz |Z|=9.0 Q=12, 465.0 MHz |Z|=9.0 Q=12
+  cold  no bead (FB1 = 0R)                         |Z| in band    0.23..   0.42 ohm ; resonant peaks with Q>3: 159.3 MHz |Z|=0.4 Q=6, 509.9 MHz |Z|=3.8 Q=22, 983.2 MHz |Z|=16.7 Q=43
+  cold  FB1 fitted, 200 nH / 0.2 ohm supply lead   |Z| in band    0.23..   0.60 ohm ; resonant peaks with Q>3: 14.5 MHz |Z|=26.6 Q=4, 58.5 MHz |Z|=9.0 Q=12, 465.0 MHz |Z|=9.0 Q=12
+  pads  FB1 fitted, supply lead 20 nH              |Z| in band    2.42..   3.41 ohm ; resonant peaks with Q>3: 14.3 MHz |Z|=32.0 Q=4, 58.5 MHz |Z|=80.4 Q=12
+  pads  no bead (FB1 = 0R)                         |Z| in band    2.42..   3.39 ohm ; resonant peaks with Q>3: 50.3 MHz |Z|=194.5 Q=22
+  pads  FB1 fitted, 200 nH / 0.2 ohm supply lead   |Z| in band    2.42..   3.41 ohm ; resonant peaks with Q>3: 14.3 MHz |Z|=32.0 Q=4, 58.5 MHz |Z|=80.4 Q=12
+  vcc1  FB1 fitted, supply lead 20 nH              |Z| in band   44.97..  54.65 ohm ; resonant peaks with Q>3: none
+  vcc1  no bead (FB1 = 0R)                         |Z| in band   45.03..  54.44 ohm ; resonant peaks with Q>3: none
+  vcc1  FB1 fitted, 200 nH / 0.2 ohm supply lead   |Z| in band   44.97..  54.66 ohm ; resonant peaks with Q>3: none
+  ven1  FB1 fitted, supply lead 20 nH              |Z| in band    0.24..   0.61 ohm ; resonant peaks with Q>3: none
+  ven1  no bead (FB1 = 0R)                         |Z| in band    0.24..   0.61 ohm ; resonant peaks with Q>3: none
+  ven1  FB1 fitted, 200 nH / 0.2 ohm supply lead   |Z| in band    0.24..   0.61 ohm ; resonant peaks with Q>3: none
+
+=== pad-plane load with the full PDN at the cold end of L4 instead of the ideal 1 nF bypass ===
+  FB1 fitted : 1.77-0.91j -> 1.77-0.91j  1.95-1.01j -> 1.95-1.01j  2.04-1.16j -> 2.04-1.16j
+  no bead    : 1.77-0.91j -> 1.76-0.92j  1.95-1.01j -> 1.95-1.01j  2.04-1.16j -> 2.04-1.16j
+
+=== stability (measured 3-port) with the ngspice PDN impedance at the cold end of L4, pad omitted ===
+  ideal 1 nF bypass : mu_min 1.016 at 10 MHz, mu'_min 1.009 at 1865 MHz ; 20-130 MHz 1.02/1.28
+  FB1 fitted        : mu_min 1.018 at 408 MHz, mu'_min 1.009 at 1865 MHz ; 20-130 MHz 1.06/1.30
+  no bead           : mu_min 1.014 at 10 MHz, mu'_min 1.009 at 1865 MHz ; 20-130 MHz 1.06/1.29
+  collector impedance peaks, this design: 11.8 MHz |Z|=20 ohm Q=2.7, 44.3 MHz |Z|=25 ohm Q=6.8, 63.3 MHz |Z|=7 ohm Q=5.5
+  collector impedance peaks, vendor EVB: 18.3 MHz |Z|=46 ohm Q=3.8
+
+  cross-check Z_vcc1 ngspice vs Python model, 1 MHz-1 GHz: median |dZ|/|Z| = 7.3 %
+wrote out/06_bias_network.png, out/06_collector_impedance.png

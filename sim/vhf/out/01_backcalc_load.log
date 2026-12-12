@@ -1,0 +1,55 @@
+=== Load presented at the device pads by the vendor output networks ===
+
+vhf:  f[MHz]  ZL(f0)  [no-trace ZL]  network loss[dB]  ZL(2f0)  ZL(3f0)  Psat_meas[dBm]  P_at_device[dBm]
+    146  1.84-0.81j  [1.21-1.44j]   -0.50  0.07+0.26j  0.23+1.28j   37.3  37.80
+    148  2.01-0.84j  [1.31-1.40j]   -0.52  0.07+0.31j  0.20+1.37j   37.2  37.74
+    150  2.18-0.91j  [1.42-1.38j]   -0.54  0.07+0.37j  0.17+1.45j   37.1  37.68
+    152  2.35-1.04j  [1.55-1.37j]   -0.56  0.07+0.42j  0.16+1.52j   37.1  37.62
+    154  2.50-1.22j  [1.69-1.39j]   -0.59  0.07+0.47j  0.14+1.60j   37.0  37.57
+    156  2.60-1.45j  [1.84-1.44j]   -0.62  0.07+0.52j  0.13+1.66j   36.6  37.22
+    158  2.63-1.72j  [2.00-1.53j]   -0.65  0.07+0.57j  0.13+1.73j   36.4  37.07
+    160  2.58-2.00j  [2.14-1.66j]   -0.69  0.07+0.62j  0.12+1.79j   36.2  36.93
+    162  2.46-2.25j  [2.25-1.85j]   -0.73  0.08+0.68j  0.12+1.84j   36.1  36.79
+    164  2.26-2.46j  [2.32-2.07j]   -0.78  0.08+0.73j  0.11+1.90j   35.9  36.66
+    166  2.03-2.61j  [2.32-2.32j]   -0.83  0.08+0.78j  0.11+1.96j   35.7  36.53
+
+uhf_wide:  f[MHz]  ZL(f0)  [no-trace ZL]  network loss[dB]  ZL(2f0)  ZL(3f0)  Psat_meas[dBm]  P_at_device[dBm]
+    420  2.41-2.43j  [1.63-4.98j]   -0.26  0.27+0.30j  0.23+5.70j   34.8  35.06
+    440  2.47-1.73j  [1.55-4.49j]   -0.28  0.25+1.00j  0.24+6.34j   36.1  36.38
+    460  2.61-1.03j  [1.49-4.02j]   -0.30  0.23+1.62j  0.25+6.97j   36.9  37.20
+    480  2.85-0.31j  [1.46-3.58j]   -0.33  0.22+2.19j  0.26+7.61j   36.9  37.23
+    500  3.24+0.44j  [1.46-3.15j]   -0.36  0.22+2.72j  0.28+8.25j   36.0  36.36
+    520  3.90+1.22j  [1.48-2.73j]   -0.40  0.22+3.22j  0.29+8.91j   35.1  35.50
+
+ds:  f[MHz]  ZL(f0)  [no-trace ZL]  network loss[dB]  ZL(2f0)  ZL(3f0)  Psat_meas[dBm]  P_at_device[dBm]
+    450  2.34+1.19j  [1.17-2.92j]   -0.44  0.24+1.29j  0.23+6.61j   38.3  38.74
+    455  2.41+1.45j  [1.16-2.80j]   -0.45  0.24+1.45j  0.23+6.76j   38.4  38.90
+    460  2.49+1.71j  [1.16-2.68j]   -0.47  0.23+1.60j  0.24+6.91j   38.4  38.87
+    465  2.58+1.98j  [1.15-2.57j]   -0.48  0.23+1.75j  0.24+7.06j   38.1  38.58
+    470  2.68+2.27j  [1.15-2.45j]   -0.50  0.23+1.90j  0.24+7.22j   37.7  38.20
+
+=== Load-line (Cripps) model fits:  P = Pmax * min(R/Ropt, Ropt*G) at the intrinsic plane,
+    intrinsic plane = pad plane + series Ls, then shunt Cout ===
+  data=vhf              Cout_free=False soft=True  -> Pmax=37.82 dBm Ropt=2.02 ohm Ls=1.10 nH Cout=0 pF | rms 0.05 dB max 0.12 dB | Zopt@150MHz = 2.02-1.03j
+  data=vhf              Cout_free=False soft=False -> Pmax=38.06 dBm Ropt=2.09 ohm Ls=1.19 nH Cout=0 pF | rms 0.14 dB max 0.25 dB | Zopt@150MHz = 2.09-1.12j
+  data=vhf              Cout_free=True  soft=True  -> Pmax=37.80 dBm Ropt=2.03 ohm Ls=1.16 nH Cout=48 pF | rms 0.05 dB max 0.13 dB | Zopt@150MHz = 2.01-0.91j
+  data=vhf+ds           Cout_free=True  soft=True  -> Pmax=39.20 dBm Ropt=2.98 ohm Ls=0.00 nH Cout=97 pF | rms 0.35 dB max 0.68 dB | Zopt@150MHz = 2.77+0.75j
+  data=vhf+ds+uhf_wide  Cout_free=True  soft=True  -> Pmax=38.96 dBm Ropt=2.65 ohm Ls=0.00 nH Cout=88 pF | rms 0.71 dB max 1.90 dB | Zopt@150MHz = 2.53+0.56j
+  data=vhf+ds           Cout_free=False soft=True  -> Pmax=38.73 dBm Ropt=2.94 ohm Ls=0.00 nH Cout=0 pF | rms 0.67 dB max 0.98 dB | Zopt@150MHz = 2.94+0.00j
+  H1_vhf_only: re-anchored Pmax = 37.89 dBm (reproduces 37.3 dBm at 146 MHz through the vendor network)
+  H1_hard: re-anchored Pmax = 38.26 dBm (reproduces 37.3 dBm at 146 MHz through the vendor network)
+  H2_vhf_plus_uhf: re-anchored Pmax = 39.86 dBm (reproduces 37.3 dBm at 146 MHz through the vendor network)
+
+=== Small-signal S33 (-25 dBm, port 1 and 2 in 50 ohm) -- NOT the load-pull optimum ===
+     50 MHz  Zout=3.53-7.78j  -> parallel R=20.65 ohm, C=339 pF ; series-equivalent C=409 pF
+    100 MHz  Zout=3.28-4.05j  -> parallel R=8.27 ohm, C=237 pF ; series-equivalent C=393 pF
+    136 MHz  Zout=3.19-3.20j  -> parallel R=6.40 ohm, C=183 pF ; series-equivalent C=366 pF
+    150 MHz  Zout=3.29-2.92j  -> parallel R=5.88 ohm, C=160 pF ; series-equivalent C=364 pF
+    174 MHz  Zout=3.17-2.59j  -> parallel R=5.28 ohm, C=141 pF ; series-equivalent C=353 pF
+    300 MHz  Zout=3.05-1.67j  -> parallel R=3.96 ohm, C=73 pF ; series-equivalent C=318 pF
+    460 MHz  Zout=3.02-1.38j  -> parallel R=3.65 ohm, C=43 pF ; series-equivalent C=251 pF
+   1000 MHz  Zout=3.21-0.80j  -> parallel R=3.40 ohm, C=12 pF ; series-equivalent C=200 pF
+   2000 MHz  Zout=2.84+3.91j  -> parallel R=8.23 ohm, C=-13 pF ; series-equivalent C=nan pF
+  small-signal conjugate load at 150 MHz would be 3.29+2.92j ohm; the power-anchor load is 1.84-0.81j ohm
+
+wrote out/device_fit.json, out/01_vendor_load_backcalc.png

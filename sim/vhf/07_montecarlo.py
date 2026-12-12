@@ -22,14 +22,15 @@ def sample(v_over=None, nominal=False):
     v = dict(OUT_VALUES); v.update(v_over or {})
     P = {}
     for k in ("C10", "C11", "C12", "C13", "C14", "C16", "C18"):
-        P[k] = Ser(Cap(v[k] * (1 + u(CAP_TOL[k])), 0.08 * (1 + u(.3)), esl=0.45e-9), Lpar(0.2e-9 + u(0.15e-9)))
+        cv = v[k] if (k == "C12" and v[k] < 0.3e-12) else v[k] * (1 + u(CAP_TOL[k]))
+        P[k] = Ser(Cap(cv, 0.08 * (1 + u(.3)), esl=0.45e-9), Lpar(0.2e-9 + u(0.15e-9)))
     for k in ("C15", "C17"):
         P[k] = Cap(v[k] * (1 + u(CAP_TOL[k])), 0.12 * (1 + u(.3)), esl=0.6e-9 + u(0.15e-9))
     P["C19"] = Cap(v["C19"] * (1 + u(.1)), 0.10, esl=0.6e-9)
     for k in ("L4", "L5", "L6", "L7"):
-        P[k] = sq(v[k]).scaled(1 + u(IND_TOL[k]), 1 + u(.2))
+        P[k] = mkind(v[k]).scaled(1 + u(IND_TOL[k]), 1 + u(.2))
     P["C4"] = Ser(c0g(1e-9), Lpar(0.2e-9))
-    geo = {k: GEO[k] + u(0.3) for k in GEO}
+    geo = {k: GEO[k] + (u(0.3) if k != "z_pad" else u(4.0)) for k in GEO}
     return P, geo
 
 def evaluate(P, geo):
@@ -50,7 +51,7 @@ print(f"  units with predicted Psat >= 37.0 dBm over the whole band: {100*np.mea
 print(f"  worst harmonic [dBc]: median {q(res[:,1],50):.1f}, 90 % {q(res[:,1],90):.1f}, 99 % {q(res[:,1],99):.1f}, worst {res[:,1].max():.1f} ; units worse than -60 dBc: {100*np.mean(res[:,1]>-60):.1f} %")
 
 print("\n=== one-at-a-time sensitivities (part at +tolerance): change of min Psat [dB], worst H2 [dB], pad-plane Z at 155 MHz ===")
-for k in ("C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "L4", "L5", "L6", "L7"):
+for k in ("C10", "C11", "C13", "C14", "C15", "C16", "C17", "C18", "L4", "L5", "L6", "L7"):
     tol = CAP_TOL.get(k, IND_TOL.get(k))
     P, geo = sample(nominal=True)
     if k.startswith("L"):
@@ -59,21 +60,23 @@ for k in ("C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "L4", "
         P, geo = sample({k: OUT_VALUES[k] * (1 + tol)}, nominal=True)
     p, h, h2, z = evaluate(P, geo)
     print(f"  {k:4s} +{tol*100:3.1f}%: dPsat {p-p0:+.3f}  dH2 {h2-h20:+5.1f}  dZ(155) {z[6]-z0[6]:+.2f}")
+P, geo = sample({"C12": 10e-12}, nominal=True); p, h, h2, z = evaluate(P, geo)
+print(f"  C12 = 10 pF fitted    : dPsat {p-p0:+.3f}  dH2 {h2-h20:+5.1f}  dZ(155) {z[6]-z0[6]:+.2f}")
 for nm, key in (("pad-C1 trace +0.3 mm", "pad_c1"), ("C1-feed trace +0.3 mm", "c1_feed"), ("feed-L5 trace +0.3 mm", "feed_l5"), ("L5-C2 trace +0.3 mm", "l5_c2")):
     P, geo = sample(nominal=True); geo[key] += 0.3; p, h, h2, z = evaluate(P, geo)
     print(f"  {nm:22s}: dPsat {p-p0:+.3f}  dH2 {h2-h20:+5.1f}  dZ(155) {z[6]-z0[6]:+.2f}")
 
 # ---- tuning demonstration: take the worst 5 % of units and re-tune C12, C14, C17 on E24 values
-print("\n=== bench-tuning demonstration: worst units re-tuned with C12 (0..33 pF), C14 (51..75 pF), C17 (11..15 pF) ===")
+print("\n=== bench-tuning demonstration: worst units re-tuned with C12 (0..22 pF), C14 (68..100 pF), C17 (13..16 pF) ===")
 rng = np.random.default_rng(11); units = []
 for _ in range(400):
     st = rng.bit_generator.state; P, geo = sample(); p, h, h2, z = evaluate(P, geo); units.append((p, h, st))
 units.sort(key=lambda t: t[0]); before = []; after = []
 for p, h, st in units[:20]:
     best = (p - 0.3 * max(0, h + 62), p, h)
-    for c12 in (1e-15, 4.7e-12, 10e-12, 15e-12, 22e-12, 33e-12):
-        for c14 in (51e-12, 56e-12, 62e-12, 68e-12, 75e-12):
-            for c17 in (12e-12, 13e-12, 15e-12):
+    for c12 in (1e-15, 4.7e-12, 10e-12, 15e-12, 22e-12):
+        for c14 in (68e-12, 75e-12, 82e-12, 91e-12, 100e-12):
+            for c17 in (13e-12, 15e-12, 16e-12):
                 rng.bit_generator.state = st; P, geo = sample({"C12": c12, "C14": c14, "C17": c17}); pp, hh, _, _ = evaluate(P, geo)
                 s = pp - 0.3 * max(0, hh + 62)
                 if s > best[0]: best = (s, pp, hh)

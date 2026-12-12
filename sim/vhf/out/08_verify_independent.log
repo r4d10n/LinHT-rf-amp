@@ -1,0 +1,9 @@
+=== agreement with the ABCD result used by the design scripts ===
+  scikit-rf  in-band: max |dZL| = 2.7e-12 ohm ; max |d loss| = 1.6e-13 dB ; 100-1000 MHz: max |d transimpedance| = 9.6e-12 dB, max |dZL|/|ZL| = 1.2e-12
+  ngspice    in-band: max |dZL| = 1.7e-07 ohm ; max |d loss| = 3.5e-08 dB ; 100-1000 MHz: max |d transimpedance| = 7.8e-07 dB, max |dZL|/|ZL| = 3.9e-06
+    136 MHz  ZL: abcd 1.7483-0.9071j  skrf 1.7483-0.9071j  ngspice 1.7483-0.9071j | |Zt| dB-ohm:   19.024   19.024   19.024
+    155 MHz  ZL: abcd 1.9324-0.9958j  skrf 1.9324-0.9958j  ngspice 1.9324-0.9958j | |Zt| dB-ohm:   19.359   19.359   19.359
+    174 MHz  ZL: abcd 2.0237-1.1537j  skrf 2.0237-1.1537j  ngspice 2.0237-1.1537j | |Zt| dB-ohm:   19.368   19.368   19.368
+    310 MHz  ZL: abcd 0.0709+0.1910j  skrf 0.0709+0.1910j  ngspice 0.0709+0.1910j | |Zt| dB-ohm:  -40.910  -40.910  -40.910
+    465 MHz  ZL: abcd 0.0705+1.5855j  skrf 0.0705+1.5855j  ngspice 0.0705+1.5855j | |Zt| dB-ohm:  -82.710  -82.710  -82.710
+wrote out/08_verify_independent.png, out/08_output_network.cir

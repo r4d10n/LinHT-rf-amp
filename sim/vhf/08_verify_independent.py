@@ -23,6 +23,8 @@ C0 = 299792458.0
 # lossless lines for all three methods
 nw.t50 = lambda f, mm: tline(f, 50.0, mm * 1e-3, 3.3)
 nw.tlow = lambda f, mm: tline(f, 25.0, mm * 1e-3, 3.4)
+_tl = nw.tline
+nw.tline = lambda f, z0, l, er=3.0, loss_db_per_m=0.0: _tl(f, z0, l, er, 0.0)
 
 f = np.linspace(100e6, 1000e6, 451)
 P = out_parts(); g = GEO
@@ -44,7 +46,7 @@ def line(z0, er, mm):
     n = med.line(mm * 1e-3, unit="m")
     n.renormalize(Z0)
     return n
-chain = [line(25, 3.4, g["pad_c1"]), shn(P["C10"].z(f)), shn(P["C11"].z(f)), line(25, 3.4, g["c1_feed"]), shn(P["C12"].z(f)),
+chain = [line(g["z_pad"], 3.3, g["pad_c1"]), shn(P["C10"].z(f)), shn(P["C11"].z(f)), line(25, 3.4, g["c1_feed"]), shn(P["C12"].z(f)),
          shn(Ser(P["L4"], P["C4"]).z(f)), line(25, 3.4, g["feed_l5"]), ser(P["L5"].z(f)), line(25, 3.4, g["l5_c2"]),
          shn(P["C13"].z(f)), shn(P["C14"].z(f)), line(50, 3.3, g["c2_l6"]), ser(Par(P["L6"], P["C15"]).z(f)), line(50, 3.3, g["l6_c3"]),
          shn(P["C16"].z(f)), line(50, 3.3, g["c3_l7"]), ser(Par(P["L7"], P["C17"]).z(f)), line(50, 3.3, g["l7_c4"]), shn(P["C18"].z(f)),
@@ -76,7 +78,7 @@ node = "pads"; i = 0
 def adv(z0, er, mm):
     global node, i
     i += 1; nxt = f"t{i}"; spice_line(f"l{i}", z0, er, mm, node, nxt); node = nxt
-adv(25, 3.4, g["pad_c1"]); shc("C10", node); shc("C11", node)
+adv(g["z_pad"], 3.3, g["pad_c1"]); shc("C10", node); shc("C11", node)
 adv(25, 3.4, g["c1_feed"]); shc("C12", node)
 x = nn(); spice_ind("L4", P["L4"], node, x); spice_cap("C4", P["C4"].parts[0], x, "0", P["C4"].parts[1].L)
 adv(25, 3.4, g["feed_l5"]); x = nn(); spice_ind("L5", P["L5"], node, x); node = x

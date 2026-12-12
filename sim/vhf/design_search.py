@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Optional: reproduces how the output-network capacitor values were chosen.
 Exhaustive E24 neighbourhood search around the continuous optimum for the
-fixed inductor set (0908SQ-8N1, 2 x 0908SQ-22N, feed 0908SQ-27N).
+fixed inductor set (2 x 0908SQ-12N in parallel, 2 x 0908SQ-22N, feed 0908SQ-27N)
+with the vendor's own 2 x 180 pF kept at the pads.
 Objective: maximise worst-case predicted Psat over 136-174 MHz and over BOTH load
 models (H1, H2; both anchored on the vendor's measured 146 MHz point)
 subject to predicted harmonics <= -66 dBc.   Takes a few minutes."""
@@ -23,11 +24,10 @@ if __name__ == "__main__":
     base = dict(OUT_VALUES); best = (score(base), base)
     print("start", best[0])
     for rnd in range(3):
-        for keys in (("C10", "C12"), ("C13", "C14"), ("C15", "C16"), ("C17", "C18"), ("C12", "C13"), ("C16", "C17")):
+        for keys in (("C13", "C14"), ("C15", "C16"), ("C17", "C18"), ("C14", "C16"), ("C16", "C17")):
             cur = best[1]
             for vals in itertools.product(*[near(cur[k]) for k in keys]):
                 v = dict(cur, **dict(zip(keys, vals)))
-                if "C10" in keys: v["C11"] = v["C10"]
                 s = score(v)
                 if s > best[0] + 1e-4: best = (s, v)
             print(rnd, keys, f"{best[0]:.3f}", {k: f"{best[1][k]*1e12:g}p" for k in base if k.startswith("C")}, flush=True)
