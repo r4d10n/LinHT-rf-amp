@@ -250,7 +250,8 @@ class Board:
         z.SetLayerSet(ls)
         z.SetDoNotAllowTracks(tracks)
         z.SetDoNotAllowVias(vias)
-        z.SetDoNotAllowZoneFills(pours)
+        # KiCad 9.0.x: SetDoNotAllowCopperPour; other builds: SetDoNotAllowZoneFills
+        (getattr(z, "SetDoNotAllowZoneFills", None) or z.SetDoNotAllowCopperPour)(pours)
         z.SetDoNotAllowPads(pads)
         z.SetDoNotAllowFootprints(footprints)
         z.SetZoneName(name)
@@ -262,6 +263,12 @@ class Board:
         return z
 
     def fill(self):
+        # nets were created by this script: bind them to the project's net classes first, otherwise the
+        # zone filler only applies the zones' own clearance (not the per-class clearances)
+        try:
+            self.b.SynchronizeNetsAndNetClasses(True)
+        except Exception:
+            pass
         pcbnew.ZONE_FILLER(self.b).Fill(self.b.Zones())
 
     # ------------------------------------------------------------ via helpers

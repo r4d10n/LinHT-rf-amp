@@ -69,15 +69,15 @@ def make_symbol():
     # Electrical types changed against the root symbol: RFOUT 9/10 passive (two tied collector pins, fed
     # through L2 - "output" would raise an output-output conflict) and VCC1 passive (fed through L1/R4).
     pins = [
-        pin("input", -17.78, 10.16, 0, "V_{SHTDN}", 1),
-        pin("input", -17.78, 0, 0, "RFIN", 3),
-        pin("input", -17.78, -2.54, 0, "RFIN", 4),
-        pin("passive", 17.78, 0, 180, "RFOUT", 10),
-        pin("passive", 17.78, -2.54, 180, "RFOUT", 9),
-        pin("input", -12.7, 15.24, 270, "V_{EN1}", 16),
-        pin("input", -2.54, 15.24, 270, "V_{EN2}", 15),
-        pin("passive", 5.08, 15.24, 270, "VCC_{1}", 13),
-        pin("input", 12.7, 15.24, 270, "BIAS", 12),
+        pin("input", -20.32, 10.16, 0, "V_{SHTDN}", 1),
+        pin("input", -20.32, 0, 0, "RFIN", 3),
+        pin("input", -20.32, -2.54, 0, "RFIN", 4),
+        pin("passive", 20.32, 0, 180, "RFOUT", 10),
+        pin("passive", 20.32, -2.54, 180, "RFOUT", 9),
+        pin("input", -15.24, 20.32, 270, "V_{EN1}", 16),
+        pin("input", -5.08, 20.32, 270, "V_{EN2}", 15),
+        pin("passive", 5.08, 20.32, 270, "VCC_{1}", 13),
+        pin("input", 15.24, 20.32, 270, "BIAS", 12),
     ]
     for i, n in enumerate((2, 5, 6, 7, 8, 11, 14, 17)):
         pins.append(pin("power_in", -8.89 + 2.54 * i, -12.7, 90, "GND", n))
@@ -85,16 +85,16 @@ def make_symbol():
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-{prop("Reference", "U", -15.24, 13.97)}
-{prop("Value", "GRF5604", 7.62, -11.43)}
+{prop("Reference", "U", -17.78, -11.9)}
+{prop("Value", "GRF5604", -17.78, -13.9)}
 {prop("Footprint", "Parts:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_ThermalVias", 0, -17.78, True)}
 {prop("Datasheet", "https://www.guerrilla-rf.com/prodFiles/GRF5604/GRF5604DS.pdf", 0, -20.32, True)}
 {prop("Description", "High Efficiency 6 Watt Power Amplifier, 100 to 600 MHz, QFN-16 3x3 mm, EP = pin 17", 0, -22.86, True)}
 {prop("ki_keywords", "RF power amplifier InGaP HBT", 0, 0, True)}
 		(symbol "GRF5604_0_1"
 			(rectangle
-				(start -15.24 12.7)
-				(end 15.24 -10.16)
+				(start -17.78 17.78)
+				(end 17.78 -10.16)
 				(stroke
 					(width 0.254)
 					(type solid)
@@ -191,9 +191,7 @@ def coil_footprint(name, descr, D, E, F, A, B, tolA, tolB, model, model_xform=""
     # silk: two short ticks outside the strip ends, between the pads (do not touch pad copper)
     sx = round(D / 2 - F / 2 - 0.25, 3)
     sy = round(B / 2 + tolB / 2 + 0.11, 3)
-    if sx > 0.15:
-        s += line(name, 0, "F.SilkS", (-sx, -sy), (sx, -sy), 0.12)
-        s += line(name, 1, "F.SilkS", (-sx, sy), (sx, sy), 0.12)
+    del sx, sy    # no silk outline: other parts land directly on the strip ends
     # courtyard: maximum body + 0.15 mm.  The strip pads are longer than the body is wide (E > B) and stick
     # out of the courtyard by (E - B) / 2 on purpose: other parts are meant to land on the strip ends.
     cx = round(A / 2 + tolA / 2 + 0.15, 2)
@@ -274,7 +272,9 @@ def make_qfn():
                          [Sym("zone_connect"), Sym("2")],
                          [Sym("uuid"), uid(name, "via", k)]])
             k += 1
+    out = strip_silk(out)       # stock corner marks would land on the pads of C1 / C7 / C10 / C11
     crt = parse("(x " + rect(name, "c", "F.CrtYd", 1.6, 1.6, 0.05) + ")")[1:]
+    crt += silk_marks(name, [("dot", -1.95, -1.50, 0.2)])          # pin 1
     idx = next(i for i, c in enumerate(out) if isinstance(c, list) and c and c[0] == "embedded_fonts")
     out = out[:idx] + crt + vias + out[idx:]
     open(os.path.join(HERE, "Parts.pretty", name + ".kicad_mod"), "w").write(dump(out) + "\n")
@@ -302,11 +302,73 @@ def make_0806_step(path):
     cq.exporters.export(coil, path)
 
 
+# ------------------------------------------------------------------ dense-layout variants of stock footprints
+SYSTEM_FP = "/usr/share/kicad/footprints"
+# stock footprint -> silk marks to add (in footprint coordinates): ("line", x0, y0, x1, y1, w) / ("dot", x, y, d)
+DENSE = {
+    "Resistor_SMD:R_0402_1005Metric": [],
+    "Capacitor_SMD:C_0402_1005Metric": [],
+    "Inductor_SMD:L_0402_1005Metric": [],
+    "Inductor_SMD:L_0603_1608Metric": [],
+    "Capacitor_SMD:C_0603_1608Metric": [],
+    "Capacitor_SMD:C_0805_2012Metric": [],
+    "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B": [("line", -2.90, 0, -2.40, 0, 0.12), ("line", -2.65, -0.25, -2.65, 0.25, 0.12)],
+    "Diode_SMD:D_SOD-123F": [("line", -2.22, -0.60, -2.22, 0.60, 0.15)],
+    "Diode_SMD:D_SOD-523": [("line", -1.23, -0.40, -1.23, 0.40, 0.15)],
+    "Package_TO_SOT_SMD:SOT-23": [],
+    "Package_TO_SOT_SMD:SOT-353_SC-70-5": [("dot", -1.85, -0.65, 0.2)],
+    # connectors: the stock outline / arrow would print on R7 and under the pin-function legends
+    "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount": [],
+    "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical": [("dot", 0, -1.55, 0.3)],
+}
+
+
+def silk_marks(name, marks):
+    out = []
+    for k, mk in enumerate(marks):
+        if mk[0] == "line":
+            out += parse("(x " + line(name, f"mk{k}", "F.SilkS", (mk[1], mk[2]), (mk[3], mk[4]), mk[5]) + ")")[1:]
+        else:
+            _, x, y, d = mk
+            out += parse(f"""(x (fp_circle (center {x} {y}) (end {x + d / 4} {y}) (stroke (width {d / 2}) (type solid))
+                (fill yes) (layer "F.SilkS") (uuid "{uid(name, 'mk', k)}")))""")[1:]
+    return out
+
+
+def strip_silk(tree):
+    """Remove every graphic on F.SilkS (the Reference property stays)."""
+    out = []
+    for c in tree:
+        if isinstance(c, list) and c and str(c[0]) in ("fp_line", "fp_poly", "fp_circle", "fp_arc", "fp_rect"):
+            lay = find(c, "layer")
+            if lay is not None and lay[1] == "F.SilkS":
+                continue
+        out.append(c)
+    return out
+
+
+def make_dense_variants():
+    """Copies of the stock KiCad footprints with identical pads, courtyard, fab outline and 3D model but
+    without the library silkscreen outline: on this board the parts sit pad-to-pad and the stock outlines
+    would print on neighbouring pads.  Polarity / pin-1 marks are re-added as small marks clear of all pads."""
+    for fpid, marks in DENSE.items():
+        lib, name = fpid.split(":")
+        tree = parse(open(os.path.join(SYSTEM_FP, lib + ".pretty", name + ".kicad_mod"), encoding="utf-8").read())
+        tree = strip_silk(tree)
+        for c in tree:
+            if isinstance(c, list) and c and c[0] == "descr":
+                c[1] = c[1] + " -- LinHT dense-layout variant: stock silkscreen outline removed"
+        idx = next(i for i, c in enumerate(tree) if isinstance(c, list) and c and c[0] == "pad")
+        tree = tree[:idx] + silk_marks(name, marks) + tree[idx:]
+        open(os.path.join(HERE, "Parts.pretty", name + ".kicad_mod"), "w").write(dump(tree) + "\n")
+
+
 def main():
     os.makedirs(os.path.join(HERE, "Parts.pretty"), exist_ok=True)
     os.makedirs(os.path.join(HERE, "Parts.3dshapes"), exist_ok=True)
     make_symbol()
     make_qfn()
+    make_dense_variants()
     shutil.copyfile(os.path.join(ROOT, "Parts.3dshapes", "Coilcraft-0908SQ-23N.step"),
                     os.path.join(HERE, "Parts.3dshapes", "Coilcraft-0908SQ-23N.step"))
     coil_footprint("0908SQ-23N", "Coilcraft 0908SQ-23N square air-core inductor, land pattern per Coilcraft doc 617 (D 1.90, E 2.8, F 0.64 mm), body 2.24 x 2.13 x 1.83 mm",

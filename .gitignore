@@ -50,3 +50,10 @@ __pycache__/
 *.kicad_prl
 *-backups/
 fp-info-cache
+
+# generated fabrication outputs of the redesign boards are kept
+!hw/*/out/**/*.csv
+!hw/*/out/*.csv
+!hw/*/out/*.zip
+!hw/*/out/*-erc.json
+!hw/*/out/*-drc.json

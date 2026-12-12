@@ -63,6 +63,13 @@ def board_info(pcb):
             stack.append((item.GetLayerName(), item.GetTypeName(), item.GetThickness() / 1e6))
     except Exception:
         pass
+    if not stack:
+        # the stackup descriptor is not reachable through SWIG in KiCad 9.0 -> read the dielectric layers from the file
+        import re
+        txt = open(pcb, encoding="utf-8").read()
+        m = re.search(r"\(stackup(.*?)\(copper_finish", txt, re.S)
+        for name, typ, th in re.findall(r'\(layer "([^"]+)"\s*\(type "([^"]+)"\)\s*(?:\(color [^)]*\)\s*)?\(thickness ([0-9.]+)', m.group(1) if m else ""):
+            stack.append((name, typ, float(th)))
     return dict(origin=(ox, oy), size=(w, h), vias=vias, pads={f"{k[0]}.{k[1]}": v for k, v in pads.items()}, stack=stack,
                 thickness=b.GetDesignSettings().GetBoardThickness() / 1e6)
 

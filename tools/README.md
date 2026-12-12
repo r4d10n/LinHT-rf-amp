@@ -33,6 +33,11 @@ s.save("hw/uhf/LinHT-rf-amp-uhf.kicad_sch")
 * Pin geometry was calibrated against `kicad-cli sch export netlist` for all rotations/mirrors.
 * `ref_at=(dx, dy[, justify])` / `val_at=` move the reference/value text of a part.
 * Avoid mirroring two-pin passives (text placement); rotate instead.
+* Wires are split automatically at pins and at other wires' end points (KiCad only connects at wire ends),
+  so a part may sit in the middle of a long wire.
+* `ref_at` / `val_at` take an optional 4th element, the field angle (use 90 to keep the text of a
+  multi-pin symbol horizontal when the symbol is rotated by 90/270). On a 180-degree two-pin part the
+  justification is mirrored: pass `"right"` to make the text run to the right of the anchor.
 
 ## `kigen/verify.py` — checks
 
@@ -63,6 +68,10 @@ b.fence("GND", [(5, 10), (11, 10)], offset=0.9); b.stitch("GND", (0.6, 0.6, 33.4
 b.keepout("In1.Cu", [...]); b.text("RF IN", 3, 14); b.add_mech("MountingHole:MountingHole_2.2mm_M2_DIN965_Pad", "H1", 2.5, 2.5, net="GND")
 assert not b.unplaced(); b.save()             # fills zones and writes the file
 ```
+
+Zone filling from a script has no DRC engine behind it: only the zone's own `clearance` is applied, not the
+net-class clearances of the project. Give a pour the largest class clearance it has to respect (e.g. 0.3 mm
+for the top ground pour next to 50-ohm nets); `verify.drc` then confirms it against the project rules.
 
 ## `thermal/board_fd.py` — board conduction model (python3.12)
 

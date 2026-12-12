@@ -52,100 +52,6 @@
 		)
 	)
 	(attr smd)
-	(fp_line
-		(start -1.61 -1.135)
-		(end -1.61 -1.37)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "794740e0-cbde-4527-bb22-0b4a4c74449a")
-	)
-	(fp_line
-		(start -1.61 1.61)
-		(end -1.61 1.135)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "c30118cb-93db-4f00-bbdd-7910b11869d7")
-	)
-	(fp_line
-		(start -1.135 -1.61)
-		(end -1.31 -1.61)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "56f5158c-dd8a-4f6b-a21f-5dd799b5c1d5")
-	)
-	(fp_line
-		(start -1.135 1.61)
-		(end -1.61 1.61)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "f2ff359a-2256-4cd4-9da3-a5271d0a8189")
-	)
-	(fp_line
-		(start 1.135 -1.61)
-		(end 1.61 -1.61)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "c1dcc67e-52ae-449e-9108-f8c4480d93b1")
-	)
-	(fp_line
-		(start 1.135 1.61)
-		(end 1.61 1.61)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "4cdce9dd-a812-4039-8e65-2ae3cd56f9df")
-	)
-	(fp_line
-		(start 1.61 -1.61)
-		(end 1.61 -1.135)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "162babcd-8007-46c5-80bd-bbd89b0f6948")
-	)
-	(fp_line
-		(start 1.61 1.61)
-		(end 1.61 1.135)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "65658de6-bfbe-46ba-95a4-533601177c79")
-	)
-	(fp_poly
-		(pts
-			(xy -1.61 -1.61)
-			(xy -1.85 -1.94)
-			(xy -1.37 -1.94)
-		)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-		(uuid "5056cf90-be6a-434a-a325-4a362c32af51")
-	)
 	(fp_poly
 		(pts
 			(xy -1.5 -0.75)
@@ -370,6 +276,17 @@
 		)
 		(layer "F.CrtYd")
 		(uuid "32f30233-deb6-5cbf-bf1e-ab2b90d41c88")
+	)
+	(fp_circle
+		(center -1.95 -1.5)
+		(end -1.9 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "f7fbb5e0-33e6-518a-8c29-2e1dbeca1253")
 	)
 	(pad "17" thru_hole circle
 		(at -0.675 -0.675)

@@ -1,0 +1,72 @@
+{
+ "dims": {
+  "outer_x": 39.7,
+  "outer_y": 21.7,
+  "height": 18.282,
+  "z_base_bottom": -10.9,
+  "z_top": 7.382000000000001,
+  "fin_pitch": 5.125,
+  "fin_gap": 3.925
+ },
+ "mass_g": {
+  "base": 10.348861702109888,
+  "lid": 5.140571747958577
+ },
+ "params": {
+  "name": "uhf",
+  "board_w": 36.0,
+  "board_h": 18.0,
+  "board_t": 0.982,
+  "holes": [
+   [
+    -6.1,
+    -6.8
+   ],
+   [
+    10.0,
+    5.8
+   ]
+  ],
+  "pa_xy": [
+   -4.65,
+   -2.5
+  ],
+  "pedestal": [
+   9.6,
+   9.6
+  ],
+  "tim_t": 0.25,
+  "gap": 1.3,
+  "floor_t": 2.6,
+  "wall": 1.6,
+  "clearance": 0.25,
+  "fin_h": 7.0,
+  "fin_t": 1.2,
+  "n_fins": 5,
+  "top_clear": 5.2,
+  "lid_t": 1.2,
+  "sma": [
+   [
+    -1,
+    -3.0
+   ],
+   [
+    1,
+    0.86
+   ]
+  ],
+  "sma_notch_w": 10.2,
+  "sma_notch_below": 4.0,
+  "header": [
+   -17.24,
+   3.09,
+   -7.08,
+   8.17
+  ],
+  "header_pocket": 3.4,
+  "boss_d": 4.6,
+  "screw_d": 2.2,
+  "tap_d": 1.6,
+  "extra_pockets": []
+ }
+}

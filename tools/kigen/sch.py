@@ -192,6 +192,27 @@ class Schematic:
         self.rects.append((a, b, color, fill))
 
     # ------------------------------------------------------------------ output
+    def _split_wires(self):
+        """Break every wire at symbol pins and at other wires' end points that lie on its interior.
+        KiCad's connectivity only sees wire END points (the GUI breaks wires on placement; a file
+        loaded by kicad-cli is taken as is), so a pin or T-joint in the middle of a segment would
+        otherwise stay unconnected."""
+        pts = set()
+        for a, b in self.wires:
+            pts.add(a)
+            pts.add(b)
+        for part in self.parts:
+            pts.update(part.pins.values())
+        out = []
+        for a, b in self.wires:
+            if a[0] == b[0]:
+                inner = sorted(p for p in pts if p[0] == a[0] and min(a[1], b[1]) < p[1] < max(a[1], b[1]))
+            else:
+                inner = sorted(p for p in pts if p[1] == a[1] and min(a[0], b[0]) < p[0] < max(a[0], b[0]))
+            chain = [min(a, b)] + inner + [max(a, b)]
+            out.extend(zip(chain, chain[1:]))
+        self.wires = out
+
     def _junctions(self):
         deg = {}
         for a, b in self.wires:
@@ -237,7 +258,8 @@ class Schematic:
             if override is not None:
                 dx, dy = override[0], override[1]
                 just = override[2] if len(override) > 2 else "left"
-                return p.at[0] + dx, p.at[1] + dy, 0, just
+                ang = override[3] if len(override) > 3 else 0   # optional 4th element: field angle
+                return p.at[0] + dx, p.at[1] + dy, ang, just
             if two_pin:
                 dx, dy, just = default
                 return p.at[0] + dx, p.at[1] + dy, 0, just
@@ -291,6 +313,7 @@ class Schematic:
         return p.at[0] + dx, p.at[1] + dy
 
     def render(self):
+        self._split_wires()
         o = ['(kicad_sch\n\t(version 20250114)\n\t(generator "eeschema")\n\t(generator_version "9.0")',
              f'\t(uuid "{self.root}")\n\t(paper "{self.paper}")']
         tb = [f'\t(title_block\n\t\t(title "{self.title}")']
