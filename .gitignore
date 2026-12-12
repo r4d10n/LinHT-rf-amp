@@ -39,3 +39,14 @@ fp-info-cache
 
 #pcbway script generated files
 *.zip
+# Vendor (Guerrilla RF) device data: obtain from the GRF5604 product page; not redistributed here by default
+sim/device/*.s3p
+sim/device/*.pdf
+sim/device/*.png
+sim/device/*.txt
+__pycache__/
+*-erc.json
+*-drc.json
+*.kicad_prl
+*-backups/
+fp-info-cache
