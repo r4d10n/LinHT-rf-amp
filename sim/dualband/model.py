@@ -39,7 +39,7 @@ def sw(on):
 def tl(f, mm):
     return tline(f, 25.0, mm * 1e-3, 3.4, 1.5)
 
-def network(f, p, vhf_mode):
+def network(f, p, vhf_mode, stop_after=None):
     """p: dict Lf, L=[...], Cf=[...], Cs=[...] (Cs[i]=0 -> no switched part at position i)."""
     f = np.atleast_1d(np.asarray(f, float))
     def shc(i):
@@ -47,10 +47,13 @@ def network(f, p, vhf_mode):
         if p["Cs"][i] > 0:
             y = y + 1 / Ser(cap(p["Cs"][i]), sw(vhf_mode)).z(f)
         return shunt(1 / y) if np.any(np.abs(y) > 0) else _eye(len(f))
-    m = cascade(tline(f, 50.0, 1.5e-3, 3.3, 2.0), shc(0), tl(f, 1.0),
+    m = cascade(tline(f, 50.0, 1.5e-3, 3.3, 2.0), shc(0))
+    if stop_after == 0: return m           # pads .. first shunt position (for node voltages)
+    m = cascade(m, tl(f, 1.0),
                 shunt(Ser(ind(p["Lf"]), cap(1e-9)).z(f)))
     for i, L in enumerate(p["L"]):
         m = cascade(m, tl(f, 1.0), series(ind(L).z(f)), tl(f, 1.0), shc(i + 1))
+        if stop_after == i + 1: return m
     return cascade(m, tl(f, 1.0), series(Cap(220e-12, 0.08, esl=0.5e-9).z(f)))
 
 def shortfall(f, m, band, dev=None):

@@ -1,0 +1,12 @@
+3000 combinations, 2834 unconditionally stable (5.0 V file, both switch states)
+1299 with mu >= 1 and S11 <= -10 dB in both bands
+pad 3 dB, Lin 6.8 nH, Rshunt 220, VCC1 L 33 nH || None + 0 ohm: VHF gain 32.8..35.0 dB S11 -11.1 | UHF gain 29.6..31.0 dB S11 -10.1 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 6.8 nH, Rshunt 220, VCC1 L 33 nH || None + 2.2 ohm: VHF gain 32.2..34.6 dB S11 -11.1 | UHF gain 29.6..30.9 dB S11 -10.1 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 6.8 nH, Rshunt 120, VCC1 L 22 nH || None + 0 ohm: VHF gain 30.7..34.1 dB S11 -11.8 | UHF gain 29.4..30.7 dB S11 -10.4 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 6.8 nH, Rshunt 120, VCC1 L 22 nH || None + 2.2 ohm: VHF gain 29.8..33.5 dB S11 -12.2 | UHF gain 29.3..30.6 dB S11 -10.4 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 6.8 nH, Rshunt 220, VCC1 L 47 nH || None + 0 ohm: VHF gain 32.6..34.5 dB S11 -12.1 | UHF gain 29.3..30.7 dB S11 -10.2 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 6.8 nH, Rshunt 220, VCC1 L 47 nH || None + 2.2 ohm: VHF gain 32.3..34.3 dB S11 -12.1 | UHF gain 29.3..30.7 dB S11 -10.2 | mu min 1.00 (all supplies 1.00)
+pad 4 dB, Lin 6.8 nH, Rshunt None, VCC1 L 33 nH || None + 0 ohm: VHF gain 32.9..35.1 dB S11 -10.7 | UHF gain 29.3..30.7 dB S11 -11.2 | mu min 1.00 (all supplies 1.00)
+pad 3 dB, Lin 3.3 nH, Rshunt 120, VCC1 L 22 nH || None + 0 ohm: VHF gain 30.6..34.0 dB S11 -11.4 | UHF gain 29.3..30.5 dB S11 -10.1 | mu min 1.00 (all supplies 1.00)
+
+selected: {'pad_db': 3, 'Lin_nH': 6.8, 'Rshunt': 220, 'L_vcc1_nH': 33.0, 'R_par': None, 'R_ser': 0, 'vhf': (np.float64(32.798378816779376), np.float64(34.9671611946655), np.float64(-11.05062759687067)), 'uhf': (np.float64(29.58267728834382), np.float64(30.957178699635932), np.float64(-10.054477119992136)), 'mu_min_all_supplies': 1.004760528150518}

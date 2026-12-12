@@ -54,15 +54,18 @@ def metrics(S3, pad_db, Ls, Rsh, L1, Rp, Rs):
     return r, mumin
 
 rows = []
-for pad_db, Ls, Rsh, L1, Rp, Rs in itertools.product((0, 2, 3), (0, 3.3e-9, 6.8e-9, 12e-9, 22e-9), (None, 220, 120),
+for pad_db, Ls, Rsh, L1, Rp, Rs in itertools.product((0, 2, 3, 4, 6), (0, 3.3e-9, 6.8e-9, 12e-9, 22e-9), (None, 220, 120),
                                                     (15e-9, 22e-9, 33e-9, 47e-9, 56e-9), (None, 220, 120, 68), (0, 2.2)):
     r, mumin = metrics(S5, pad_db, Ls, Rsh, L1, Rp, Rs)
     rows.append((pad_db, Ls, Rsh, L1, Rp, Rs, r, mumin))
 stable = [x for x in rows if x[7] >= 1.0]
 print(f"{len(rows)} combinations, {len(stable)} unconditionally stable (5.0 V file, both switch states)")
 # rank: stable, gain floor in both bands, then input match
-score = lambda x: min(x[6]["v"][0], x[6]["u"][0]) - 0.3 * max(0, max(x[6]["v"][2], x[6]["u"][2]) + 10)
-best = sorted(stable, key=score, reverse=True)[:8]
+# keep margin: mu >= 1.05 and input return loss >= 10 dB in both bands; rank by the gain floor
+good = [x for x in rows if x[7] >= 1.0 and max(x[6]["v"][2], x[6]["u"][2]) <= -10]
+print(f"{len(good)} with mu >= 1 and S11 <= -10 dB in both bands")
+score = lambda x: min(x[6]["v"][0], x[6]["u"][0])
+best = sorted(good, key=score, reverse=True)[:8]
 final = None
 for x in best:
     pad_db, Ls, Rsh, L1, Rp, Rs, r, mumin = x
