@@ -1,0 +1,324 @@
+# LinHT GRF5604 UHF (70 cm) PA module - implementation spec for the layout / mechanical phase
+# Source of the electrical values: sim/uhf/design.py (kept in sync; sim/uhf/10_check_spec.py verifies it).
+# Status of every number: PREDICTED / simulated - no hardware of this revision has been measured.
+meta:
+  name: LinHT-rf-amp UHF rev B (electrical spec)
+  band_mhz: {primary: [430, 440], full: [420, 450]}
+  supply: {nominal_v: 5.0, abs_max_v: 5.25, recommended_range_v: [4.8, 5.1], current_a: {quiescent: 0.25, tx_typ: 1.9, tx_max: 2.4}}
+  rf_drive_at_connector_dbm: {for_psat: 7.0, abs_max: 8.0, note: "2 dB input pad; device limit is 6 dBm at pins when load VSWR <= 3.5:1"}
+  report: docs/uhf/design-report.md
+
+stackup:
+  layers: 4
+  thickness_mm: 1.0            # as the existing board (0.98 mm). Thin board = short thermal vias. 1.6 mm roughly doubles via thermal resistance.
+  l1_l2_dielectric_mm: 0.196   # prepreg, er ~4.3 (same as existing board)
+  copper_um: {outer: 35, inner: 35}   # 1 oz inner planes help heat spreading
+  l2: solid GND (RF reference) - no splits under any RF net
+  l3: GND pour + short +5V_PA / control routing (no routing under U1 / output match / LPF)
+  l4: solid GND pour, bare (ENIG, no solder mask) contact area for the heatsink under U1
+  rf_50r_microstrip_width_mm: 0.35   # verify with the fab's impedance calculator for the chosen stackup
+  finish: ENIG
+
+board_outline:
+  recommended_mm: {w: 34.0, h: 18.0}
+  minimum_mm: {w: 32.0, h: 16.0}
+  existing_mm: {w: 40.05, h: 20.05}
+  notes:
+    - "All components on the top side. Bottom side flat and component-free (heatsink / enclosure contact)."
+    - "RF path in a straight line J2 -> U1 -> match -> LPF -> J3 along the long axis; supply/control header on one long edge near the input half."
+    - "2 x M2 mounting holes (GND, plated) as close to U1 as layout allows: they clamp the board onto the heat spreader."
+
+nets:
+  - {name: GND, class: ground}
+  - {name: VIN, class: high-current, note: "raw 5 V from J1, before reverse-polarity FET; >= 1.0 mm wide or pour"}
+  - {name: +5V_PA, class: high-current, note: "protected 5 V rail; 2.4 A peak; pour >= 1.5 mm; star point at C16/C17/C18"}
+  - {name: VCC1_D, class: control, note: "between L1 and R4 (stage-1 collector feed), 100 mA"}
+  - {name: VCC1_PIN, class: RF, note: "pin 13 to L1: interstage node, keep < 1.5 mm, not 50 ohm"}
+  - {name: BIAS, class: control}
+  - {name: VEN_DRV, class: control}
+  - {name: VEN1, class: control}
+  - {name: VEN2, class: control}
+  - {name: PA_EN, class: control}
+  - {name: PA_EN_B, class: control}
+  - {name: SHDN, class: control}
+  - {name: SHDN_HDR, class: control}
+  - {name: VDET, class: control}
+  - {name: DET_A, class: RF, note: "detector tap node, keep tiny"}
+  - {name: NTC, class: control}
+  - {name: RF_IN_CONN, class: RF 50R}
+  - {name: RF_IN_PAD, class: RF 50R}
+  - {name: RF_IN_M, class: RF 50R}
+  - {name: RF_IN_PIN, class: RF, note: "pins 3+4 tied on the pad"}
+  - {name: RF_OUT_PIN, class: RF high-current, note: "2 ohm level, 1.7 A RF rms + 2.4 A DC: trace >= 0.9 mm wide, as short as possible"}
+  - {name: RF_M, class: RF 50R, note: "after series inductors (C12/C13/C14 node), 18 Vrms"}
+  - {name: RF_F1, class: RF 50R}
+  - {name: RF_F2, class: RF 50R}
+  - {name: RF_ANT, class: RF 50R}
+
+components:
+  # ---------------------------------------------------------------- active
+  - ref: U1
+    value: GRF5604
+    description: "InGaP HBT 2-stage PA, QFN-16 3x3 mm, EP 1.7x1.7 mm"
+    manufacturer: Guerrilla RF
+    mpn: GRF5604
+    lcsc: null
+    footprint: "Parts:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_ThermalVias"
+    footprint_note: "repo footprint; change the EP via pattern to 16 vias (4x4, 0.45 mm pitch, 0.25 mm drill) - see thermal section. EP is pad 17."
+    pins: {1: SHDN, 2: GND, 3: RF_IN_PIN, 4: RF_IN_PIN, 5: GND, 6: GND, 7: GND, 8: GND, 9: RF_OUT_PIN, 10: RF_OUT_PIN,
+           11: GND, 12: BIAS, 13: VCC1_PIN, 14: GND, 15: VEN2, 16: VEN1, 17: GND}
+    pin_check: "datasheet p.2/3: 1 VSHDN, 2/5/6/7/8/11/14 GND-NC, 3/4 RF_IN, 9/10 RF_OUT-VCC2, 12 BIAS, 13 VCC1, 15 VEN2, 16 VEN1, base GND"
+  - ref: U2
+    value: SN74LV1T34
+    description: "single buffer with 1.8..5 V input thresholds referenced to its supply; drives the VEN resistors from the PA rail (VEN can never exceed/precede VCC)"
+    manufacturer: Texas Instruments
+    mpn: SN74LV1T34DCKR
+    lcsc: C78541
+    footprint: "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+    pins: {1: NC, 2: PA_EN_B, 3: GND, 4: VEN_DRV, 5: +5V_PA}
+  - ref: Q1
+    value: CJK2009
+    description: "P-MOSFET 20 V, 16 mOhm @ -4.5 V, reverse-polarity protection (35 mV drop at 2.2 A)"
+    manufacturer: Jiangsu Changjing (JSCJ)
+    mpn: CJK2009
+    lcsc: C504107
+    footprint: "Package_TO_SOT_SMD:SOT-23"
+    pins: {1: GND, 2: +5V_PA, 3: VIN}
+    pin_note: "1 = gate, 2 = source, 3 = drain (verify against the datasheet); drain faces the connector, source the load"
+  - ref: D1
+    value: SMF5.0A
+    description: "TVS 5 V stand-off, 200 W; clamps gross transients / ESD only (breakdown 6.4 V - does NOT guarantee the 5.25 V abs max)"
+    manufacturer: Littelfuse
+    mpn: SMF5.0A
+    lcsc: C151296
+    footprint: "Diode_SMD:D_SOD-123F"
+    pins: {1: +5V_PA, 2: GND}
+    pin_note: "pin 1 = cathode"
+  - ref: D2
+    value: RB751S40
+    description: "Schottky detector diode (2 pF), RF output voltage monitor"
+    manufacturer: onsemi
+    mpn: RB751S40T1G
+    lcsc: C232576
+    footprint: "Diode_SMD:D_SOD-523"
+    pins: {1: VDET, 2: DET_A}
+    pin_note: "pin 1 = cathode"
+  - ref: TH1
+    value: 10k NTC B3380
+    description: "NTC thermistor to GND next to U1 (host provides the pull-up); board temperature telemetry"
+    manufacturer: Murata
+    mpn: NCP15XH103F03RC
+    lcsc: C77131
+    footprint: "Resistor_SMD:R_0402_1005Metric"
+    pins: {1: NTC, 2: GND}
+  # ---------------------------------------------------------------- connectors
+  - ref: J1
+    value: "PWR/CTRL 2x4"
+    description: "2.54 mm 2x4 pin header: supply and control"
+    manufacturer: generic
+    mpn: null
+    lcsc: null
+    footprint: "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical"
+    pins: {1: VIN, 2: VIN, 3: GND, 4: GND, 5: PA_EN, 6: SHDN_HDR, 7: VDET, 8: NTC}
+  - ref: J2
+    value: RF IN
+    description: "SMA edge-launch jack, 50 ohm (as existing board)"
+    manufacturer: Amphenol RF
+    mpn: "132289"
+    lcsc: null
+    footprint: "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+    pins: {1: RF_IN_CONN, 2: GND}
+  - ref: J3
+    value: RF OUT
+    description: "SMA edge-launch jack, 50 ohm (as existing board)"
+    manufacturer: Amphenol RF
+    mpn: "132289"
+    lcsc: null
+    footprint: "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
+    pins: {1: RF_ANT, 2: GND}
+  - ref: H1
+    value: M2
+    description: "mounting hole, plated, GND"
+    manufacturer: null
+    mpn: null
+    lcsc: null
+    footprint: "MountingHole:MountingHole_2.2mm_M2_DIN965_Pad"
+    pins: {1: GND}
+  - ref: H2
+    value: M2
+    description: "mounting hole, plated, GND"
+    manufacturer: null
+    mpn: null
+    lcsc: null
+    footprint: "MountingHole:MountingHole_2.2mm_M2_DIN965_Pad"
+    pins: {1: GND}
+  # ---------------------------------------------------------------- input pad + match
+  - {ref: R6, value: "430R", description: "2 dB pi pad, shunt (input side), 1 %", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: RF_IN_CONN, 2: GND}}
+  - {ref: R7, value: "12R", description: "2 dB pi pad, series, 1 %", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: RF_IN_CONN, 2: RF_IN_PAD}}
+  - {ref: R8, value: "430R", description: "2 dB pi pad, shunt (PA side), 1 %", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: RF_IN_PAD, 2: GND}}
+  - {ref: C6, value: "10p", description: "input match series C, C0G high-Q 50 V +-1 %", manufacturer: Murata, mpn: GJM1555C1H100FB01D, lcsc: C782046,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: RF_IN_PAD, 2: RF_IN_M}}
+  - {ref: L5, value: "8.2nH", description: "input match shunt L, wirewound +-2 %", manufacturer: Murata, mpn: LQW15AN8N2G80D, lcsc: C307610,
+     footprint: "Inductor_SMD:L_0402_1005Metric", pins: {1: RF_IN_M, 2: GND}}
+  - {ref: C7, value: "100p", description: "input DC block at pins 3/4, C0G", manufacturer: Murata, mpn: GRM1555C1H101JA01D, lcsc: C77177,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: RF_IN_M, 2: RF_IN_PIN}}
+  # ---------------------------------------------------------------- VCC1 (interstage) / bias / enable
+  - {ref: L1, value: "15nH", description: "VCC1 interstage inductor (vendor: 20 nH; 15 nH + R4 removes the 78-107 MHz negative input resistance)", manufacturer: Murata,
+     mpn: LQW15AN15NG80D, lcsc: C668460, footprint: "Inductor_SMD:L_0402_1005Metric", pins: {1: VCC1_PIN, 2: VCC1_D}}
+  - {ref: R4, value: "2R2", description: "series damping in the VCC1 feed, 1 %, 0402 (0.2 V drop at 100 mA)", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: VCC1_D, 2: +5V_PA}}
+  - {ref: C3, value: "100n", description: "VCC1 decoupling at R4 (single value on purpose - no mixed-value anti-resonance)", manufacturer: Samsung, mpn: CL05B104KO5NNNC, lcsc: C1525,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: R5, value: "0R", description: "BIAS feed link (vendor M13); position for an RC filter if ever needed", manufacturer: Uniroyal, mpn: 0402WGF0000TCE, lcsc: C17168,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: BIAS, 2: +5V_PA}}
+  - {ref: R2, value: "1k96", description: "VEN1 bias resistor (Iccq1 ~60 mA), 1 %", manufacturer: Uniroyal, mpn: 0402WGF1961TCE, lcsc: C70427,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: VEN_DRV, 2: VEN1}}
+  - {ref: R3, value: "6k04", description: "VEN2 bias resistor (Iccq2 ~188 mA), 1 %", manufacturer: Uniroyal, mpn: 0402WGF6041TCE, lcsc: C25913,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: VEN_DRV, 2: VEN2}}
+  - {ref: C1, value: "1n", description: "VEN1 decoupling at pin 16 (vendor M7), C0G", manufacturer: Murata, mpn: GRM1555C1H102FA01D, lcsc: C161523,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: VEN1, 2: GND}}
+  - {ref: C2, value: "1n", description: "VEN2 decoupling at pin 15 (vendor M8), C0G", manufacturer: Murata, mpn: GRM1555C1H102FA01D, lcsc: C161523,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: VEN2, 2: GND}}
+  - {ref: R9, value: "100k", description: "PA_EN pull-down (PA off when the control line floats)", manufacturer: Uniroyal, mpn: 0402WGF1003TCE, lcsc: C25741,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: PA_EN_B, 2: GND}}
+  - {ref: R10, value: "1k", description: "PA_EN series resistor (ESD / RF pick-up filter with U2 input capacitance)", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: PA_EN, 2: PA_EN_B}}
+  - {ref: C8, value: "100n", description: "U2 supply decoupling", manufacturer: Samsung, mpn: CL05B104KO5NNNC, lcsc: C1525,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: R1, value: "100k", description: "VSHDN pull-down (device enabled when SHDN floats, as existing board)", manufacturer: Uniroyal, mpn: 0402WGF1003TCE, lcsc: C25741,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: SHDN, 2: GND}}
+  - {ref: R11, value: "1k", description: "SHDN series resistor from header", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: SHDN_HDR, 2: SHDN}}
+  # ---------------------------------------------------------------- supply
+  - {ref: C4, value: "100n", description: "RF ground of the L2 cold end (1 of 2, identical values)", manufacturer: Samsung, mpn: CL05B104KO5NNNC, lcsc: C1525,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: C5, value: "100n", description: "RF ground of the L2 cold end (2 of 2)", manufacturer: Samsung, mpn: CL05B104KO5NNNC, lcsc: C1525,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: C16, value: "22u", description: "bulk MLCC X5R 16 V 0805 (~10 uF effective at 5 V)", manufacturer: Murata, mpn: GRM21BR61C226ME44L, lcsc: C86817,
+     footprint: "Capacitor_SMD:C_0805_2012Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: C17, value: "22u", description: "bulk MLCC X5R 16 V 0805", manufacturer: Murata, mpn: GRM21BR61C226ME44L, lcsc: C86817,
+     footprint: "Capacitor_SMD:C_0805_2012Metric", pins: {1: +5V_PA, 2: GND}}
+  - {ref: C18, value: "47u", description: "polymer tantalum 6.3 V, ESR 40 mOhm, B case: damps hot-plug / keying ringing of the ceramic rail", manufacturer: KEMET, mpn: T520B476M006ATE040, lcsc: null,
+     footprint: "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B", pins: {1: +5V_PA, 2: GND}}
+  # ---------------------------------------------------------------- output match
+  - {ref: C10, value: "39p", description: "shunt C at pins 9/10, C0G high-Q 50 V +-1 % (0.55 A RF)", manufacturer: Murata, mpn: GJM1555C1H390FB01D, lcsc: C882564,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: RF_OUT_PIN, 2: GND}}
+  - {ref: C11, value: "DNP", description: "tuning site at the pins, opposite side of the trace from C10 (0..6.8 pF GJM15)", manufacturer: Murata, mpn: null, lcsc: null, dnp: true,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: RF_OUT_PIN, 2: GND}}
+  - {ref: L2, value: "23nH", description: "collector feed, square air core, 4.4 A", manufacturer: Coilcraft, mpn: 0908SQ-23NJLC, lcsc: C5441443,
+     footprint: "Parts:0908SQ-23N", pins: {1: RF_OUT_PIN, 2: +5V_PA}}
+  - {ref: L3, value: "5.6nH", description: "series match inductor A (parallel pair = 2.8 nH), 0603 wirewound high current +-2 %", manufacturer: Murata, mpn: LQW18AN5N6G80D, lcsc: C909847,
+     footprint: "Inductor_SMD:L_0603_1608Metric", pins: {1: RF_OUT_PIN, 2: RF_M}}
+  - {ref: L4, value: "5.6nH", description: "series match inductor B (bench-tune part: 4.7 / 5.6 / 6.8 nH)", manufacturer: Murata, mpn: LQW18AN5N6G80D, lcsc: C909847,
+     footprint: "Inductor_SMD:L_0603_1608Metric", pins: {1: RF_OUT_PIN, 2: RF_M}}
+  - {ref: C12, value: "18p", description: "shunt C after series L, 0603 high-Q C0G 250 V (0.9 A RF)", manufacturer: Murata, mpn: GQM1875C2E180JB12D, lcsc: C426071,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_M, 2: GND}}
+  - {ref: C13, value: "8.2p", description: "shunt C after series L (bench-tune part: 6.8 / 8.2 / 10 pF), 0603 high-Q 250 V", manufacturer: Murata, mpn: GQM1875C2E8R2CB12D, lcsc: C3874850,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_M, 2: GND}}
+  - {ref: C14, value: "DNP", description: "fine-tuning site parallel to C12/C13 (0.5..3 pF GQM18)", manufacturer: Murata, mpn: null, lcsc: null, dnp: true,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_M, 2: GND}}
+  - {ref: C15, value: "100p", description: "DC block, 0603 high-Q C0G 250 V; also the 50-ohm break point between match and filter", manufacturer: Murata, mpn: GQM1875C2E101JB12D, lcsc: C2167537,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_M, 2: RF_F1}}
+  # ---------------------------------------------------------------- harmonic low-pass (replaces LFCN-490+)
+  - {ref: C19, value: "3.0p", description: "LPF shunt Ca, GQM18 250 V +-0.1 pF", manufacturer: Murata, mpn: GQM1875C2E3R0BB12D, lcsc: C2178931,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_F1, 2: GND}}
+  - {ref: L6, value: "15.7nH", description: "LPF series L1, square air core, Q>90, +-2 %", manufacturer: Coilcraft, mpn: 0806SQ-16NGLC, lcsc: C19191637,
+     footprint: null, footprint_note: "no stock KiCad footprint: create Parts:L_Coilcraft_0806SQ from the Coilcraft 0806SQ land pattern (body ~2.2 x 1.8 mm)", pins: {1: RF_F1, 2: RF_F2}}
+  - {ref: C20, value: "1.1p", description: "notch cap across L6 (3f0 trap ~1.21 GHz), GQM18 +-0.1 pF", manufacturer: Murata, mpn: GQM1875C2E1R1BB12D, lcsc: C3863168,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_F1, 2: RF_F2}}
+  - {ref: C21, value: "9.1p", description: "LPF shunt Cb, GQM18 250 V", manufacturer: Murata, mpn: GQM1875C2E9R1CB12D, lcsc: C2286768,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_F2, 2: GND}}
+  - {ref: L7, value: "15.7nH", description: "LPF series L2, square air core, +-2 %", manufacturer: Coilcraft, mpn: 0806SQ-16NGLC, lcsc: C19191637,
+     footprint: null, footprint_note: "as L6", pins: {1: RF_F2, 2: RF_ANT}}
+  - {ref: C22, value: "2.0p", description: "notch cap across L7 (2f0 trap ~0.90 GHz), GQM18 +-0.1 pF", manufacturer: Murata, mpn: GQM1875C2E2R0BB12D, lcsc: C6867410,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_F2, 2: RF_ANT}}
+  - {ref: C23, value: "6.2p", description: "LPF shunt Cc, GQM18 250 V", manufacturer: Murata, mpn: GQM1875C2E6R2BB12D, lcsc: C2297591,
+     footprint: "Capacitor_SMD:C_0603_1608Metric", pins: {1: RF_ANT, 2: GND}}
+  - {ref: L8, value: "100nH", description: "DC ground / ESD bleed at the antenna port (part of the LPF design)", manufacturer: Murata, mpn: LQW18ANR10G00D, lcsc: C98088,
+     footprint: "Inductor_SMD:L_0603_1608Metric", pins: {1: RF_ANT, 2: GND}}
+  # ---------------------------------------------------------------- RF voltage detector
+  - {ref: R12, value: "10k", description: "detector tap resistor on the antenna line (27 mW, 17 Vrms)", manufacturer: Uniroyal, mpn: 0402WGF1002TCE, lcsc: C25744,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: RF_ANT, 2: DET_A}}
+  - {ref: R13, value: "1k", description: "detector divider / DC return", manufacturer: generic, mpn: null, lcsc: null,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: DET_A, 2: GND}}
+  - {ref: C24, value: "100p", description: "detector hold capacitor", manufacturer: Murata, mpn: GRM1555C1H101JA01D, lcsc: C77177,
+     footprint: "Capacitor_SMD:C_0402_1005Metric", pins: {1: VDET, 2: GND}}
+  - {ref: R14, value: "100k", description: "detector load (10 us time constant)", manufacturer: Uniroyal, mpn: 0402WGF1003TCE, lcsc: C25741,
+     footprint: "Resistor_SMD:R_0402_1005Metric", pins: {1: VDET, 2: GND}}
+
+connector_pinout:
+  J1:
+    1: {net: VIN, function: "+5.0 V supply (4.8..5.1 V at the pin under 2 A load)"}
+    2: {net: VIN, function: "+5.0 V supply"}
+    3: {net: GND, function: "supply return"}
+    4: {net: GND, function: "supply return"}
+    5: {net: PA_EN, function: "TX enable, active high, 2.5/3.3/5 V logic (VIH 2.0 V), 100k pull-down. High = bias on."}
+    6: {net: SHDN_HDR, function: "optional fast shutdown, high (>= 1.8 V) = PA off; leave open or drive low for normal use"}
+    7: {net: VDET, function: "RF output voltage detector, ~1.9 V at 6 W into 50 ohm (calibrate), high impedance (100k)"}
+    8: {net: NTC, function: "10k NTC to GND at U1; host pull-up e.g. 10k to 3.3 V"}
+  J2: {signal: RF_IN_CONN, impedance_ohm: 50, level: "+7 dBm for Psat, +8 dBm absolute max"}
+  J3: {signal: RF_ANT, impedance_ohm: 50, level: "+37.4..37.9 dBm predicted, DC-grounded by L8"}
+
+design_values:        # checked against sim/uhf/design.py by sim/uhf/10_check_spec.py
+  output_match: {C10_pf: 39, L2_nh: 23, L3_nh: 5.6, L4_nh: 5.6, C12_pf: 18, C13_pf: 8.2, C15_pf: 100}
+  lpf: {C19_pf: 3.0, L6_nh: 15.7, C20_pf: 1.1, C21_pf: 9.1, L7_nh: 15.7, C22_pf: 2.0, C23_pf: 6.2, L8_nh: 100}
+  input: {pad_db: 2.0, C6_pf: 10, L5_nh: 8.2, C7_pf: 100}
+  vcc1: {L1_nh: 15, R4_ohm: 2.2, C3_nf: 100}
+
+placement_constraints:
+  - id: P1
+    text: "C10 (and the C11 site) with their pad on the RF_OUT_PIN trace, centre <= 0.7 mm from the package edge at pins 9/10, one each side of the trace, each GND pad with its own via(s) to L2 within 0.3 mm. (Vendor EVB spacing; the model's reference-plane offset assumes it.)"
+  - id: P2
+    text: "L2 hot pad on the RF_OUT_PIN trace 1.0-1.5 mm after C10; L2 axis perpendicular to the RF trace; C4/C5 directly at the L2 cold pad, GND vias in pad edge; the +5V_PA pour reaches L2 only through the C4/C5 node."
+  - id: P3
+    text: "L3 and L4 side by side as a parallel pair starting 1.0-1.5 mm after the L2 tee (total pin -> L3/L4 pad <= 3.8 mm, as on the vendor EVB; the existing board has 6.6 mm). Keep >= 0.5 mm gap between the two bodies; orient both along the RF direction."
+  - id: P4
+    text: "C12, C13, C14 at the common output pad of L3/L4 (<= 1 mm), GND vias at each cap; then C15 in series within 2 mm."
+  - id: P5
+    text: "RF_OUT_PIN copper from the pins to L3/L4 >= 0.9 mm wide (it carries 1.7 A RF rms at 2 ohm and 2.4 A DC); no thermal reliefs on RF or supply pads."
+  - id: P6
+    text: "LPF in line: C19 - L6||C20 - C21 - L7||C22 - C23 - L8 - J3. L6 and L7 axes perpendicular to each other (or >= 3 mm apart) to avoid mutual coupling; notch caps C20/C22 directly across the inductor pads (0603 placed alongside, <= 0.5 mm stubs)."
+  - id: P7
+    text: "Remove L2 (inner layer 1) copper under the pads AND body of L2, L6, L7 (cut-out = body + 0.3 mm) so the air-core coils and their pads reference L3; this keeps pad capacitance <= 0.15 pF and the coil Q. Stitch the cut-out edge with GND vias."
+  - id: P8
+    text: "Input: C7 centre 1.5 mm from the package edge at pins 3/4, L5 and C6 within the next 2.5 mm (vendor EVB spacing: 120 / 50 / 50 mil); pad R6-R7-R8 anywhere between J2 and C6 on the 50-ohm line."
+  - id: P9
+    text: "L1 within 1.5 mm of pin 13, then R4 and C3 within 2.5 mm; C3 GND via in pad edge. Feed +5V_PA to R4/C3 from the bulk-capacitor star point (C16/C17/C18), not from the L2 cold node."
+  - id: P10
+    text: "C1 at pin 16, C2 at pin 15 (<= 1 mm), R2/R3 next to them; U2 + C8 + R9/R10 near J1. R5 at pin 12, routed to the +5V_PA pour at C4/C5."
+  - id: P11
+    text: "TH1 on the top side within 2 mm of the U1 body, its GND pad on the top GND pour that connects to the EP via field."
+  - id: P12
+    text: "R12 with one pad ON the RF_ANT trace (no stub) near J3; R13, D2, C24, R14 clustered within 3 mm; keep VDET routing away from RF_M."
+  - id: P13
+    text: "Q1, D1, C18, C16, C17 between J1 and the PA: J1 -> Q1 -> (D1, C18, C16, C17 star point) -> wide pour to C4/C5/L2."
+  - id: P14
+    text: "Input and output sections on opposite sides of U1, no parallel run of input-side nets with RF_M / filter nets; >= 37 dB gain, keep J2 and J3 at opposite board ends."
+
+routing_constraints:
+  - "RF 50R nets: 0.35 mm microstrip on L1 over unbroken L2 ground (confirm width with the fab stackup), GND pour on L1 with >= 0.3 mm clearance (not a designed GCPW), via fence both sides at <= 2.5 mm pitch."
+  - "Every GND pin of U1 (2, 5, 6, 7, 8, 11, 14) connects on the top layer straight into the EP copper and has a via within 0.5 mm (datasheet: 'via as close to the pin as possible')."
+  - "+5V_PA: pour or >= 1.5 mm trace from Q1 to the star point and to C4/C5/L2; >= 4 vias if it changes layer; voltage drop budget J1 -> L2 <= 60 mV at 2.2 A (Q1 35 mV + copper)."
+  - "No routing on any layer under U1, the output match and the LPF except GND."
+  - "Shunt-part ground vias: one 0.3 mm via per 0402/0603 GND pad minimum, two for C10, C12, C13, C4, C5."
+  - "Keep-out: no copper pour on L1 closer than 0.5 mm to the bodies of L2, L6, L7 sides; no tall metal (enclosure lid) closer than 3 mm above the air-core inductors, or re-tune with the lid on."
+
+thermal_mechanical:
+  dissipation_w: {device_at_saturation: 2.6-3.4, device_worst_case: 3.6, passives_and_traces: 1.0, total_worst_case: 4.3}
+  limits_c: {package_base_operating_max: 85, package_base_design_max: 100, junction_max_mttf: 190}
+  theta_jc_stage2_k_per_w: 20
+  ep_via_array: "16 vias (4 x 4, 0.45 mm pitch) 0.25 mm drill under the 1.7 x 1.7 mm EP, connected to all four layers, no thermal relief; solder-filled (open on the paste side) or, preferably, copper-filled/capped via-in-pad. Barrel-only resistance 7 K/W (1.0 mm board, solder filled), ~3.4-4 K/W copper filled; existing 9-via pattern: 16 K/W."
+  base_to_heatsink_target_k_per_w: 6     # via array + inner-plane spreading + TIM (thermal pad <= 0.25 mm, >= 3 W/mK, >= 10 x 10 mm contact)
+  bottom_side: "bare ENIG GND area >= 10 x 10 mm centred under U1, flat, no solder mask, no components; heatsink/enclosure boss presses here (use H1/H2, M2)."
+  required_theta_sa_k_per_w:            # heatsink (or enclosure) to ambient; base_to_heatsink = 6 K/W; worst-case dissipation
+    tbase_85c: {amb40: {duty100: 5.4, duty50: 10.9, duty33: 16.5}, amb50: {duty100: 3.1, duty50: 6.2, duty33: 9.4}}
+    tbase_100c: {amb40: {duty100: 8.9, duty50: 17.9, duty33: 27.1}, amb50: {duty100: 6.6, duty50: 13.2, duty33: 20.0}}
+  heatsink_thermal_mass_note: "duty-cycle averaging needs a time constant >> TX period: >= 25 g aluminium (22 J/K) warms 11 K in a 60 s transmission at 4.3 W."
+  hot_parts: "L3/L4 dissipate ~0.13 W each, L6/L7 0.09-0.14 W, C12 ~0.04 W at 6 W output: give them solid copper pads; do not cover with potting."
+
+bench_tuning:
+  order: ["Iccq check (248 mA +-10 %)", "small-signal S11/S21/S22 vs sim/uhf/out/05 plots", "output match: C13 then L4 for max Psat/PAE at 430-440 MHz", "C11 (0..6.8 pF) for 2f0 / efficiency trim", "LPF: C22 for 2f0 notch 860-900 MHz, C20 for 3f0", "L1/R4: confirm Psat not degraded vs 20 nH / 0R"]
+  tune_parts: [C13, L4, C11]

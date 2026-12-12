@@ -24,7 +24,7 @@ w = 2 * np.pi * f
 
 
 def shc(c):
-    return rf.sh(D.par([rf.z_cap(f, c, "GQM18", 0.15e-9), 1 / (1j * w * D.STRAY)]))
+    return rf.sh(D.par([rf.z_cap(f, c, "GQM18", 0.1e-9), 1 / (1j * w * D.STRAY)]))
 
 
 def tank(name, cp):
@@ -34,7 +34,7 @@ def tank(name, cp):
 
 
 shunts = np.array([shc(c) for c in CAPS[CAPS >= 2.8e-12]]); scaps = CAPS[CAPS >= 2.8e-12]
-tl_end = rf.tl(f, 3.0)
+tl_end = rf.sh(rf.z_ind(f, D.L_ESD, 'LQW18AN_00', D.L_ESD_SRF)) @ rf.tl(f, 3.0)   # ESD shunt inductor + line to connector
 best = []
 for n1, n2 in itertools.product(INDS, INDS):
     for cp1, cp2 in itertools.product(CPS, CPS):

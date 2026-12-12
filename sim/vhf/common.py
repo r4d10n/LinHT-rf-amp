@@ -164,7 +164,8 @@ def cripps_factor(z_int, ropt):
 
 def soft_factor(z_int, ropt, n=4.0):
     """Smoothed version of cripps_factor (real devices have a soft knee and do
-    not show the sharp ridge of the ideal construction)."""
+    not show the sharp ridge of the ideal construction).  n -> infinity gives
+    the ideal (hard) load-line construction."""
     r = np.real(z_int) / ropt; g = np.real(1 / z_int) * ropt
     return (r ** (-n) + g ** (-n)) ** (-1.0 / n) * 2 ** (1.0 / n)
 

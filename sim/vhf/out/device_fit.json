@@ -1,0 +1,37 @@
+{
+ "ensemble": {
+  "H1_vhf_only": {
+   "pmax": 37.89106409296496,
+   "ropt": 2.0189577762900734,
+   "ls": 1.0980777270476396e-09,
+   "cout": 9.999999999880928e-16,
+   "n": 4.0
+  },
+  "H1_hard": {
+   "pmax": 38.261916305451194,
+   "ropt": 2.09369424001993,
+   "ls": 1.1919056309572641e-09,
+   "cout": 9.999999999823966e-16,
+   "n": 30.0
+  },
+  "H2_vhf_plus_uhf": {
+   "pmax": 39.86103542503018,
+   "ropt": 2.975600011248165,
+   "ls": 4.0810664079226415e-26,
+   "cout": 9.691136873169346e-11,
+   "n": 4.0
+  }
+ },
+ "anchor": {
+  "f": 146000000.0,
+  "z_re": 1.839784806233109,
+  "z_im": -0.8053147062595083,
+  "p_conn": 37.300000000000004,
+  "p_dev": 37.800671607675035
+ },
+ "smallsignal_zout_150": {
+  "z_re": 3.2885353696775383,
+  "z_im": -2.9178079678849667
+ },
+ "note": "Pmax in dBm at the device pads; ls [H] series then cout [F] shunt to the intrinsic plane; soft_factor(n=4) load-line model; inferred from vendor measured tunes, not a device model"
+}

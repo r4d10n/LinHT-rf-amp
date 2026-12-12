@@ -73,13 +73,19 @@ def sh(z):
 
 
 def tl(f, length_mm, z0=50.0, eeff=3.0, loss_db_per_mm_1g=0.004):
-    """Short microstrip/GCPW section. Loss ~ sqrt(f) (0.004 dB/mm @1 GHz)."""
-    beta = 2 * np.pi * f * np.sqrt(eeff) / C0
+    """Short microstrip/GCPW section as an RLC line: all loss is conductor loss
+    (series R ~ sqrt(f)), 0.004 dB/mm @1 GHz when matched.  (At the 2-ohm
+    impedance level near the pins the series R matters ~2x more than a
+    'matched-loss' model would say; ngspice LTRA cross-check agrees.)"""
+    w = 2 * np.pi * f
+    lpm = z0 * np.sqrt(eeff) / C0; cpm = np.sqrt(eeff) / (z0 * C0)
     alpha = loss_db_per_mm_1g * np.sqrt(f / 1e9) / 8.686 * 1e3
-    g = (alpha + 1j * beta) * length_mm * 1e-3
+    rpm = 2 * z0 * alpha
+    zc = np.sqrt((rpm + 1j * w * lpm) / (1j * w * cpm))
+    g = np.sqrt((rpm + 1j * w * lpm) * (1j * w * cpm)) * length_mm * 1e-3
     m = np.zeros((len(f), 2, 2), complex)
-    m[:, 0, 0] = np.cosh(g); m[:, 0, 1] = z0 * np.sinh(g)
-    m[:, 1, 0] = np.sinh(g) / z0; m[:, 1, 1] = np.cosh(g)
+    m[:, 0, 0] = np.cosh(g); m[:, 0, 1] = zc * np.sinh(g)
+    m[:, 1, 0] = np.sinh(g) / zc; m[:, 1, 1] = np.cosh(g)
     return m
 
 

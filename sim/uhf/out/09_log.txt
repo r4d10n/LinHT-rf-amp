@@ -1,0 +1,54 @@
+Passive loss pin->connector: vendor EVB (model) 0.53 dB, new design 0.70 dB
+
+Dissipation vs output power (device on the vendor load line, 5 V, CW):
+  Pout@EVB dBm | Icc A | Pdc W | P_die_out W | device diss W | Tj-Tbase stage2 (20 K/W) | DS Tj plot (85 C base)
+   26.0        | 0.56  |  2.80 |  0.45       |  2.35         |    41 K                     | -
+   28.0        | 0.70  |  3.50 |  0.71       |  2.79         |    50 K                     | -
+   30.0        | 0.86  |  4.30 |  1.13       |  3.17         |    57 K                     | 55 K
+   32.0        | 1.04  |  5.20 |  1.79       |  3.41         |    62 K                     | 58 K
+   34.0        | 1.30  |  6.50 |  2.84       |  3.66         |    67 K                     | 56 K
+   35.0        | 1.45  |  7.25 |  3.57       |  3.68         |    68 K                     | 51 K
+   36.0        | 1.62  |  8.10 |  4.50       |  3.60         |    66 K                     | 50 K
+   37.0        | 1.82  |  9.10 |  5.66       |  3.44         |    63 K                     | 51 K
+   38.0        | 2.05  | 10.25 |  7.13       |  3.12         |    56 K                     | -
+   38.5        | 2.15  | 10.75 |  8.00       |  2.75         |    49 K                     | -
+  -> worst-case device dissipation 3.7 W (backed off ~34-35 dBm), 3.1 W at 38 dBm; the datasheet Tj plot implies less (~2.9 W x 20 K/W) -> the 20 K/W / Icc reading is conservative by ~20 %
+
+Predicted performance, new design (PREDICTED, not measured):
+  f MHz | Pout conn dBm (W) model / conservative | Icc A | Pdc W | PAE % | device diss W | passive diss W | compressed gain dB (incl 2 dB pad)
+  420   | 36.77 (4.76) / 36.77 (4.76)            | 1.79  | 8.97 | 53-53 | 3.39          | 0.83           | 29.8
+  430   | 37.49 (5.61) / 37.36 (5.45)            | 1.86  | 9.31 | 58-60 | 2.92          | 0.95           | 30.4
+  440   | 37.90 (6.16) / 37.68 (5.86)            | 1.89  | 9.44 | 62-65 | 2.57          | 1.02           | 30.7
+  450   | 37.91 (6.18) / 37.70 (5.89)            | 1.89  | 9.47 | 62-65 | 2.55          | 1.03           | 30.7
+
+Design dissipation numbers: at saturation total 4.2 W (device 3.4 W + passives/traces 1.0 W); worst case (drive backed off to ~34 dBm or mismatched load) device 3.6 W, total 4.3 W
+
+Thermal-via array under the 1.7 x 1.7 mm EP (copper barrels only, no credit for plane spreading):
+   existing: 9 x 0.3 mm, 0.98 mm board, 20 um plating   theta =  15.9 K/W  -> dT at 3.6 W =   57 K
+   9 x 0.3 mm, 1.0 mm, 25 um, solder filled             theta =  10.0 K/W  -> dT at 3.6 W =   36 K
+   16 x 0.2 mm (0.45 pitch), 1.0 mm, 25 um              theta =  11.7 K/W  -> dT at 3.6 W =   42 K
+   16 x 0.25 mm, 0.8 mm board, 25 um, solder filled     theta =   5.8 K/W  -> dT at 3.6 W =   21 K
+   16 x 0.25 mm, 0.8 mm, copper-filled (VIPPO)          theta =   3.4 K/W  -> dT at 3.6 W =   12 K
+   16 x 0.25 mm, 1.6 mm board, 25 um                    theta =  14.5 K/W  -> dT at 3.6 W =   52 K
+   Plane spreading (2 x 35 um inner planes + bottom pour, heat leaving through a TIM over >= 10 x 10 mm) roughly halves these; design value used below: theta(base->heatsink face incl. TIM) = 6 K/W (target) and 10 K/W (existing-style array)
+
+Required heatsink-to-ambient thermal resistance theta_sa (K/W).  Tj = Tamb + D*Ptot*theta_sa + Pdev*theta_bs + Pdev2*20 K/W
+  (junction..board path sees the PEAK power: TX bursts of >10 s are long versus the ms..s time constants of die and PCB;
+   the heatsink sees the duty-cycle AVERAGE power provided its time constant (minutes) is long versus the TX/RX cycle)
+  theta_bs = 6 K/W, T_base <= 85 C (datasheet operating limit, Tj ~ 150 C)
+     Tamb 40 C: duty 100 %: 5.4 | duty  50 %: 10.9 | duty  33 %: 16.5   (allowed heatsink-face temperature 63 C)
+     Tamb 50 C: duty 100 %: 3.1 | duty  50 %: 6.2 | duty  33 %: 9.4   (allowed heatsink-face temperature 63 C)
+  theta_bs = 6 K/W, T_base <= 100 C (Tj ~ 170 C, 20 K below the 190 C MTTF limit)
+     Tamb 40 C: duty 100 %: 8.9 | duty  50 %: 17.9 | duty  33 %: 27.1   (allowed heatsink-face temperature 78 C)
+     Tamb 50 C: duty 100 %: 6.6 | duty  50 %: 13.2 | duty  33 %: 20.0   (allowed heatsink-face temperature 78 C)
+  theta_bs = 10 K/W, T_base <= 85 C (datasheet operating limit, Tj ~ 150 C)
+     Tamb 40 C: duty 100 %: 2.1 | duty  50 %: 4.2 | duty  33 %: 6.3   (allowed heatsink-face temperature 49 C)
+     Tamb 50 C: duty 100 %: NOT FEASIBLE | duty  50 %: NOT FEASIBLE | duty  33 %: NOT FEASIBLE   (allowed heatsink-face temperature 49 C)
+  theta_bs = 10 K/W, T_base <= 100 C (Tj ~ 170 C, 20 K below the 190 C MTTF limit)
+     Tamb 40 C: duty 100 %: 5.6 | duty  50 %: 11.2 | duty  33 %: 16.9   (allowed heatsink-face temperature 64 C)
+     Tamb 50 C: duty 100 %: 3.3 | duty  50 %: 6.5 | duty  33 %: 9.9   (allowed heatsink-face temperature 64 C)
+  example: 50 C ambient, 50 % duty, theta_sa 10 K/W, theta_bs 6 K/W -> Tbase 93 C, Tj 159 C
+  bare PCB only (no heatsink; ~60 K/W natural convection for a ~30 x 20 mm board): average dissipation limit at 25 C ambient = 0.64 W -> duty <= 15 % -> a heat path is mandatory
+  heat capacity 10 g aluminium: 9.0 J/K -> 0.48 K/s adiabatic at 4.3 W; a 60 s transmission warms it by 29 K
+  heat capacity 25 g aluminium: 22.5 J/K -> 0.19 K/s adiabatic at 4.3 W; a 60 s transmission warms it by 11 K
+  heat capacity 25 g copper: 9.6 J/K -> 0.45 K/s adiabatic at 4.3 W; a 60 s transmission warms it by 27 K

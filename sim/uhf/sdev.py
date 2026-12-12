@@ -78,7 +78,7 @@ def mu_factors(s):
 
 
 def z_vcc1(f, l=20e-9, fam="0402HP", srf=6e9, cdec=100e-9, d1=60 * MIL, d2=90 * MIL, d3=260 * MIL,
-           rser=0.0, q=None, z_rail=None, cdec2=None):
+           rser=0.0, q=None, z_rail=None, cdec2=None, rl=0.0, rp=None):
     """Impedance seen by pin 13: TL d1 - L - TL d2 - [Cdec to GND || (Rser + TL d3 -> supply rail)].
     Vendor EVB: 60 mil, 20 nH, 90 mil, 0.1 uF, then 100 mil + 0R + 160 mil to the VCC2 rail (10 uF)."""
     w = 2 * np.pi * f
@@ -88,8 +88,27 @@ def z_vcc1(f, l=20e-9, fam="0402HP", srf=6e9, cdec=100e-9, d1=60 * MIL, d2=90 * 
     if cdec2:
         ydec = ydec + 1 / rf.z_cap(f, cdec2, "GJM15", 0.2e-9)
     zl = 1 / ydec
-    m = rf.cascade([rf.tl(f, d1, 50, EVB_EEFF), rf.ser(rf.z_ind(f, l, fam, srf, q=q)), rf.tl(f, d2, 50, EVB_EEFF)])
+    zind = rf.z_ind(f, l, fam, srf, q=q) + rl          # rl: damping resistor in series with the inductor
+    if rp:
+        zind = 1 / (1 / zind + 1 / rp)
+    m = rf.cascade([rf.tl(f, d1, 50, EVB_EEFF), rf.ser(zind), rf.tl(f, d2, 50, EVB_EEFF)])
     return rf.zin(m, zl)
+
+
+def port_gamma(S, k, gam):
+    """Reflection looking INTO port k of the 3-port with the other two ports
+    terminated by reflection coefficients gam[j] (arrays over frequency)."""
+    idx = [j for j in range(3) if j != k]
+    out = np.zeros(S.shape[0], complex)
+    for i in range(S.shape[0]):
+        sm = S[i]; soo = sm[np.ix_(idx, idx)]; G = np.diag([gam[j][i] for j in idx])
+        out[i] = sm[k, k] + sm[k, idx] @ G @ np.linalg.solve(np.eye(2) - soo @ G, sm[idx, k])
+    return out
+
+
+def z_back(a, zs=50.0):
+    """Impedance looking back into port 2 of a reciprocal ABCD network whose port 1 is terminated in zs."""
+    return (a[:, 1, 1] * zs + a[:, 0, 1]) / (a[:, 1, 0] * zs + a[:, 0, 0])
 
 
 def D_rail(f):

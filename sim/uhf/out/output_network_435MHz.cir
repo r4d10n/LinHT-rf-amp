@@ -1,0 +1,71 @@
+* LinHT UHF output network, single frequency
+.options rshunt=1e12
+I1 0 pin AC 1
+Ot1 pin 0 n1 0 mt1
+.model mt1 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.0015)
+Rc10 n1 c10a 0.0810217
+Lc10 c10a c10b 4e-10
+Cc10 c10b 0 3.9e-11
+Ot2 n1 0 n2 0 mt2
+.model mt2 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.001)
+Rl2 n2 l2a 0.502344
+Ll2 l2a nf 2.3e-08
+Cl2p n2 nf 1.62917e-13
+Rcf nf cfa 0.0331602
+Lcf cfa cfb 4.5e-10
+Ccf cfb 0 5e-08
+Ot3 n2 0 n3 0 mt3
+.model mt3 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.0012)
+Rl30 n3 l30a 0.242342
+Ll30 l30a n4 5.32e-09
+Cl30p n3 n4 5.87819e-14
+Rl31 n3 l31a 0.242342
+Ll31 l31a n4 5.32e-09
+Cl31p n3 n4 5.87819e-14
+Ot4 n4 0 n5 0 mt4
+.model mt4 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.00216)
+Rc120 n5 c120a 0.0525148
+Lc120 c120a c120b 5.2e-10
+Cc120 c120b 0 1.8e-11
+Rc121 n5 c121a 0.0561587
+Lc121 c121a c121b 5.2e-10
+Cc121 c121b 0 8.2e-12
+Cstray5 n5 0 3e-13
+Ot5 n5 0 n6 0 mt5
+.model mt5 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.0015)
+Rc15 n6 c15a 0.0500147
+Lc15 c15a c15b 4.2e-10
+Cc15 c15b n7 1e-10
+Rca n7 caa 0.0677596
+Lca caa cab 5.2e-10
+Cca cab 0 3e-12
+Csca n7 0 1.5e-13
+Rcb n8 cba 0.0554968
+Lcb cba cbb 5.2e-10
+Ccb cbb 0 9.1e-12
+Cscb n8 0 1.5e-13
+Rcc n9 cca 0.0583177
+Lcc cca ccb 5.2e-10
+Ccc ccb 0 6.2e-12
+Cscc n9 0 1.5e-13
+Rfl1 n7 fl1a 0.433142
+Lfl1 fl1a n8 1.57e-08
+Cfl1p n7 n8 1.00837e-13
+Rfcp1 n7 fcp1a 0.0993577
+Lfcp1 fcp1a fcp1b 4.2e-10
+Cfcp1 fcp1b n8 1.1e-12
+Rfl2 n8 fl2a 0.433142
+Lfl2 fl2a n9 1.57e-08
+Cfl2p n8 n9 1.00837e-13
+Rfcp2 n8 fcp2a 0.0769064
+Lfcp2 fcp2a fcp2b 4.2e-10
+Cfcp2 fcp2b n9 2e-12
+Rl7 n9 l7a 6.07375
+Ll7 l7a 0 1e-07
+Cl7p n9 0 1.49883e-13
+Ot6 n9 0 n10 0 mt6
+.model mt6 ltra(r=30.3728 l=2.86458e-07 c=1.14583e-10 len=0.003)
+Rload n10 0 50
+.ac lin 1 4.35e+08 4.35e+08
+.print ac vr(pin) vi(pin) vr(n10) vi(n10)
+.end
