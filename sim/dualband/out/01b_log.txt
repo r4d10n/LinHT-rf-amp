@@ -1,0 +1,6 @@
+A" fixed wideband, 4 sections          ideal values    VHF 36.37..37.40 dBm (mismatch 1.22 loss 0.35; alt model min 36.02) | UHF 37.49..37.70 dBm (mismatch 0.15 loss 1.51)
+      Lf 53.5 nH  L [np.float64(1.52), np.float64(3.53), np.float64(4.39), np.float64(9.04)] nH  Cfixed [np.float64(70.8), np.float64(59.7), np.float64(47.8), np.float64(41.5), np.float64(14.4)] pF  Cswitched [0.0, 0.0, 0.0, 0.0, 0.0] pF
+A" fixed wideband, 4 sections          standard values VHF 36.14..37.52 dBm (mismatch 1.47 loss 0.33; alt model min 35.97) | UHF 37.24..37.47 dBm (mismatch 0.59 loss 1.51)
+      Lf 56.0 nH  L [np.float64(1.5), np.float64(3.3), np.float64(4.7), np.float64(8.2)] nH  Cfixed [np.float64(82.0), np.float64(56.0), np.float64(39.0), np.float64(43.0), np.float64(16.0)] pF  Cswitched [0.0, 0.0, 0.0, 0.0, 0.0] pF
+single-band reference v: 37.34..37.47 dBm, loss 0.55 dB; Lf 120.0 L [np.float64(4.3), np.float64(23.57)] C [np.float64(156.6), np.float64(145.0), np.float64(35.2)]
+single-band reference u: 38.55..38.56 dBm, loss 0.34 dB; Lf 118.4 L [np.float64(1.38), np.float64(3.26)] C [np.float64(11.3), np.float64(26.1), np.float64(13.8)]
