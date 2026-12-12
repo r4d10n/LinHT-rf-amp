@@ -14,6 +14,16 @@ This repository houses a proof-of-concept (PoC) board used to evaluate matching,
 - **Design tested - works.**
 - Tuning follows the vendor's reference design for **397–470 MHz**
 
+## Redesign (branch `vhf-uhf-redesign`)
+
+A higher-power UHF redesign and a new 136–174 MHz VHF design, both single GRF5604 at 5 V, with
+simulation, KiCad projects, heatsink enclosures and renders: see [docs/REDESIGN.md](docs/REDESIGN.md).
+Not yet built or measured.
+
+| UHF | VHF |
+|---|---|
+| ![UHF module](docs/renders/uhf-open.jpg) | ![VHF module](docs/renders/vhf-open.jpg) |
+
 ## Safety & Compliance
 
 This hardware is intended for **licensed amateur radio** experimentation. Users are responsible for ensuring compliance with local regulations (spectral masks, occupied bandwidth, power limits, spurious emissions) before on-air use.

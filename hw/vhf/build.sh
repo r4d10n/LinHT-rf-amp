@@ -1,6 +1,6 @@
 #!/bin/bash
 # Regenerate LinHT-rf-amp-vhf from scratch, run every verification gate and write all outputs to out/.
-#   ./build.sh            full build (thermal model included, ~8 min)
+#   ./build.sh            full build (thermal model included, ~15 min)
 #   ./build.sh --fast     skip the thermal model and the 3D exports
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,7 +32,8 @@ if [ "$FAST" = "--fast" ]; then
 else
     $PY scripts/export.py schematic bom fab plots models renders
     $PY scripts/mech_interface.py > /dev/null
-    echo "== 7. thermal model (5 cases)"
+    echo "== 7. thermal model (9 cases, ~12 min)"
+    mkdir -p out/thermal
     $PYK scripts/thermal.py 2>&1 | grep -v "Debug:" | tee out/thermal/log.txt
 fi
 echo "== done: see out/ and IMPLEMENTATION.md"

@@ -1,0 +1,2 @@
+
+saved /home/user/LinHT-rf-amp/hw/vhf/LinHT-rf-amp-vhf.kicad_pcb | thickness 0.8 | vias 199 | ring 40

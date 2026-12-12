@@ -110,7 +110,7 @@ class Silk:
         "C10": None, "C12": None, "L5A": None,
         "C24": (26.75, 2.55, 90), "C5": (28.15, 2.55, 90), "C23": (29.65, 2.55, 90), "FB1": (27.35, 7.35, 0),
         "C22": (21.32, 5.25, 0), "C4": (23.6, 5.25, 0), "JP1": None, "L5B": (22.2, 17.27, 0),
-        "C15": (28.2, 15.55, 0), "C11": (18.4, 15.92, 0), "U1": (16.62, 15.52, 0), "RT1": (13.3, 17.49, 0), "TP1": (9.0, 16.5, 0), "C7": (15.06, 16.43, 0),
+        "C15": (28.2, 15.55, 0), "C11": (18.4, 15.92, 0), "U1": (16.62, 15.52, 0), "RT1": (13.3, 17.49, 0), "TP1": (9.0, 16.5, 0), "C7": (15.06, 16.43, 0), "R7": (12.25, 14.5, 0),
         "J2": (6.0, A - 2.15, 0), "J3": (W - 6.3, A - 2.15, 0),
     }
 
@@ -615,4 +615,7 @@ if __name__ == "__main__":
     b.save()
     json.dump(meta, open(os.path.join(HERE, "out", "build_meta.json") if os.path.isdir(os.path.join(HERE, "out")) else "/dev/null", "w"), indent=1)
     print("\n".join(meta["short"]))
+    if meta["short"]:
+        print("PROBLEMS (see above) - fix build_pcb.py")
     print("saved", PCB, "| thickness", meta["thickness"], "| vias", meta["n_vias"], "| ring", meta["n_ring"])
+    sys.exit(1 if meta["short"] else 0)

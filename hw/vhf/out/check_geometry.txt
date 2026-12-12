@@ -3,7 +3,7 @@ PASS      board outline: 42.50 x 20.00 mm   [<= 50 x 20 mm (spec estimate 46-50 
 PASS      copper layers: 4   [4]
 PASS      board thickness: 0.800 mm   [0.8 mm recommended]
 PASS      all parts on top: yes   [top side only]
-PASS      M2 mounting holes: [(39.475, 3.025), (3.025, 3.025)]   [2 x M2, plated, GND]
+PASS      M2 mounting holes: [(3.025, 3.025), (39.475, 3.025)]   [2 x M2, plated, GND]
 PASS      RF axis straight (J2, U1 pins 3/4 and 9/10, J3 on one line): y = 13.500 mm for all   [one axis along the long side]
 PASS      SMA launches on the short edges: lands reach x = 0 and x = W   [edge launch]
 PASS      trace width RF_IN: [0.36]   [0.36 mm (50 ohm on 0.2 mm prepreg)]

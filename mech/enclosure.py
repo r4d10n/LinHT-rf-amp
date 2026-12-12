@@ -37,7 +37,8 @@ DEFAULTS = dict(
     header=None,                                 # [x0, y0, x1, y1] header outline (board frame) or None
     header_pocket=3.2,                           # relief depth under through-hole header pins
     boss_d=4.6, screw_d=2.2, tap_d=1.6,
-    extra_pockets=[],                            # [[x0,y0,x1,y1,depth], ...] reliefs in the floor
+    extra_pockets=[],
+    lid_posts=[],                                # [[x, y, d], ...] lid pillars pressing on bare board area (clamp near the PA)                            # [[x0,y0,x1,y1,depth], ...] reliefs in the floor
 )
 
 
@@ -114,6 +115,8 @@ def build(p):
         lid = lid.union(cq.Workplane("XY").circle(p["boss_d"] / 2).extrude(p["top_clear"]).translate((hx, hy, bt)))
         lid = lid.cut(cq.Workplane("XY").circle(p["screw_d"] / 2).extrude(p["top_clear"] + p["lid_t"] + 1).translate((hx, hy, bt - 0.5)))
         lid = lid.cut(cq.Workplane("XY").circle(2.0).extrude(0.7).translate((hx, hy, z_top - 0.6)))  # head recess
+    for (x, y, dd) in p["lid_posts"]:
+        lid = lid.union(cq.Workplane("XY").circle(dd / 2).extrude(p["top_clear"]).translate((x, y, bt)))
     if p["header"]:
         x0, y0, x1, y1 = p["header"]
         lid = lid.cut(box(x0 - 0.5, y0 - 0.5, bt, x1 + 0.5, y1 + 0.5, z_top + 1))

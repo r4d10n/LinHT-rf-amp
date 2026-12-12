@@ -1,0 +1,2 @@
+netlist vs design_spec.yaml: 21 nets, 116 pins, 0 differences
+ERC: 0 errors, 0 warnings

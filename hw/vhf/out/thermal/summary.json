@@ -21,7 +21,8 @@
    ],
    "tim": "3 W/mK, 0.25 mm",
    "options": {},
-   "ep_fill_k": null
+   "ep_fill_k": null,
+   "barrels_spread_over_annulus": false
   },
   "solder_fill_k55_all_vias": {
    "theta_pad_to_sink_K_per_W": 10.38,
@@ -44,7 +45,8 @@
    "options": {
     "via_fill": 55.0
    },
-   "ep_fill_k": null
+   "ep_fill_k": null,
+   "barrels_spread_over_annulus": false
   },
   "solder_fill_EP_vias_only": {
    "theta_pad_to_sink_K_per_W": 10.43,
@@ -65,7 +67,8 @@
    ],
    "tim": "3 W/mK, 0.25 mm",
    "options": {},
-   "ep_fill_k": 55.0
+   "ep_fill_k": 55.0,
+   "barrels_spread_over_annulus": false
   },
   "open_vias_inner_0.5oz": {
    "theta_pad_to_sink_K_per_W": 13.18,
@@ -93,7 +96,8 @@
      0.035
     ]
    },
-   "ep_fill_k": null
+   "ep_fill_k": null,
+   "barrels_spread_over_annulus": false
   },
   "solder_fill_EP_only_TIM_0.1mm": {
    "theta_pad_to_sink_K_per_W": 9.56,
@@ -114,7 +118,8 @@
    ],
    "tim": "3 W/mK, 0.1 mm",
    "options": {},
-   "ep_fill_k": 55.0
+   "ep_fill_k": 55.0,
+   "barrels_spread_over_annulus": false
   },
   "refined_open_vias": {
    "theta_pad_to_sink_K_per_W": 9.48,
@@ -139,15 +144,15 @@
    "barrels_spread_over_annulus": true
   },
   "refined_solder_fill_EP_vias_only": {
-   "theta_pad_to_sink_K_per_W": 8.44,
-   "pad_rise_K": 34.6,
+   "theta_pad_to_sink_K_per_W": 8.22,
+   "pad_rise_K": 33.7,
    "q_sink_fraction": 0.99,
    "dielectric_mm": [
     0.196,
     0.248,
     0.196
    ],
-   "n_barrels": 1769,
+   "n_barrels": 1821,
    "power_W": 4.1,
    "sink_patch_board_mm": [
     10.0,
@@ -161,15 +166,15 @@
    "barrels_spread_over_annulus": true
   },
   "refined_solder_fill_EP_only_TIM_0.1mm": {
-   "theta_pad_to_sink_K_per_W": 7.51,
-   "pad_rise_K": 30.8,
+   "theta_pad_to_sink_K_per_W": 7.29,
+   "pad_rise_K": 29.9,
    "q_sink_fraction": 0.994,
    "dielectric_mm": [
     0.196,
     0.248,
     0.196
    ],
-   "n_barrels": 1769,
+   "n_barrels": 1821,
    "power_W": 4.1,
    "sink_patch_board_mm": [
     10.0,
@@ -180,6 +185,28 @@
    "tim": "3 W/mK, 0.1 mm",
    "options": {},
    "ep_fill_k": 55.0,
+   "barrels_spread_over_annulus": true
+  },
+  "refined_copper_plated_shut_EP_vias": {
+   "theta_pad_to_sink_K_per_W": 6.36,
+   "pad_rise_K": 26.1,
+   "q_sink_fraction": 0.991,
+   "dielectric_mm": [
+    0.196,
+    0.248,
+    0.196
+   ],
+   "n_barrels": 1821,
+   "power_W": 4.1,
+   "sink_patch_board_mm": [
+    10.0,
+    7.0,
+    22.0,
+    18.5
+   ],
+   "tim": "3 W/mK, 0.25 mm",
+   "options": {},
+   "ep_fill_k": 385.0,
    "barrels_spread_over_annulus": true
   }
  }

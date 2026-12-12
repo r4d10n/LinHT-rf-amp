@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-12T13:12:26+0000",
+    "date": "2026-12-12T13:49:42+0000",
     "included_severities": [
         "error",
         "warning",
@@ -21,7 +21,7 @@
                         "x": 102.54,
                         "y": 113.5
                     },
-                    "uuid": "11b2248f-58e5-42ba-ba33-c089d4993dda"
+                    "uuid": "c8995895-6d0c-46c3-9245-e845a069aebe"
                 }
             ],
             "severity": "warning",
@@ -36,7 +36,7 @@
                         "x": 139.96,
                         "y": 113.5
                     },
-                    "uuid": "5e367c61-11a5-4ff7-92a7-4ead7007d808"
+                    "uuid": "fcb00093-96dc-4ab3-bb96-906f506f1547"
                 }
             ],
             "severity": "warning",
