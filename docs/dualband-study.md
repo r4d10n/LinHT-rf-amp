@@ -82,3 +82,37 @@ This was evaluated with the switched output network; it has not been re-run with
 - Tolerances, harmonic terminations, layout parasitics and the band switch itself are not
   simulated; the harmonic filters are taken from the single-band designs.
 - No board has been designed for this arrangement.
+
+## Pictures of the arrangements
+
+A *section* is one series inductor followed by one shunt capacitor; each section raises the
+impedance one step on the way from about 2 Ω at the device to 50 Ω. *Fixed* means the same parts
+serve both bands.
+
+![Fixed networks with 2, 3 and 4 sections](dualband/1-sections.png)
+
+A *switched capacitor* is an extra capacitor that a switch grounds in VHF mode and leaves open in
+UHF mode, so that position has a larger value at VHF.
+
+![Switched-capacitor variants](dualband/2-switched.png)
+
+## One amplifier against one amplifier per band
+
+![System options](dualband/3-system-options.png)
+
+| | A. Two amplifiers, two antennas | B. Two amplifiers, one antenna | C. One amplifier, one antenna |
+|---|---|---|---|
+| VHF at the antenna | 5.1–5.4 W | 4.8–5.1 W | 3.4–4.7 W |
+| UHF at the antenna | 4.8–6.2 W | 4.5–5.8 W | 4.5–4.7 W |
+| GRF5604 devices | 2 | 2 | 1 |
+| Parts in the output path | match + filter per band | plus a passive diplexer | match, band switch, two filters, diplexer |
+| Output switching | none | none | band switch carrying full power |
+| Drive input | one per band | one per band (or an input switch) | one for both bands |
+| Both bands at once | yes | yes | no |
+
+Options B and C assume 0.25 dB for the diplexer and C assumes 0.3 dB for the band switch; neither
+part is simulated. In C the diplexer can be replaced by a second switch (about the same loss), or
+omitted if two antenna connectors are acceptable (VHF 3.6–5.0 W, UHF 4.7–5.0 W).
+
+Heat is the same in every option: only one device transmits at a time and it dissipates about the
+same power, so the duty-cycle limits of the single-band modules still apply.
